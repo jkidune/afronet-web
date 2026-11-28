@@ -1,5 +1,13 @@
 {
   "text": {
+    "At the venue, 1–4 December": "Sur place, du 1er au 4 décembre",
+    "Check-in QR": "QR d'enregistrement",
+    "Delegates check in each day by scanning this code or opening the link on their phone.": "Chaque jour, les délégués s'enregistrent en scannant ce code ou en ouvrant le lien sur leur téléphone.",
+    "afronet.bio/6aoc/checkin": "afronet.bio/6aoc/checkin",
+    "<0/><1>Copy link</1>": "<0/><1>Copier le lien</1>",
+    "<0><1/><2>Download QR (PNG)</2></0> <3><4/><5>Download poster (PDF)</5></3> <6><7/><8>Download for print (SVG)</8></6>": "<0><1/><2>Télécharger le QR (PNG)</2></0> <3><4/><5>Télécharger l'affiche (PDF)</5></3> <6><7/><8>Télécharger pour l'impression (SVG)</8></6>",
+    "<0/><1>Share</1>": "<0/><1>Partager</1>",
+    "QR code that opens afronet.bio/6aoc/checkin": "Code QR qui ouvre afronet.bio/6aoc/checkin",
     "Accommodation": "Hébergement",
     "Where to Stay": "Où séjourner",
     "All": "Tous",
@@ -1598,6 +1606,10 @@
     " exterior": " – extérieur"
   },
   "js": {
+    "Copied!": "Copié !",
+    "Couldn't copy. Press and hold the link instead.": "Copie impossible. Appuyez longuement sur le lien.",
+    "6AOC check-in": "Enregistrement 6AOC",
+    "Check in to the 6th African Organic Conference:": "Enregistrez-vous à la 6e Conférence africaine sur l'agriculture biologique :",
     "Early Bird ends": "Fin du tarif préférentiel",
     "Regular registration ends": "Fin des inscriptions standard",
     "6AOC starts": "Ouverture de la 6AOC",

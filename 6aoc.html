@@ -37,6 +37,7 @@
     <!-- template styles -->
     <link rel="stylesheet" href="assets/css/grdeen.css" />
     <link rel="stylesheet" href="assets/css/6aoc-sponsors.css" />
+    <link rel="stylesheet" href="assets/css/6aoc-qr-card.css?v=1" />
 
     <!-- 6AOC page-only nav styling -->
     <style>
@@ -838,6 +839,31 @@
                         <p class="aoc-webinar-band__title">Two webinars ahead of 6AOC. Webinar 2: Tuesday 17 November, 3:00 PM EAT</p>
                     </div>
                     <a href="/6aoc-webinars" class="grdeen-btn aoc-webinar-band__btn"><span>View webinars</span></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6AOC check-in QR card (styles: assets/css/6aoc-qr-card.css, behaviour: assets/js/6aoc-qr-card.js). The QR is printed: do not regenerate or rename the files. -->
+        <section class="section-space" id="checkin-qr" style="padding-bottom:0;">
+            <div class="container">
+                <div class="aqr" data-aqr aria-labelledby="aqr-title">
+                    <div class="aqr__img"><img src="https://cms.afronet.bio/wp-content/uploads/2026/11/6AOC_Checkin_QR.png" width="240" height="240" alt="QR code that opens afronet.bio/6aoc/checkin" loading="lazy" decoding="async"></div>
+                    <div>
+                        <p class="aqr__eyebrow">At the venue, 1–4 December</p>
+                        <h2 class="aqr__title" id="aqr-title">Check-in QR</h2>
+                        <p class="aqr__text">Delegates check in each day by scanning this code or opening the link on their phone.</p>
+                        <div class="aqr__row">
+                            <a class="aqr__link" href="https://afronet.bio/6aoc/checkin">afronet.bio/6aoc/checkin</a>
+                            <button type="button" class="aqr__ghost" data-aqr-copy hidden><i class="far fa-copy" aria-hidden="true"></i><span>Copy link</span></button>
+                        </div>
+                        <div class="aqr__dl">
+                            <a class="aqr__btn" href="https://cms.afronet.bio/wp-content/uploads/2026/11/6AOC_Checkin_QR.png" data-aqr-dl data-filename="6AOC_Checkin_QR.png" target="_blank" rel="noopener"><i class="fas fa-download" aria-hidden="true"></i><span>Download QR (PNG)</span></a>
+                            <a class="aqr__btn" href="https://cms.afronet.bio/wp-content/uploads/2026/11/6AOC_Checkin_QR_Poster_A4.pdf" data-aqr-dl data-filename="6AOC_Checkin_QR_Poster_A4.pdf" target="_blank" rel="noopener"><i class="fas fa-download" aria-hidden="true"></i><span>Download poster (PDF)</span></a>
+                            <a class="aqr__btn" href="assets/qr/6AOC_Checkin_QR.svg" download="6AOC_Checkin_QR.svg" data-aqr-dl data-filename="6AOC_Checkin_QR.svg"><i class="fas fa-download" aria-hidden="true"></i><span>Download for print (SVG)</span></a>
+                        </div>
+                        <a class="aqr__ghost" data-aqr-share href="https://wa.me/?text=Check%20in%20to%20the%206th%20African%20Organic%20Conference%3A%20https%3A%2F%2Fafronet.bio%2F6aoc%2Fcheckin" target="_blank" rel="noopener"><i class="fas fa-share-alt" aria-hidden="true"></i><span>Share</span></a>
+                    </div>
+                    <p class="aqr__toast" data-aqr-toast role="status" aria-live="polite"></p>
                 </div>
             </div>
         </section>
@@ -2434,6 +2460,7 @@
     <!-- template js -->
     <script src="assets/js/grdeen.js"></script>
     <script src="assets/js/6aoc-sponsors.js"></script>
+    <script src="assets/js/6aoc-qr-card.js?v=1"></script>
     <script>
         (function ($) {
             "use strict";
