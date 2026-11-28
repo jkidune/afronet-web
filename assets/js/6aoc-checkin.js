@@ -1,0 +1,890 @@
+/*
+ * 6AOC self check-in (/6aoc/checkin). Needs 6aoc-checkin-config.js and 6aoc-checkin-api.js first.
+ * Views: loading, holding, closed, slow, find, confirm, success, notfound, register.
+ * Team mode: /6aoc/checkin?team=1 asks once for the team PIN (kept in sessionStorage).
+ */
+(function () {
+  "use strict";
+
+  var A = window.AOC;
+  if (!A) return;
+
+  var S = {
+    en: {
+      docTitle: "6AOC check-in · 6th African Organic Conference",
+      skip: "Skip to check-in",
+      welcome: "Welcome to the 6th African Organic Conference",
+      venue: "Mika Convention Center, Lusaka",
+      dates: "1–4 December 2026",
+      loading: "Loading…",
+      holdingTitle: "Check-in opens soon",
+      holdingText: "Check-in opens on 1 December 2026 at 07:00 (CAT).",
+      holdingHint: "Come back to this page then, or scan the QR code at the venue.",
+      closedTitle: "Check-in is closed",
+      closedText: "Check-in is closed. It reopens at {time} (CAT) on {date}.",
+      closedOver: "Check-in for 6AOC has ended. Thank you for joining us!",
+      slowTitle: "Network is slow",
+      slowText: "We couldn't reach the check-in service. Please try again.",
+      tryAgain: "Try again",
+      wordLabel: "Today's code (on the board at the registration desk)",
+      pinLabel: "Team PIN",
+      teamOn: "Team mode · PIN saved",
+      change: "Change",
+      findTitle: "Find your registration",
+      findLead: "Use the email you registered with, or your reference.",
+      findLeadName: "Type your full name as you registered it.",
+      qLabel: "Email or reference (6AOC-xxx)",
+      qLabelName: "Full name",
+      checkIn: "Check in",
+      byName: "Search by name instead",
+      byId: "Search by email or reference instead",
+      isThisYou: "Is this you?",
+      whichOne: "We found {n} people",
+      whichLead: "Tap the one that is you.",
+      thisIsMe: "This is me",
+      yes: "Yes, check me in",
+      no: "No, this is not me",
+      sureLabel: "Not sure? Enter your email",
+      findMe: "Find me",
+      back: "Back",
+      lOrg: "Organisation",
+      lCountry: "Country",
+      lEmail: "Email",
+      badgeToday: "You're already checked in today ✓",
+      doneTitle: "You're checked in for Day {n}, {name}",
+      doneTime: "Checked in at {time} (CAT)",
+      already: "You're already checked in today ✓",
+      alreadyLine: "{name} · Day {n} · {time} (CAT)",
+      yourRef: "Your reference",
+      keepRef: "Keep it. You can use it to check in on the other days.",
+      enjoy: "Enjoy the conference!",
+      someoneElse: "Check in someone else",
+      nfTitle: "We couldn't find your registration.",
+      nfText: "Check the spelling, or try the email you used to register. Not registered yet? You can register now.",
+      registerNow: "Register now",
+      regTitle: "Register and check in",
+      regLead: "It takes one minute. Fields marked * are required.",
+      fFullName: "Full name",
+      fEmail: "Email",
+      fPhone: "Phone (WhatsApp)",
+      phoneHint: "Include your country code.",
+      fOrg: "Organisation",
+      optional: "(optional)",
+      fCountry: "Country",
+      fOtherCountry: "Your country",
+      fParticipation: "Participation",
+      inPerson: "In person",
+      online: "Online",
+      fCategory: "Category",
+      consent: "I agree that AfrONet stores my details for conference records.",
+      regSubmit: "Register and check in",
+      selectCountry: "Choose your country",
+      hostCountry: "Host country",
+      africanCountries: "African countries",
+      otherCountry: "Other (not listed)",
+      selectCategory: "Choose a category",
+      cat_Individual: "Individual participant",
+      cat_Student: "Student",
+      cat_Farmer: "Farmer",
+      cat_Exhibitor: "Exhibitor",
+      cat_Speaker: "Speaker / guest",
+      cat_Media: "Media",
+      cat_Other: "Other",
+      errQEmpty: "Please enter your email or reference.",
+      errNameEmpty: "Please enter your full name.",
+      errShort: "Please type at least 2 letters.",
+      errEmailEmpty: "Please enter your email.",
+      errWord: "Please enter today's code. It is on the board at the registration desk.",
+      errBadWord: "That code is not right. Check the board at the registration desk.",
+      errPin: "Please enter the team PIN.",
+      errBadPin: "Wrong PIN. Please try again.",
+      errMultiple: "Many people have this name. Please use your email or reference instead.",
+      errSlow: "Network is slow. Please try again. What you typed is kept.",
+      errServer: "Something went wrong on our side. Please try again, or ask a 6AOC team member.",
+      errInvalid: "Some details are not valid. Please check and try again.",
+      vName: "Please enter your full name.",
+      vEmail: "Please enter a valid email, like name@example.com.",
+      vPhone: "Please enter your phone number with the country code.",
+      vCountry: "Please choose your country.",
+      vOther: "Please type your country.",
+      vPart: "Please choose in person or online.",
+      vCat: "Please choose a category.",
+      vConsent: "Please tick the box to agree.",
+      vSummary: "Please fix the highlighted fields.",
+      qrEyebrow: "Help others check in",
+      qrTitle: "Check-in QR",
+      qrText: "Scan the code or open the link to check in.",
+      qrCopy: "Copy link",
+      qrPng: "Download QR (PNG)",
+      qrPdf: "Download poster (PDF)",
+      qrSvg: "Download for print (SVG)",
+      qrShare: "Share",
+      qrAlt: "QR code that opens afronet.bio/6aoc/checkin",
+      copied: "Copied!",
+      copyFail: "Couldn't copy. Press and hold the link instead.",
+      shareTitle: "6AOC check-in",
+      shareText: "Check in to the 6th African Organic Conference:",
+      help: "Need help? Ask any 6AOC team member",
+      saFound: "Found {n} result(s).",
+      saDone: "Check-in complete.",
+      arTitle: "You are already registered",
+      arLeadEmail: "This email is already registered. You do not need to register again. Is this you?",
+      arLeadName: "Someone with this name is already registered. You do not need to register again. Is this you?",
+      arNotMe: "Please ask a 6AOC team member to help you check in. Your details are still in the form.",
+      arNotMeTeam: "Check the person's details, then search for them by reference or a different spelling."
+    },
+    fr: {
+      docTitle: "Enregistrement 6AOC · 6e Conférence africaine sur l'agriculture biologique",
+      skip: "Aller à l'enregistrement",
+      welcome: "Bienvenue à la 6e Conférence africaine sur l'agriculture biologique",
+      venue: "Mika Convention Center, Lusaka",
+      dates: "1–4 décembre 2026",
+      loading: "Chargement…",
+      holdingTitle: "L'enregistrement ouvre bientôt",
+      holdingText: "L'enregistrement ouvre le 1er décembre 2026 à 07h00 (CAT).",
+      holdingHint: "Revenez sur cette page à ce moment-là, ou scannez le code QR sur place.",
+      closedTitle: "L'enregistrement est fermé",
+      closedText: "L'enregistrement est fermé. Il rouvre à {time} (CAT) le {date}.",
+      closedOver: "L'enregistrement à la 6AOC est terminé. Merci de votre participation !",
+      slowTitle: "Le réseau est lent",
+      slowText: "Impossible de joindre le service d'enregistrement. Veuillez réessayer.",
+      tryAgain: "Réessayer",
+      wordLabel: "Code du jour (affiché à l'accueil)",
+      pinLabel: "PIN de l'équipe",
+      teamOn: "Mode équipe · PIN enregistré",
+      change: "Modifier",
+      findTitle: "Trouver votre inscription",
+      findLead: "Utilisez l'e-mail de votre inscription, ou votre référence.",
+      findLeadName: "Tapez votre nom complet, comme lors de l'inscription.",
+      qLabel: "E-mail ou référence (6AOC-xxx)",
+      qLabelName: "Nom complet",
+      checkIn: "M'enregistrer",
+      byName: "Chercher par nom",
+      byId: "Chercher par e-mail ou référence",
+      isThisYou: "Est-ce bien vous ?",
+      whichOne: "Nous avons trouvé {n} personnes",
+      whichLead: "Touchez votre nom.",
+      thisIsMe: "C'est moi",
+      yes: "Oui, m'enregistrer",
+      no: "Non, ce n'est pas moi",
+      sureLabel: "Vous hésitez ? Entrez votre e-mail",
+      findMe: "Me trouver",
+      back: "Retour",
+      lOrg: "Organisation",
+      lCountry: "Pays",
+      lEmail: "E-mail",
+      badgeToday: "Vous êtes déjà enregistré(e) aujourd'hui ✓",
+      doneTitle: "Vous êtes enregistré(e) pour le jour {n}, {name}",
+      doneTime: "Enregistré(e) à {time} (CAT)",
+      already: "Vous êtes déjà enregistré(e) aujourd'hui ✓",
+      alreadyLine: "{name} · Jour {n} · {time} (CAT)",
+      yourRef: "Votre référence",
+      keepRef: "Gardez-la. Elle vous servira à vous enregistrer les autres jours.",
+      enjoy: "Bonne conférence !",
+      someoneElse: "Enregistrer une autre personne",
+      nfTitle: "Nous n'avons pas trouvé votre inscription.",
+      nfText: "Vérifiez l'orthographe, ou essayez l'e-mail utilisé pour l'inscription. Pas encore inscrit(e) ? Inscrivez-vous maintenant.",
+      registerNow: "S'inscrire maintenant",
+      regTitle: "S'inscrire et s'enregistrer",
+      regLead: "Cela prend une minute. Les champs marqués * sont obligatoires.",
+      fFullName: "Nom complet",
+      fEmail: "E-mail",
+      fPhone: "Téléphone (WhatsApp)",
+      phoneHint: "Indiquez l'indicatif du pays.",
+      fOrg: "Organisation",
+      optional: "(facultatif)",
+      fCountry: "Pays",
+      fOtherCountry: "Votre pays",
+      fParticipation: "Participation",
+      inPerson: "En présentiel",
+      online: "En ligne",
+      fCategory: "Catégorie",
+      consent: "J'accepte qu'AfrONet conserve mes informations pour les dossiers de la conférence.",
+      regSubmit: "S'inscrire et s'enregistrer",
+      selectCountry: "Choisissez votre pays",
+      hostCountry: "Pays hôte",
+      africanCountries: "Pays africains",
+      otherCountry: "Autre (non listé)",
+      selectCategory: "Choisissez une catégorie",
+      cat_Individual: "Participant(e) individuel(le)",
+      cat_Student: "Étudiant(e)",
+      cat_Farmer: "Agriculteur / agricultrice",
+      cat_Exhibitor: "Exposant",
+      cat_Speaker: "Intervenant(e) / invité(e)",
+      cat_Media: "Médias",
+      cat_Other: "Autre",
+      errQEmpty: "Veuillez entrer votre e-mail ou votre référence.",
+      errNameEmpty: "Veuillez entrer votre nom complet.",
+      errShort: "Veuillez taper au moins 2 lettres.",
+      errEmailEmpty: "Veuillez entrer votre e-mail.",
+      errWord: "Veuillez entrer le code du jour. Il est affiché à l'accueil.",
+      errBadWord: "Ce code n'est pas correct. Vérifiez le tableau à l'accueil.",
+      errPin: "Veuillez entrer le PIN de l'équipe.",
+      errBadPin: "PIN incorrect. Veuillez réessayer.",
+      errMultiple: "Beaucoup de personnes portent ce nom. Utilisez plutôt votre e-mail ou votre référence.",
+      errSlow: "Le réseau est lent. Veuillez réessayer. Vos informations sont conservées.",
+      errServer: "Un problème est survenu de notre côté. Réessayez, ou demandez à un membre de l'équipe 6AOC.",
+      errInvalid: "Certaines informations ne sont pas valides. Vérifiez et réessayez.",
+      vName: "Veuillez entrer votre nom complet.",
+      vEmail: "Veuillez entrer un e-mail valide, par ex. nom@exemple.com.",
+      vPhone: "Veuillez entrer votre numéro avec l'indicatif du pays.",
+      vCountry: "Veuillez choisir votre pays.",
+      vOther: "Veuillez taper votre pays.",
+      vPart: "Veuillez choisir en présentiel ou en ligne.",
+      vCat: "Veuillez choisir une catégorie.",
+      vConsent: "Veuillez cocher la case pour accepter.",
+      vSummary: "Veuillez corriger les champs signalés.",
+      qrEyebrow: "Aidez les autres à s'enregistrer",
+      qrTitle: "QR d'enregistrement",
+      qrText: "Scannez le code ou ouvrez le lien pour vous enregistrer.",
+      qrCopy: "Copier le lien",
+      qrPng: "Télécharger le QR (PNG)",
+      qrPdf: "Télécharger l'affiche (PDF)",
+      qrSvg: "Télécharger pour l'impression (SVG)",
+      qrShare: "Partager",
+      qrAlt: "Code QR qui ouvre afronet.bio/6aoc/checkin",
+      copied: "Copié !",
+      copyFail: "Copie impossible. Appuyez longuement sur le lien.",
+      shareTitle: "Enregistrement 6AOC",
+      shareText: "Enregistrez-vous à la 6e Conférence africaine sur l'agriculture biologique :",
+      help: "Besoin d'aide ? Demandez à un membre de l'équipe 6AOC",
+      saFound: "{n} résultat(s) trouvé(s).",
+      saDone: "Enregistrement terminé.",
+      arTitle: "Vous êtes déjà inscrit(e)",
+      arLeadEmail: "Cet e-mail est déjà inscrit. Inutile de vous réinscrire. Est-ce bien vous ?",
+      arLeadName: "Une personne portant ce nom est déjà inscrite. Inutile de vous réinscrire. Est-ce bien vous ?",
+      arNotMe: "Veuillez demander à un membre de l'équipe 6AOC de vous aider à vous enregistrer. Vos informations sont conservées dans le formulaire.",
+      arNotMeTeam: "Vérifiez les informations de la personne, puis cherchez-la par référence ou avec une autre orthographe."
+    }
+  };
+
+  // value sent to the backend (English), label key
+  var CATEGORIES = [["Individual participant", "cat_Individual"], ["Student", "cat_Student"], ["Farmer", "cat_Farmer"], ["Exhibitor", "cat_Exhibitor"], ["Speaker/Guest", "cat_Speaker"], ["Media", "cat_Media"], ["Other", "cat_Other"]];
+  var COUNTRIES = [
+    ["Algeria", "Algérie"], ["Angola", "Angola"], ["Benin", "Bénin"], ["Botswana", "Botswana"], ["Burkina Faso", "Burkina Faso"],
+    ["Burundi", "Burundi"], ["Cabo Verde", "Cap-Vert"], ["Cameroon", "Cameroun"], ["Central African Republic", "République centrafricaine"],
+    ["Chad", "Tchad"], ["Comoros", "Comores"], ["Congo", "Congo"], ["DR Congo", "RD Congo"], ["Côte d'Ivoire", "Côte d'Ivoire"],
+    ["Djibouti", "Djibouti"], ["Egypt", "Égypte"], ["Equatorial Guinea", "Guinée équatoriale"], ["Eritrea", "Érythrée"],
+    ["Eswatini", "Eswatini"], ["Ethiopia", "Éthiopie"], ["Gabon", "Gabon"], ["Gambia", "Gambie"], ["Ghana", "Ghana"],
+    ["Guinea", "Guinée"], ["Guinea-Bissau", "Guinée-Bissau"], ["Kenya", "Kenya"], ["Lesotho", "Lesotho"], ["Liberia", "Liberia"],
+    ["Libya", "Libye"], ["Madagascar", "Madagascar"], ["Malawi", "Malawi"], ["Mali", "Mali"], ["Mauritania", "Mauritanie"],
+    ["Mauritius", "Maurice"], ["Morocco", "Maroc"], ["Mozambique", "Mozambique"], ["Namibia", "Namibie"], ["Niger", "Niger"],
+    ["Nigeria", "Nigeria"], ["Rwanda", "Rwanda"], ["São Tomé and Príncipe", "Sao Tomé-et-Principe"], ["Senegal", "Sénégal"],
+    ["Seychelles", "Seychelles"], ["Sierra Leone", "Sierra Leone"], ["Somalia", "Somalie"], ["South Africa", "Afrique du Sud"],
+    ["South Sudan", "Soudan du Sud"], ["Sudan", "Soudan"], ["Tanzania", "Tanzanie"], ["Togo", "Togo"], ["Tunisia", "Tunisie"],
+    ["Uganda", "Ouganda"], ["Zambia", "Zambie"], ["Zimbabwe", "Zimbabwe"]
+  ];
+  var VIEWS = ["loading", "holding", "closed", "slow", "find", "confirm", "success", "notfound", "register"];
+  var GATED = ["find", "confirm", "notfound", "register"];
+  var PIN_KEY = "aocTeamPin", WORD_KEY = "aocWord";
+
+  var state = {
+    lang: A.getLang(),
+    view: "loading",
+    status: null,
+    mode: "id",
+    matches: [],
+    success: null,
+    busy: false,
+    team: A.params.get("team") === "1",
+    pinSaved: false,
+    timer: null
+  };
+  state.pinSaved = state.team && !!A.sget(PIN_KEY);
+
+  function $(id) { return document.getElementById(id); }
+  function each(list, fn) { Array.prototype.forEach.call(list, fn); }
+  function t(k, vars) {
+    var s = S[state.lang][k];
+    if (s === undefined) s = S.en[k];
+    if (s === undefined) s = k;
+    if (vars) Object.keys(vars).forEach(function (v) { s = s.split("{" + v + "}").join(vars[v]); });
+    return s;
+  }
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function icon(id) {
+    var s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    s.setAttribute("class", "ico");
+    s.setAttribute("aria-hidden", "true");
+    var u = document.createElementNS("http://www.w3.org/2000/svg", "use");
+    u.setAttribute("href", "#" + id);
+    s.appendChild(u);
+    return s;
+  }
+  function announce(msg) { var l = $("live"); l.textContent = ""; setTimeout(function () { l.textContent = msg; }, 60); }
+
+  /* ---------- views ---------- */
+  function show(view, focus) {
+    state.view = view;
+    VIEWS.forEach(function (v) { $("v-" + v).hidden = v !== view; });
+    updateGate();
+    if (focus) {
+      var target = $("v-" + view);
+      var h = target.querySelector("h2");
+      if (target.getAttribute("tabindex") === "-1") target.focus({ preventScroll: true });
+      else if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
+      var top = target.getBoundingClientRect().top + window.pageYOffset - 12;
+      if (target.getBoundingClientRect().top < 0 || target.getBoundingClientRect().top > window.innerHeight * 0.6) window.scrollTo(0, Math.max(0, top));
+    }
+  }
+  function wordRequired() { return !!(state.status && state.status.wordRequired); }
+  function updateGate() {
+    var gated = GATED.indexOf(state.view) > -1;
+    var needWord = wordRequired(), needPin = state.team && !state.pinSaved;
+    $("word-field").hidden = !needWord;
+    $("pin-field").hidden = !needPin;
+    $("pin-saved").hidden = !(state.team && state.pinSaved);
+    $("gate").hidden = !gated || !(needWord || state.team);
+  }
+  function renderDay() {
+    var d = state.status && state.status.day;
+    $("day-label").textContent = d ? A.dayLabel(d, state.lang) : t("dates");
+  }
+  function renderClosed() {
+    var s = state.status || {};
+    var nx = Date.parse(s.nextOpen);
+    $("closed-text").textContent = isNaN(nx) ? t("closedOver") : t("closedText", { time: A.timeFor(state.lang, s.opensAt || "07:00"), date: A.dateLong(nx, state.lang) });
+  }
+
+  /* ---------- language ---------- */
+  function fillSelect(sel, items, placeholder) {
+    var v = sel.value;
+    sel.innerHTML = "";
+    var o = el("option", "", placeholder);
+    o.value = "";
+    sel.appendChild(o);
+    items.forEach(function (it) {
+      if (it.group) {
+        var g = document.createElement("optgroup");
+        g.label = it.group;
+        it.items.forEach(function (x) { var op = el("option", "", x[1]); op.value = x[0]; g.appendChild(op); });
+        sel.appendChild(g);
+      } else {
+        var op = el("option", "", it[1]);
+        op.value = it[0];
+        sel.appendChild(op);
+      }
+    });
+    sel.value = v;
+  }
+  var collators = {};
+  function collator() {
+    if (!collators[state.lang]) collators[state.lang] = window.Intl && Intl.Collator ? new Intl.Collator(state.lang, { sensitivity: "base" }) : { compare: function (a, b) { return a < b ? -1 : a > b ? 1 : 0; } };
+    return collators[state.lang];
+  }
+  function fillSelects() {
+    var fr = state.lang === "fr";
+    var list = COUNTRIES.filter(function (c) { return c[0] !== "Zambia"; })
+      .map(function (c) { return [c[0], fr ? c[1] : c[0]]; })
+      .sort(function (a, b) { return collator().compare(a[1], b[1]); });
+    fillSelect($("r-country"), [
+      { group: t("hostCountry"), items: [["Zambia", fr ? "Zambie" : "Zambia"]] },
+      { group: t("africanCountries"), items: list },
+      ["Other", t("otherCountry")]
+    ], t("selectCountry"));
+    fillSelect($("r-cat"), CATEGORIES.map(function (c) { return [c[0], t(c[1])]; }), t("selectCategory"));
+  }
+  function applyLang() {
+    document.documentElement.lang = state.lang;
+    document.title = t("docTitle");
+    each(document.querySelectorAll("[data-t]"), function (n) { n.textContent = t(n.getAttribute("data-t")); });
+    each(document.querySelectorAll("[data-t-alt]"), function (n) { n.alt = t(n.getAttribute("data-t-alt")); });
+    each(document.querySelectorAll(".lang button"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-lang") === state.lang ? "true" : "false"); });
+    window.AOCQR_STRINGS = {
+      "Copied!": t("copied"),
+      "Couldn't copy. Press and hold the link instead.": t("copyFail"),
+      "6AOC check-in": t("shareTitle"),
+      "Check in to the 6th African Organic Conference:": t("shareText")
+    };
+    var share = document.querySelector("[data-aqr-share]");
+    if (share) share.href = "https://wa.me/?text=" + encodeURIComponent(t("shareText") + " https://afronet.bio/6aoc/checkin");
+    // The country/category lists are only built once the register form is needed
+    if ($("r-country").options.length) fillSelects();
+    setMode(state.mode, true);
+    renderDay();
+    renderClosed();
+    if (state.matches.length) renderConfirm();
+    if (state.success) renderSuccess();
+    // refresh visible validation messages in the new language
+    if (state.regTried) validateRegister(false);
+    A.renderBanner(state.lang);
+  }
+  each(document.querySelectorAll(".lang button"), function (b) {
+    b.addEventListener("click", function () {
+      state.lang = b.getAttribute("data-lang");
+      A.setLang(state.lang);
+      applyLang();
+    });
+  });
+
+  /* ---------- errors and busy ---------- */
+  function fieldErr(id, msg) {
+    var input = $(id), box = $(id + "-err");
+    if (box) box.textContent = msg || "";
+    if (input) { if (msg) input.setAttribute("aria-invalid", "true"); else input.removeAttribute("aria-invalid"); }
+  }
+  function setAlert(id, msg, retry, info) {
+    var box = $(id);
+    box.innerHTML = "";
+    box.className = "alert" + (info ? " alert--info" : "");
+    if (!msg) return;
+    box.appendChild(icon("i-alert"));
+    var body = el("div");
+    body.appendChild(el("p", "", msg));
+    if (retry) {
+      var b = el("button", "btn btn--ghost");
+      b.type = "button";
+      b.appendChild(el("span", "spin"));
+      b.appendChild(el("span", "", t("tryAgain")));
+      b.addEventListener("click", function () { if (!state.busy) retry(b); });
+      body.appendChild(b);
+    }
+    box.appendChild(body);
+  }
+  function clearAlerts() { ["find-alert", "confirm-alert", "reg-alert"].forEach(function (id) { setAlert(id, ""); }); }
+  function busy(btn, on) {
+    state.busy = on;
+    each(document.querySelectorAll("main button"), function (b) { b.disabled = on; });
+    if (btn) {
+      btn.classList.toggle("is-busy", on);
+      if (on) btn.setAttribute("aria-busy", "true"); else btn.removeAttribute("aria-busy");
+    }
+  }
+
+  function word() { return $("word").value.trim().toUpperCase(); }
+  function pin() { return state.pinSaved ? A.sget(PIN_KEY) : $("pin").value.trim(); }
+  function gateOk() {
+    fieldErr("word", "");
+    fieldErr("pin", "");
+    if (wordRequired() && !word()) { updateGate(); fieldErr("word", t("errWord")); $("word").focus(); return false; }
+    if (state.team && !pin()) { updateGate(); fieldErr("pin", t("errPin")); $("pin").focus(); return false; }
+    return true;
+  }
+  function gatePayload(p) {
+    if (wordRequired() || word()) p.word = word();
+    p.method = state.team ? "team" : "self";
+    if (state.team) p.pin = pin();
+    return p;
+  }
+
+  // Shared handling for error codes; returns true when handled in place
+  function handleErr(r, alertId, retry) {
+    var code = r && r.error;
+    if (code === "WORD_REQUIRED" || code === "BAD_WORD") {
+      if (state.status) state.status.wordRequired = true;
+      updateGate();
+      fieldErr("word", t(code === "BAD_WORD" ? "errBadWord" : "errWord"));
+      $("word").focus();
+      $("word").select();
+      return;
+    }
+    if (code === "BAD_PIN") {
+      A.sset(PIN_KEY, "");
+      state.pinSaved = false;
+      $("pin").value = "";
+      updateGate();
+      fieldErr("pin", t("errBadPin"));
+      $("pin").focus();
+      return;
+    }
+    if (code === "CLOSED") { loadStatus(true); return; }
+    if (code === "NOT_CONFIGURED") { show("holding", true); return; }
+    if (code === "TIMEOUT" || code === "NETWORK") { setAlert(alertId, t("errSlow"), retry); return; }
+    if (code === "INVALID_INPUT") { setAlert(alertId, t("errInvalid")); return; }
+    setAlert(alertId, t("errServer"), retry);
+  }
+
+  /* ---------- status ---------- */
+  function schedule(ms) {
+    clearTimeout(state.timer);
+    state.timer = setTimeout(function () { loadStatus(false); }, ms);
+  }
+  function loadStatus(fromAction) {
+    if (!A.configured) { show("holding"); return; }
+    A.api("status").then(function (r) {
+      if (!r.ok) {
+        if (r.error === "NOT_CONFIGURED") { show("holding"); return; }
+        if (!state.status || fromAction) {
+          if (A.beforeOpening()) show("holding"); else show("slow");
+        }
+        schedule(A.beforeOpening() ? 5 * 60000 : 60000);
+        return;
+      }
+      state.status = r;
+      if (!$("word").value) {
+        var saved = A.sget(WORD_KEY + (r.day || ""));
+        if (saved) $("word").value = saved;
+      }
+      renderDay();
+      if (r.open) {
+        if (["loading", "holding", "closed", "slow"].indexOf(state.view) > -1) show("find");
+        else updateGate();
+        schedule(5 * 60000);
+      } else {
+        renderClosed();
+        if (A.beforeOpening()) show("holding");
+        else if (state.view !== "success" && (state.view !== "register" || fromAction)) show("closed", !!fromAction);
+        var nx = Date.parse(r.nextOpen);
+        schedule(isNaN(nx) ? 30 * 60000 : Math.min(Math.max(nx - A.now() + 3000, 15000), 10 * 60000));
+      }
+    });
+  }
+  $("slow-retry").addEventListener("click", function () {
+    show("loading");
+    loadStatus(true);
+  });
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible" && !state.busy && A.configured && state.view !== "holding") loadStatus(false);
+  });
+
+  /* ---------- step 1: find ---------- */
+  function setMode(m, keepValue) {
+    state.mode = m;
+    var q = $("q");
+    var byName = m === "name";
+    $("q-label").textContent = t(byName ? "qLabelName" : "qLabel");
+    $("find-lead").textContent = t(byName ? "findLeadName" : "findLead");
+    $("mode-toggle").textContent = t(byName ? "byId" : "byName");
+    q.setAttribute("inputmode", byName ? "text" : "email");
+    q.setAttribute("autocomplete", byName ? "name" : "email");
+    q.setAttribute("autocapitalize", byName ? "words" : "off");
+    q.placeholder = byName ? "" : "name@example.com";
+    if (!keepValue) q.value = "";
+    fieldErr("q", "");
+  }
+  $("mode-toggle").addEventListener("click", function () {
+    setMode(state.mode === "name" ? "id" : "name");
+    setAlert("find-alert", "");
+    $("q").focus();
+  });
+
+  // "064", "grp-9", "W1" -> "6AOC-064", "6AOC-GRP-009", "6AOC-W001"
+  function normaliseQuery(q) {
+    q = q.trim().replace(/\s+/g, " ");
+    if (q.indexOf("@") > -1) return q.replace(/\s/g, "").toLowerCase();
+    var m = /^(?:6\s*aoc[\s-]*)?(grp[\s-]*|w[\s-]*)?(\d{1,4})$/i.exec(q);
+    if (m) {
+      var pre = m[1] ? m[1].replace(/[\s-]/g, "").toUpperCase() : "";
+      var n = m[2].length < 3 ? ("00" + m[2]).slice(-3) : m[2];
+      return "6AOC-" + (pre === "GRP" ? "GRP-" : pre) + n;
+    }
+    if (/^6\s*aoc/i.test(q)) return q.toUpperCase().replace(/\s/g, "");
+    return q;
+  }
+
+  function lookup(query, btn, ctx) {
+    busy(btn, true);
+    clearAlerts();
+    var p = {};
+    if (wordRequired() || word()) p.word = word();
+    p.query = query;
+    if (p.word) A.sset(WORD_KEY + ((state.status && state.status.day) || ""), p.word);
+    A.api("lookup", p).then(function (r) {
+      busy(btn, false);
+      if (r.ok) {
+        var m = r.matches || [];
+        if (!m.length) { notFound(query); return; }
+        state.already = null;
+        state.matches = m;
+        renderConfirm();
+        show("confirm", true);
+        announce(t("saFound", { n: m.length }));
+        return;
+      }
+      if (r.error === "NOT_FOUND") { notFound(query); return; }
+      if (r.error === "MULTIPLE") {
+        if (ctx === "confirm") { fieldErr("q2", t("errMultiple")); $("q2").focus(); return; }
+        setMode("id");
+        show("find");
+        setAlert("find-alert", t("errMultiple"), null, true);
+        $("q").focus();
+        return;
+      }
+      handleErr(r, ctx === "confirm" ? "confirm-alert" : "find-alert", function (b) { lookup(query, b, ctx); });
+    });
+  }
+
+  $("find-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (state.busy) return;
+    setAlert("find-alert", "");
+    var raw = $("q").value.trim();
+    if (!raw) { fieldErr("q", t(state.mode === "name" ? "errNameEmpty" : "errQEmpty")); $("q").focus(); return; }
+    if (raw.length < 2) { fieldErr("q", t("errShort")); $("q").focus(); return; }
+    fieldErr("q", "");
+    if (!gateOk()) return;
+    var q = state.mode === "name" ? raw.replace(/\s+/g, " ") : normaliseQuery(raw);
+    lookup(q, $("find-btn"), "find");
+  });
+
+  /* ---------- step 2: confirm ---------- */
+  function matchCard(m, multi) {
+    var card = el("div", "match");
+    card.appendChild(el("p", "match__name", m.name || ""));
+    var dl = el("dl");
+    [["i-org", "lOrg", m.org], ["i-pin", "lCountry", m.country], ["i-mail", "lEmail", m.emailMasked]].forEach(function (r) {
+      if (!r[2]) return;
+      var row = el("div");
+      var dt = el("dt");
+      dt.appendChild(icon(r[0]));
+      dt.appendChild(el("span", "sr-only", t(r[1])));
+      row.appendChild(dt);
+      row.appendChild(el("dd", "", r[2]));
+      dl.appendChild(row);
+    });
+    card.appendChild(dl);
+    if (m.checkedInToday) {
+      var b = el("p", "badge");
+      b.appendChild(document.createTextNode(t("badgeToday")));
+      card.appendChild(b);
+    }
+    if (multi) {
+      var btn = el("button", "btn");
+      btn.type = "button";
+      btn.appendChild(el("span", "spin"));
+      btn.appendChild(icon("i-check"));
+      btn.appendChild(el("span", "", t("thisIsMe")));
+      btn.setAttribute("aria-label", t("thisIsMe") + ": " + (m.name || ""));
+      btn.addEventListener("click", function () { if (!state.busy) checkin(m, btn); });
+      card.appendChild(btn);
+    }
+    return card;
+  }
+  function renderConfirm() {
+    var m = state.matches, multi = m.length > 1, ar = state.already;
+    $("h-confirm").textContent = ar ? t("arTitle") : multi ? t("whichOne", { n: m.length }) : t("isThisYou");
+    $("confirm-lead").textContent = ar ? t(ar.matchedBy === "name" ? "arLeadName" : "arLeadEmail") : multi ? t("whichLead") : "";
+    $("confirm-lead").hidden = !(multi || ar);
+    var box = $("matches");
+    box.innerHTML = "";
+    m.forEach(function (x) { box.appendChild(matchCard(x, multi)); });
+    $("confirm-single").hidden = multi;
+    $("email-form").hidden = !multi;
+  }
+  $("yes-btn").addEventListener("click", function () { if (!state.busy && state.matches[0]) checkin(state.matches[0], $("yes-btn")); });
+  // ALREADY_REGISTERED came from the walk-in form: back to the form with its data kept
+  function backToRegister(notMe) {
+    state.already = null;
+    state.matches = [];
+    clearAlerts();
+    show("register", true);
+    if (notMe) setAlert("reg-alert", t(state.team ? "arNotMeTeam" : "arNotMe"), null, true);
+  }
+  $("no-btn").addEventListener("click", function () {
+    if (state.already) { backToRegister(true); return; }
+    notFound($("q").value.trim());
+  });
+  $("confirm-back").addEventListener("click", function () {
+    if (state.already) { backToRegister(false); return; }
+    state.matches = [];
+    clearAlerts();
+    show("find", true);
+    $("q").focus();
+  });
+  $("email-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (state.busy) return;
+    var v = $("q2").value.trim();
+    if (!v) { fieldErr("q2", t("errEmailEmpty")); $("q2").focus(); return; }
+    fieldErr("q2", "");
+    if (!gateOk()) return;
+    lookup(normaliseQuery(v), $("email-btn"), "confirm");
+  });
+
+  function checkin(m, btn) {
+    clearAlerts();
+    if (!gateOk()) return;
+    busy(btn, true);
+    var p = gatePayload({ ref: m.ref });
+    A.api("checkin", p).then(function (r) {
+      busy(btn, false);
+      if (r.ok) {
+        rememberPin(p.pin);
+        state.success = { name: r.name || m.name, day: r.day || (state.status && state.status.day), time: r.time, already: !!r.already };
+        done();
+        return;
+      }
+      if (r.error === "NOT_FOUND") { notFound($("q").value.trim()); return; }
+      handleErr(r, "confirm-alert", function (b) { checkin(m, b); });
+    });
+  }
+  function rememberPin(p) {
+    if (!state.team || state.pinSaved || !p) return;
+    A.sset(PIN_KEY, p);
+    state.pinSaved = true;
+    $("pin").value = "";
+  }
+  $("pin-change").addEventListener("click", function () {
+    A.sset(PIN_KEY, "");
+    state.pinSaved = false;
+    updateGate();
+    $("pin").focus();
+  });
+
+  /* ---------- success ---------- */
+  function renderSuccess() {
+    var s = state.success;
+    if (!s) return;
+    var day = s.day || "";
+    if (s.already) {
+      $("h-success").textContent = t("already");
+      $("success-time").textContent = t("alreadyLine", { name: s.name, n: day, time: A.timeFor(state.lang, s.time || "") });
+    } else {
+      $("h-success").textContent = t("doneTitle", { n: day, name: s.name });
+      $("success-time").textContent = s.time ? t("doneTime", { time: A.timeFor(state.lang, s.time) }) : "";
+    }
+    $("success-ref-wrap").hidden = !s.ref;
+    $("success-ref").textContent = s.ref || "";
+  }
+  function done() {
+    renderSuccess();
+    // replay the tick animation
+    var tick = document.querySelector(".tick");
+    var clone = tick.cloneNode(true);
+    tick.parentNode.replaceChild(clone, tick);
+    show("success", true);
+    announce(t("saDone"));
+    if (navigator.vibrate) { try { navigator.vibrate(60); } catch (e) {} }
+  }
+  $("again-btn").addEventListener("click", function () {
+    state.matches = [];
+    state.already = null;
+    state.success = null;
+    state.regTried = false;
+    clearAlerts();
+    $("q2").value = "";
+    fieldErr("q2", "");
+    resetRegister();
+    setMode("id");
+    show("find", true);
+    $("q").focus();
+    if (state.status && !state.status.open) loadStatus(true);
+  });
+
+  /* ---------- not found ---------- */
+  function notFound(query) {
+    query = query || "";
+    if (query.indexOf("@") > -1) { if (!$("r-email").value) $("r-email").value = query; }
+    else if (query && !/^6AOC-/i.test(query) && !$("r-name").value) $("r-name").value = query;
+    show("notfound", true);
+  }
+  $("nf-retry").addEventListener("click", function () {
+    show("find", true);
+    $("q").focus();
+    $("q").select();
+  });
+  $("nf-register").addEventListener("click", function () {
+    if (!$("r-country").options.length) fillSelects();
+    show("register", true);
+  });
+
+  /* ---------- register ---------- */
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  function regValues() {
+    var part = document.querySelector('input[name="participation"]:checked');
+    var country = $("r-country").value;
+    return {
+      fullName: $("r-name").value.trim().replace(/\s+/g, " "),
+      email: $("r-email").value.trim().replace(/\s/g, ""),
+      phone: $("r-phone").value.trim(),
+      org: $("r-org").value.trim(),
+      country: country === "Other" ? $("r-other").value.trim() : country,
+      countryChoice: country,
+      participation: part ? part.value : "",
+      category: $("r-cat").value,
+      consent: $("r-consent").checked
+    };
+  }
+  function validateRegister(focusFirst) {
+    var v = regValues(), first = null;
+    function check(id, bad, key) {
+      fieldErr(id, bad ? t(key) : "");
+      if (bad && !first) first = id;
+    }
+    check("r-name", v.fullName.length < 2, "vName");
+    check("r-email", !EMAIL_RE.test(v.email), "vEmail");
+    check("r-phone", v.phone.replace(/[^\d]/g, "").length < 7 || /[^\d\s+()\-.]/.test(v.phone), "vPhone");
+    check("r-country", !v.countryChoice, "vCountry");
+    if (v.countryChoice === "Other") check("r-other", v.country.length < 2, "vOther"); else fieldErr("r-other", "");
+    $("r-part-err").textContent = v.participation ? "" : t("vPart");
+    if (!v.participation && !first) first = "r-part";
+    check("r-cat", !v.category, "vCat");
+    $("r-consent-err").textContent = v.consent ? "" : t("vConsent");
+    if (v.consent) $("r-consent").removeAttribute("aria-invalid"); else $("r-consent").setAttribute("aria-invalid", "true");
+    if (!v.consent && !first) first = "r-consent";
+    if (first && focusFirst) {
+      setAlert("reg-alert", t("vSummary"));
+      var f = first === "r-part" ? document.querySelector('input[name="participation"]') : $(first);
+      f.focus();
+    } else if (!first) {
+      setAlert("reg-alert", "");
+    }
+    return first ? null : v;
+  }
+  function resetRegister() {
+    $("reg-form").reset();
+    $("r-other-field").hidden = true;
+    ["r-name", "r-email", "r-phone", "r-country", "r-other", "r-cat"].forEach(function (id) { fieldErr(id, ""); });
+    $("r-part-err").textContent = "";
+    $("r-consent-err").textContent = "";
+    $("r-consent").removeAttribute("aria-invalid");
+    setAlert("reg-alert", "");
+  }
+  $("r-country").addEventListener("change", function () {
+    var other = this.value === "Other";
+    $("r-other-field").hidden = !other;
+    if (other) $("r-other").focus();
+    if (state.regTried) validateRegister(false);
+  });
+  each($("reg-form").querySelectorAll("input, select"), function (n) {
+    n.addEventListener("change", function () { if (state.regTried) validateRegister(false); });
+  });
+  $("reg-back").addEventListener("click", function () { show("notfound", true); });
+  $("reg-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (state.busy) return;
+    state.regTried = true;
+    var v = validateRegister(true);
+    if (!v) return;
+    submitRegister(v, $("reg-btn"));
+  });
+  function submitRegister(v, btn) {
+    if (!gateOk()) return;
+    busy(btn, true);
+    setAlert("reg-alert", "");
+    var p = gatePayload({
+      fullName: v.fullName, email: v.email, phone: v.phone, org: v.org, country: v.country,
+      participation: v.participation, category: v.category, consent: true
+    });
+    A.api("register", p).then(function (r) {
+      busy(btn, false);
+      if (r.ok) {
+        rememberPin(p.pin);
+        state.success = { name: r.name || v.fullName, day: r.day || (state.status && state.status.day), time: r.time, ref: r.ref, already: false };
+        done();
+        return;
+      }
+      if (r.error === "ALREADY_REGISTERED" && r.ref) {
+        // Check in with the existing ref (never by email: a name match may be under another email)
+        state.already = { matchedBy: r.matchedBy };
+        state.matches = [{ ref: r.ref, name: r.name || v.fullName, emailMasked: r.emailMasked || "" }];
+        renderConfirm();
+        show("confirm", true);
+        return;
+      }
+      if (r.error === "ALREADY_REGISTERED") { setAlert("reg-alert", t(state.team ? "arNotMeTeam" : "arNotMe"), null, true); return; }
+      handleErr(r, "reg-alert", function (b) { submitRegister(v, b); });
+      if (r.error !== "WORD_REQUIRED" && r.error !== "BAD_WORD" && r.error !== "BAD_PIN") $("reg-alert").scrollIntoView({ block: "center" });
+    });
+  }
+
+  /* ---------- start ---------- */
+  applyLang();
+  if (!A.configured) show("holding");
+  else loadStatus(false);
+})();

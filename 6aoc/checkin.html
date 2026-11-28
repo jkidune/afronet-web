@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0f1f15" media="(prefers-color-scheme: dark)">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>6AOC check-in · 6th African Organic Conference</title>
+    <meta name="description" content="Check in to the 6th African Organic Conference (6AOC), 1–4 December 2026, Mika Convention Center, Chongwe, Lusaka, Zambia.">
+    <link rel="canonical" href="https://afronet.bio/6aoc/checkin" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://afronet.bio/6aoc/checkin" />
+    <meta property="og:title" content="6AOC check-in" />
+    <meta property="og:description" content="Check in to the 6th African Organic Conference, 1–4 December 2026, Lusaka, Zambia." />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicons/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicons/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicons/favicon-16x16.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+    <link rel="preconnect" href="https://cms.afronet.bio">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@700&amp;family=Inter:wght@400;600;700&amp;display=swap" onload="this.onload=null;this.rel=&#39;stylesheet&#39;">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@700&amp;family=Inter:wght@400;600;700&amp;display=swap"></noscript>
+    <style>
+        :root {
+            --green: #1f5130;
+            --green-hover: #173f25;
+            --gold: #d4a017;
+            --gold-text: #7a5a00;
+            --gold-soft: #fdf3d6;
+            --soft: #e8f3ea;
+            --bg: #ffffff;
+            --bg-2: #f6faf7;
+            --surface: #ffffff;
+            --text: #1f2937;
+            --head: #1f5130;
+            --muted: #4b5563;
+            --line: #dbe7dd;
+            --input-line: #7d8c80;
+            --ok: #1e6b34;
+            --ok-soft: #e6f4ea;
+            --err: #b42318;
+            --err-soft: #fdecea;
+            --on-green: #ffffff;
+            --r: 12px;
+            --r-sm: 10px;
+            --heading: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            --body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            --safe-l: env(safe-area-inset-left, 0px);
+            --safe-r: env(safe-area-inset-right, 0px);
+            --safe-b: env(safe-area-inset-bottom, 0px);
+            color-scheme: light dark;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --green: #5fbf7f;
+                --green-hover: #7fd39a;
+                --gold: #e2b43a;
+                --gold-text: #f0cf75;
+                --gold-soft: #33290f;
+                --soft: #1b3324;
+                --bg: #0f1f15;
+                --bg-2: #13261a;
+                --surface: #162a1d;
+                --text: #e7efe9;
+                --head: #ffffff;
+                --muted: #b6c4ba;
+                --line: #2b4434;
+                --input-line: #6f8576;
+                --ok: #7fd39a;
+                --ok-soft: #173823;
+                --err: #ff9b8f;
+                --err-soft: #3a1714;
+                --on-green: #0f1f15;
+            }
+        }
+        *, *::before, *::after { box-sizing: border-box; }
+        html { -webkit-text-size-adjust: 100%; background: var(--bg); }
+        body {
+            margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column;
+            background: var(--bg); color: var(--text); font-family: var(--body); font-size: 16px; line-height: 1.5;
+            -webkit-font-smoothing: antialiased; overflow-x: hidden;
+        }
+        h1, h2, h3 { margin: 0; font-family: var(--heading); color: var(--head); line-height: 1.2; letter-spacing: -0.01em; }
+        p { margin: 0; }
+        a { color: var(--green); text-underline-offset: 3px; }
+        img, svg { display: block; max-width: 100%; }
+        button, input, select { font: inherit; color: inherit; }
+        [hidden] { display: none !important; }
+        :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+        .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+        .skip { position: absolute; left: 12px; top: -80px; z-index: 100; padding: 12px 16px; border-radius: var(--r-sm); background: var(--green); color: var(--on-green); font-weight: 700; text-decoration: none; }
+        .skip:focus { top: 12px; }
+        .wrap { width: 100%; max-width: 528px; margin: 0 auto; padding-left: max(16px, var(--safe-l)); padding-right: max(16px, var(--safe-r)); }
+        .ico { width: 1.25em; height: 1.25em; flex: 0 0 auto; }
+
+        /* Header */
+        .top { border-bottom: 1px solid var(--line); background: var(--surface); box-shadow: inset 0 -3px 0 var(--gold); }
+        .top__in { display: flex; align-items: center; gap: 10px; min-height: 64px; padding-bottom: 3px; }
+        .top__logo { display: flex; align-items: center; gap: 10px; min-width: 0; color: var(--head); text-decoration: none; }
+        .top__logo img { width: 132px; height: auto; aspect-ratio: 198 / 48; }
+        .top__tag { padding-left: 10px; border-left: 1px solid var(--line); font: 700 16px/1 var(--heading); white-space: nowrap; }
+        .lang { display: inline-flex; margin-left: auto; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg-2); }
+        .lang button { min-width: 48px; min-height: 42px; padding: 0 10px; border: 0; border-radius: 999px; background: transparent; color: var(--head); font-weight: 700; font-size: 15px; cursor: pointer; }
+        .lang button[aria-pressed="true"] { background: var(--green); color: var(--on-green); }
+
+        .hero { padding-top: clamp(20px, 5vw, 32px); padding-bottom: 6px; }
+        .hero h1 { font-size: clamp(24px, 4.5vw + 10px, 32px); }
+        .hero__meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+        .pill { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 12px; border-radius: 999px; background: var(--soft); color: var(--head); font-size: 15px; font-weight: 600; }
+        .pill--gold { background: var(--gold-soft); color: var(--gold-text); }
+        .pill--day:empty { display: none; }
+
+        main { flex: 1 0 auto; padding-top: 16px; padding-bottom: 28px; }
+        .card { margin-bottom: 16px; padding: clamp(18px, 5vw, 24px); border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); }
+        .card h2 { font-size: clamp(21px, 2vw + 14px, 25px); }
+        .card__lead { margin-top: 6px; color: var(--muted); }
+        .view { animation: fade 0.22s ease-out; }
+        @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+        /* Skeleton */
+        .skel { display: block; height: 16px; margin: 10px 0; border-radius: 8px; background: linear-gradient(90deg, var(--bg-2) 0%, var(--soft) 50%, var(--bg-2) 100%); background-size: 200% 100%; animation: shimmer 1.2s linear infinite; }
+        .skel--h { height: 26px; width: 70%; }
+        .skel--btn { height: 54px; margin-top: 18px; border-radius: var(--r-sm); }
+        @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+        /* Status cards */
+        .state { text-align: center; }
+        .state__icon { display: inline-flex; align-items: center; justify-content: center; width: 64px; height: 64px; margin: 0 auto 14px; border-radius: 50%; background: var(--soft); color: var(--green); }
+        .state__icon .ico { width: 32px; height: 32px; }
+        .state__icon--gold { background: var(--gold-soft); color: var(--gold-text); }
+        .state h2 { margin-bottom: 8px; }
+        .state p + p { margin-top: 8px; }
+
+        /* Forms */
+        .field { margin-top: 16px; }
+        .field:first-child { margin-top: 0; }
+        label, .label { display: block; margin-bottom: 6px; color: var(--head); font-weight: 600; }
+        .req { color: var(--err); }
+        .opt { color: var(--muted); font-weight: 400; }
+        .input {
+            display: block; width: 100%; min-height: 54px; padding: 12px 14px; border: 1.5px solid var(--input-line); border-radius: var(--r-sm);
+            background: var(--surface); color: var(--text); font-size: 17px; line-height: 1.3; -webkit-appearance: none; appearance: none;
+        }
+        select.input { padding-right: 44px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%237d8c80' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; background-size: 20px; }
+        .input:focus { border-color: var(--green); outline: 3px solid color-mix(in srgb, var(--green) 25%, transparent); outline-offset: 0; }
+        .input[aria-invalid="true"] { border-color: var(--err); }
+        .input--code { text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; }
+        .hint { margin-top: 6px; color: var(--muted); font-size: 15px; }
+        .ferr { display: flex; gap: 6px; margin-top: 6px; color: var(--err); font-size: 15px; font-weight: 600; }
+        .ferr:empty { display: none; }
+        .choice { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .choice label { display: flex; align-items: center; gap: 10px; min-height: 54px; margin: 0; padding: 10px 14px; border: 1.5px solid var(--input-line); border-radius: var(--r-sm); font-weight: 600; cursor: pointer; }
+        .choice input { width: 22px; height: 22px; margin: 0; accent-color: var(--green); flex: 0 0 auto; }
+        .choice label:has(input:checked) { border-color: var(--green); background: var(--soft); }
+        .check { display: flex; align-items: flex-start; gap: 12px; margin-top: 18px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--bg-2); font-weight: 400; color: var(--text); cursor: pointer; }
+        .check input { width: 24px; height: 24px; margin: 0; accent-color: var(--green); flex: 0 0 auto; }
+
+        /* Buttons */
+        .btn {
+            position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+            width: 100%; min-height: 56px; margin-top: 18px; padding: 12px 20px; border: 2px solid var(--green); border-radius: var(--r-sm);
+            background: var(--green); color: var(--on-green); font-size: 18px; font-weight: 700; text-decoration: none; cursor: pointer;
+            transition: transform 0.12s ease, background-color 0.15s ease; touch-action: manipulation;
+        }
+        .btn:hover { background: var(--green-hover); border-color: var(--green-hover); color: var(--on-green); }
+        .btn:active { transform: scale(0.985); }
+        .btn--ghost { background: transparent; color: var(--green); }
+        .btn--ghost:hover { background: var(--soft); color: var(--green); }
+        .btn[disabled] { cursor: progress; opacity: 0.8; }
+        .btn .spin { display: none; }
+        .btn.is-busy .spin { display: inline-block; }
+        .btn.is-busy .ico { display: none; }
+        .spin { width: 20px; height: 20px; border: 3px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin 0.7s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .row { display: grid; grid-template-columns: 1fr; gap: 0 12px; }
+        @media (min-width: 400px) { .row--2 { grid-template-columns: 1fr 1fr; } }
+        .link { display: inline-flex; align-items: center; min-height: 48px; margin-top: 8px; padding: 0 4px; border: 0; background: none; color: var(--green); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+        /* Alerts */
+        .alert { display: flex; gap: 10px; align-items: flex-start; margin-top: 16px; padding: 12px 14px; border-radius: var(--r-sm); background: var(--err-soft); color: var(--err); font-weight: 600; }
+        .alert:empty { display: none; }
+        .alert .btn { width: auto; min-height: 48px; margin: 8px 0 0; font-size: 16px; }
+        .alert--info { background: var(--gold-soft); color: var(--gold-text); }
+
+        /* Gate (code / team PIN) */
+        .gate { padding-top: 16px; padding-bottom: 16px; }
+        .gate .field { margin-top: 12px; }
+        .gate .field:first-child { margin-top: 0; }
+        .gate__saved { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; color: var(--muted); font-size: 15px; }
+        .gate__saved .link { margin: 0; }
+
+        /* Match cards */
+        .matches { display: grid; gap: 12px; margin-top: 16px; }
+        .match { padding: 16px; border: 1.5px solid var(--line); border-radius: var(--r-sm); background: var(--bg-2); }
+        .match__name { color: var(--head); font: 700 20px/1.25 var(--heading); overflow-wrap: anywhere; }
+        .match dl { display: grid; gap: 4px; margin: 10px 0 0; }
+        .match dl div { display: flex; gap: 8px; align-items: center; color: var(--muted); overflow-wrap: anywhere; }
+        .match dt { flex: 0 0 auto; color: var(--green); }
+        .match dd { margin: 0; min-width: 0; }
+        .badge { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 4px 10px; border-radius: 999px; background: var(--ok-soft); color: var(--ok); font-size: 15px; font-weight: 700; }
+        .match .btn { margin-top: 14px; }
+
+        /* Success */
+        .done { text-align: center; }
+        .tick { width: 96px; height: 96px; margin: 4px auto 16px; border-radius: 50%; background: var(--ok); color: #fff; display: flex; align-items: center; justify-content: center; animation: pop 0.35s cubic-bezier(.2, 1.4, .5, 1) both; }
+        .tick svg { width: 54px; height: 54px; }
+        .tick path { stroke-dasharray: 30; stroke-dashoffset: 30; animation: draw 0.4s 0.2s ease-out forwards; }
+        @keyframes pop { from { transform: scale(0.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        @keyframes draw { to { stroke-dashoffset: 0; } }
+        @media (prefers-color-scheme: dark) { .tick { color: #0f1f15; } }
+        .done h2 { font-size: clamp(23px, 3vw + 14px, 29px); overflow-wrap: anywhere; }
+        .done__time { margin-top: 8px; color: var(--muted); font-size: 17px; }
+        .done__ref { display: inline-block; margin-top: 14px; padding: 10px 16px; border: 2px dashed var(--gold); border-radius: var(--r-sm); color: var(--head); font: 700 22px/1.2 ui-monospace, "SF Mono", Consolas, monospace; letter-spacing: 0.04em; }
+        .done__enjoy { margin-top: 14px; color: var(--head); font-size: 19px; font-weight: 700; }
+
+        .section-gap { margin-top: 28px; }
+        footer { padding: 20px 0 max(24px, var(--safe-b)); border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; text-align: center; }
+        footer p + p { margin-top: 4px; }
+
+        /* QR card colours in dark mode */
+        @media (prefers-color-scheme: dark) {
+            .aqr.aqr--stack { --aqr-surface: #162a1d; --aqr-text: #e7efe9; --aqr-muted: #b6c4ba; --aqr-line: #2b4434; --aqr-head: #ffffff; --aqr-soft: #1b3324; }
+            .aqr .aqr__link, .aqr .aqr__ghost { color: #7fd39a; }
+            .aqr .aqr__eyebrow { color: #f0cf75; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+            .tick path { stroke-dashoffset: 0; }
+        }
+        @media (forced-colors: active) {
+            .btn, .input, .choice label, .match { border-color: CanvasText; }
+        }
+    </style>
+    <link rel="stylesheet" href="/assets/css/6aoc-qr-card.css?v=1">
+</head>
+
+<body>
+    <a class="skip" href="#main" data-t="skip">Skip to check-in</a>
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+        <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></g></symbol>
+        <symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="4"/></g></symbol>
+        <symbol id="i-org" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16M15 9h4a1 1 0 0 1 1 1v11M3 21h18M8 8h3M8 12h3M8 16h3"/></g></symbol>
+        <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></g></symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
+        <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></g></symbol>
+        <symbol id="i-alert" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.5"/></g></symbol>
+        <symbol id="i-wifi" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 8.5a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0"/><circle cx="12" cy="19" r="1" fill="currentColor"/></g></symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
+        <symbol id="i-back" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M15 6l-6 6 6 6"/></symbol>
+        <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></g></symbol>
+        <symbol id="i-dl" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></g></symbol>
+        <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></g></symbol>
+        <symbol id="i-share" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></g></symbol>
+    </svg>
+
+    <header class="top">
+        <div class="wrap top__in">
+            <a class="top__logo" href="/6aoc" aria-label="6AOC · AfrONet">
+                <picture>
+                    <source srcset="/assets/images/logo-light.png" media="(prefers-color-scheme: dark)">
+                    <img src="/assets/images/logo-dark.png" alt="AfrONet" width="198" height="48">
+                </picture>
+                <span class="top__tag">6AOC</span>
+            </a>
+            <div class="lang" role="group" aria-label="Language / Langue">
+                <button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
+                <button type="button" data-lang="fr" aria-pressed="false" lang="fr">FR</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="wrap hero">
+        <h1 data-t="welcome">Welcome to the 6th African Organic Conference</h1>
+        <div class="hero__meta">
+            <span class="pill pill--gold pill--day" id="day-label" aria-live="polite">1–4 December 2026</span>
+            <span class="pill"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><span data-t="venue">Mika Convention Center, Lusaka</span></span>
+        </div>
+    </div>
+
+    <main class="wrap" id="main" tabindex="-1">
+        <div id="live" class="sr-only" aria-live="polite"></div>
+
+        <!-- Loading -->
+        <section class="card" id="v-loading" aria-busy="true">
+            <span class="sr-only" data-t="loading">Loading…</span>
+            <span class="skel skel--h"></span>
+            <span class="skel"></span>
+            <span class="skel" style="width:60%"></span>
+            <span class="skel" style="width:45%; margin-top:22px"></span>
+            <span class="skel skel--btn" style="margin-top:8px"></span>
+            <span class="skel skel--btn"></span>
+            <span class="skel" style="width:50%; margin-top:20px"></span>
+        </section>
+
+        <!-- Holding (before the check-in service is live) -->
+        <section class="card state view" id="v-holding" hidden aria-labelledby="h-holding">
+            <span class="state__icon state__icon--gold" aria-hidden="true"><svg class="ico"><use href="#i-cal"/></svg></span>
+            <h2 id="h-holding" data-t="holdingTitle">Check-in opens soon</h2>
+            <p data-t="holdingText">Check-in opens on 1 December 2026 at 07:00 (CAT).</p>
+            <p class="card__lead" data-t="holdingHint">Come back to this page then, or scan the QR code at the venue.</p>
+        </section>
+
+        <!-- Closed -->
+        <section class="card state view" id="v-closed" hidden aria-labelledby="h-closed">
+            <span class="state__icon" aria-hidden="true"><svg class="ico"><use href="#i-clock"/></svg></span>
+            <h2 id="h-closed" data-t="closedTitle">Check-in is closed</h2>
+            <p id="closed-text"></p>
+        </section>
+
+        <!-- Network problem while loading -->
+        <section class="card state view" id="v-slow" hidden aria-labelledby="h-slow">
+            <span class="state__icon state__icon--gold" aria-hidden="true"><svg class="ico"><use href="#i-wifi"/></svg></span>
+            <h2 id="h-slow" data-t="slowTitle">Network is slow</h2>
+            <p data-t="slowText">We couldn't reach the check-in service. Please try again.</p>
+            <button type="button" class="btn" id="slow-retry"><span class="spin" aria-hidden="true"></span><span data-t="tryAgain">Try again</span></button>
+        </section>
+
+        <!-- Gate: today's code and team PIN -->
+        <section class="card gate" id="gate" hidden aria-label="Access">
+            <div class="field" id="word-field" hidden>
+                <label for="word" data-t="wordLabel">Today's code (on the board at the registration desk)</label>
+                <input class="input input--code" id="word" name="word" type="text" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="next" aria-describedby="word-err">
+                <p class="ferr" id="word-err" aria-live="polite"></p>
+            </div>
+            <div class="field" id="pin-field" hidden>
+                <label for="pin"><svg class="ico" aria-hidden="true" style="display:inline-block;vertical-align:-4px;margin-right:6px;"><use href="#i-lock"/></svg><span data-t="pinLabel">Team PIN</span></label>
+                <input class="input" id="pin" name="pin" type="password" inputmode="numeric" autocomplete="off" aria-describedby="pin-err">
+                <p class="ferr" id="pin-err" aria-live="polite"></p>
+            </div>
+            <div class="gate__saved" id="pin-saved" hidden>
+                <span><svg class="ico" aria-hidden="true" style="display:inline-block;vertical-align:-4px;margin-right:6px;"><use href="#i-lock"/></svg><span data-t="teamOn">Team mode · PIN saved</span></span>
+                <button type="button" class="link" id="pin-change" data-t="change">Change</button>
+            </div>
+        </section>
+
+        <!-- Step 1: find me -->
+        <section class="card view" id="v-find" hidden aria-labelledby="h-find">
+            <form id="find-form" novalidate>
+                <h2 id="h-find" data-t="findTitle">Find your registration</h2>
+                <p class="card__lead" id="find-lead" data-t="findLead">Use the email you registered with, or your reference.</p>
+                <div class="field" style="margin-top:16px;">
+                    <label for="q" id="q-label" data-t="qLabel">Email or reference (6AOC-xxx)</label>
+                    <input class="input" id="q" name="q" type="text" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-describedby="q-err" required>
+                    <p class="ferr" id="q-err" aria-live="polite"></p>
+                </div>
+                <button type="submit" class="btn" id="find-btn"><span class="spin" aria-hidden="true"></span><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-t="checkIn">Check in</span></button>
+                <button type="button" class="link" id="mode-toggle" data-t="byName">Search by name instead</button>
+                <div class="alert" id="find-alert" role="alert"></div>
+            </form>
+        </section>
+
+        <!-- Step 2: confirm -->
+        <section class="card view" id="v-confirm" hidden aria-labelledby="h-confirm" tabindex="-1">
+            <h2 id="h-confirm"></h2>
+            <p class="card__lead" id="confirm-lead"></p>
+            <div class="matches" id="matches"></div>
+            <div id="confirm-single" hidden>
+                <button type="button" class="btn" id="yes-btn"><span class="spin" aria-hidden="true"></span><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-t="yes">Yes, check me in</span></button>
+                <button type="button" class="btn btn--ghost" id="no-btn"><span data-t="no">No, this is not me</span></button>
+            </div>
+            <form id="email-form" novalidate hidden style="margin-top:20px;">
+                <div class="field">
+                    <label for="q2" data-t="sureLabel">Not sure? Enter your email</label>
+                    <input class="input" id="q2" type="email" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-describedby="q2-err">
+                    <p class="ferr" id="q2-err" aria-live="polite"></p>
+                </div>
+                <button type="submit" class="btn btn--ghost" id="email-btn"><span class="spin" aria-hidden="true"></span><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><span data-t="findMe">Find me</span></button>
+            </form>
+            <div class="alert" id="confirm-alert" role="alert"></div>
+            <button type="button" class="link" id="confirm-back"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg><span data-t="back">Back</span></button>
+        </section>
+
+        <!-- Success -->
+        <section class="card done view" id="v-success" hidden aria-labelledby="h-success" tabindex="-1">
+            <div class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+            <h2 id="h-success"></h2>
+            <p class="done__time" id="success-time"></p>
+            <div id="success-ref-wrap" hidden>
+                <p class="done__time" data-t="yourRef">Your reference</p>
+                <p class="done__ref" id="success-ref"></p>
+                <p class="hint" data-t="keepRef">Keep it. You can use it to check in on the other days.</p>
+            </div>
+            <p class="done__enjoy" data-t="enjoy">Enjoy the conference!</p>
+            <button type="button" class="btn btn--ghost" id="again-btn"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg><span data-t="someoneElse">Check in someone else</span></button>
+        </section>
+
+        <!-- Not found -->
+        <section class="card state view" id="v-notfound" hidden aria-labelledby="h-notfound" tabindex="-1">
+            <span class="state__icon state__icon--gold" aria-hidden="true"><svg class="ico"><use href="#i-search"/></svg></span>
+            <h2 id="h-notfound" data-t="nfTitle">We couldn't find your registration.</h2>
+            <p class="card__lead" data-t="nfText">Check the spelling, or try the email you used to register. Not registered yet? You can register now.</p>
+            <button type="button" class="btn" id="nf-register"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg><span data-t="registerNow">Register now</span></button>
+            <button type="button" class="btn btn--ghost" id="nf-retry"><span data-t="tryAgain">Try again</span></button>
+        </section>
+
+        <!-- Quick register -->
+        <section class="card view" id="v-register" hidden aria-labelledby="h-register" tabindex="-1">
+            <form id="reg-form" novalidate>
+                <h2 id="h-register" data-t="regTitle">Register and check in</h2>
+                <p class="card__lead" data-t="regLead">It takes one minute. Fields marked * are required.</p>
+                <div class="alert" id="reg-alert" role="alert" tabindex="-1"></div>
+                <div class="field" style="margin-top:16px;">
+                    <label for="r-name"><span data-t="fFullName">Full name</span> <span class="req" aria-hidden="true">*</span></label>
+                    <input class="input" id="r-name" name="fullName" type="text" autocomplete="name" autocapitalize="words" required aria-describedby="r-name-err">
+                    <p class="ferr" id="r-name-err"></p>
+                </div>
+                <div class="field">
+                    <label for="r-email"><span data-t="fEmail">Email</span> <span class="req" aria-hidden="true">*</span></label>
+                    <input class="input" id="r-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" required aria-describedby="r-email-err">
+                    <p class="ferr" id="r-email-err"></p>
+                </div>
+                <div class="field">
+                    <label for="r-phone"><span data-t="fPhone">Phone (WhatsApp)</span> <span class="req" aria-hidden="true">*</span></label>
+                    <input class="input" id="r-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+260 97 123 4567" required aria-describedby="r-phone-hint r-phone-err">
+                    <p class="hint" id="r-phone-hint" data-t="phoneHint">Include your country code.</p>
+                    <p class="ferr" id="r-phone-err"></p>
+                </div>
+                <div class="field">
+                    <label for="r-org"><span data-t="fOrg">Organisation</span> <span class="opt" data-t="optional">(optional)</span></label>
+                    <input class="input" id="r-org" name="org" type="text" autocomplete="organization">
+                </div>
+                <div class="field">
+                    <label for="r-country"><span data-t="fCountry">Country</span> <span class="req" aria-hidden="true">*</span></label>
+                    <select class="input" id="r-country" name="country" required aria-describedby="r-country-err"></select>
+                    <p class="ferr" id="r-country-err"></p>
+                </div>
+                <div class="field" id="r-other-field" hidden>
+                    <label for="r-other"><span data-t="fOtherCountry">Your country</span> <span class="req" aria-hidden="true">*</span></label>
+                    <input class="input" id="r-other" name="countryOther" type="text" autocomplete="country-name" aria-describedby="r-other-err">
+                    <p class="ferr" id="r-other-err"></p>
+                </div>
+                <fieldset class="field" style="border:0;padding:0;margin-left:0;margin-right:0;" aria-describedby="r-part-err">
+                    <legend class="label" style="padding:0;"><span data-t="fParticipation">Participation</span> <span class="req" aria-hidden="true">*</span></legend>
+                    <div class="choice">
+                        <label><input type="radio" name="participation" value="In person"><span data-t="inPerson">In person</span></label>
+                        <label><input type="radio" name="participation" value="Online"><span data-t="online">Online</span></label>
+                    </div>
+                    <p class="ferr" id="r-part-err"></p>
+                </fieldset>
+                <div class="field">
+                    <label for="r-cat"><span data-t="fCategory">Category</span> <span class="req" aria-hidden="true">*</span></label>
+                    <select class="input" id="r-cat" name="category" required aria-describedby="r-cat-err"></select>
+                    <p class="ferr" id="r-cat-err"></p>
+                </div>
+                <label class="check" for="r-consent">
+                    <input type="checkbox" id="r-consent" name="consent" required aria-describedby="r-consent-err">
+                    <span><span data-t="consent">I agree that AfrONet stores my details for conference records.</span> <span class="req" aria-hidden="true">*</span></span>
+                </label>
+                <p class="ferr" id="r-consent-err"></p>
+                <button type="submit" class="btn" id="reg-btn"><span class="spin" aria-hidden="true"></span><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-t="regSubmit">Register and check in</span></button>
+                <button type="button" class="link" id="reg-back"><svg class="ico" aria-hidden="true"><use href="#i-back"/></svg><span data-t="back">Back</span></button>
+            </form>
+        </section>
+
+        <!-- Check-in QR (shared card) -->
+        <section class="aqr aqr--stack section-gap" data-aqr aria-labelledby="aqr-title">
+            <div class="aqr__img"><img src="https://cms.afronet.bio/wp-content/uploads/2026/11/6AOC_Checkin_QR.png" width="220" height="220" alt="QR code that opens afronet.bio/6aoc/checkin" data-t-alt="qrAlt" decoding="async"></div>
+            <div>
+                <p class="aqr__eyebrow" data-t="qrEyebrow">Help others check in</p>
+                <h2 class="aqr__title" id="aqr-title" data-t="qrTitle">Check-in QR</h2>
+                <p class="aqr__text" data-t="qrText">Scan the code or open the link to check in.</p>
+                <div class="aqr__row">
+                    <a class="aqr__link" href="https://afronet.bio/6aoc/checkin">afronet.bio/6aoc/checkin</a>
+                    <button type="button" class="aqr__ghost" data-aqr-copy hidden><svg class="aqr__ico" aria-hidden="true"><use href="#i-copy"/></svg><span data-t="qrCopy">Copy link</span></button>
+                </div>
+                <div class="aqr__dl">
+                    <a class="aqr__btn" href="https://cms.afronet.bio/wp-content/uploads/2026/11/6AOC_Checkin_QR.png" data-aqr-dl data-filename="6AOC_Checkin_QR.png" target="_blank" rel="noopener"><svg class="aqr__ico" aria-hidden="true"><use href="#i-dl"/></svg><span data-t="qrPng">Download QR (PNG)</span></a>
+                    <a class="aqr__btn" href="https://cms.afronet.bio/wp-content/uploads/2026/11/6AOC_Checkin_QR_Poster_A4.pdf" data-aqr-dl data-filename="6AOC_Checkin_QR_Poster_A4.pdf" target="_blank" rel="noopener"><svg class="aqr__ico" aria-hidden="true"><use href="#i-dl"/></svg><span data-t="qrPdf">Download poster (PDF)</span></a>
+                    <a class="aqr__btn" href="/assets/qr/6AOC_Checkin_QR.svg" download="6AOC_Checkin_QR.svg" data-aqr-dl data-filename="6AOC_Checkin_QR.svg"><svg class="aqr__ico" aria-hidden="true"><use href="#i-dl"/></svg><span data-t="qrSvg">Download for print (SVG)</span></a>
+                </div>
+                <a class="aqr__ghost" data-aqr-share href="https://wa.me/?text=Check%20in%20to%20the%206th%20African%20Organic%20Conference%3A%20https%3A%2F%2Fafronet.bio%2F6aoc%2Fcheckin" target="_blank" rel="noopener"><svg class="aqr__ico" aria-hidden="true"><use href="#i-share"/></svg><span data-t="qrShare">Share</span></a>
+            </div>
+            <p class="aqr__toast" data-aqr-toast role="status" aria-live="polite"></p>
+        </section>
+    </main>
+
+    <footer>
+        <div class="wrap">
+            <p><span data-t="help">Need help? Ask any 6AOC team member</span> · <a href="mailto:info@afronet.bio">info@afronet.bio</a></p>
+            <p>© 2026 African Organic Network (AfrONet)</p>
+        </div>
+    </footer>
+
+    <noscript><p style="padding:16px;text-align:center;">Please turn on JavaScript to check in, or ask a 6AOC team member. / Veuillez activer JavaScript ou demander à un membre de l'équipe 6AOC.</p></noscript>
+    <script src="/assets/js/6aoc-checkin-config.js?v=2" defer></script>
+    <script src="/assets/js/6aoc-checkin-api.js?v=2" defer></script>
+    <script src="/assets/js/6aoc-qr-card.js?v=1" defer></script>
+    <script src="/assets/js/6aoc-checkin.js?v=2" defer></script>
+</body>
+
+</html>
