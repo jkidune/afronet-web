@@ -191,6 +191,8 @@
         .gate .field:first-child { margin-top: 0; }
         .gate__saved { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; color: var(--muted); font-size: 15px; }
         .gate__saved .link { margin: 0; }
+        .links { display: flex; flex-direction: column; align-items: flex-start; margin-top: 8px; }
+        .links .link { min-height: 44px; margin-top: 0; text-align: left; }
 
         /* Match cards */
         .matches { display: grid; gap: 12px; margin-top: 16px; }
@@ -351,7 +353,10 @@
                     <p class="ferr" id="q-err" aria-live="polite"></p>
                 </div>
                 <button type="submit" class="btn" id="find-btn"><span class="spin" aria-hidden="true"></span><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-t="checkIn">Check in</span></button>
-                <button type="button" class="link" id="mode-toggle" data-t="byName">Search by name instead</button>
+                <div class="links">
+                    <button type="button" class="link" id="mode-toggle" data-t="byName">Search by name instead</button>
+                    <button type="button" class="link" id="find-register" data-t="notRegistered">Not registered yet? Register now</button>
+                </div>
                 <div class="alert" id="find-alert" role="alert"></div>
             </form>
         </section>
@@ -492,7 +497,7 @@
     <script src="/assets/js/6aoc-checkin-config.js?v=2" defer></script>
     <script src="/assets/js/6aoc-checkin-api.js?v=2" defer></script>
     <script src="/assets/js/6aoc-qr-card.js?v=1" defer></script>
-    <script src="/assets/js/6aoc-checkin.js?v=2" defer></script>
+    <script src="/assets/js/6aoc-checkin.js?v=3" defer></script>
 </body>
 
 </html>

@@ -37,6 +37,7 @@
       qLabelName: "Full name",
       checkIn: "Check in",
       byName: "Search by name instead",
+      notRegistered: "Not registered yet? Register now",
       byId: "Search by email or reference instead",
       isThisYou: "Is this you?",
       whichOne: "We found {n} people",
@@ -160,6 +161,7 @@
       qLabelName: "Nom complet",
       checkIn: "M'enregistrer",
       byName: "Chercher par nom",
+      notRegistered: "Pas encore inscrit ? Inscrivez-vous",
       byId: "Chercher par e-mail ou référence",
       isThisYou: "Est-ce bien vous ?",
       whichOne: "Nous avons trouvé {n} personnes",
@@ -778,7 +780,20 @@
     $("q").focus();
     $("q").select();
   });
+  // Straight from the first screen to the quick registration form; Back returns to the search
+  $("find-register").addEventListener("click", function () {
+    if (state.busy) return;
+    var q = $("q").value.trim();
+    if (q.indexOf("@") > -1 && !$("r-email").value) $("r-email").value = q.replace(/s/g, "");
+    else if (state.mode === "name" && q && !$("r-name").value) $("r-name").value = q;
+    if (!$("r-country").options.length) fillSelects();
+    state.regFrom = "find";
+    clearAlerts();
+    fieldErr("q", "");
+    show("register", true);
+  });
   $("nf-register").addEventListener("click", function () {
+    state.regFrom = "notfound";
     if (!$("r-country").options.length) fillSelects();
     show("register", true);
   });
@@ -844,7 +859,10 @@
   each($("reg-form").querySelectorAll("input, select"), function (n) {
     n.addEventListener("change", function () { if (state.regTried) validateRegister(false); });
   });
-  $("reg-back").addEventListener("click", function () { show("notfound", true); });
+  $("reg-back").addEventListener("click", function () {
+    if (state.regFrom === "find") { show("find", true); $("q").focus(); return; }
+    show("notfound", true);
+  });
   $("reg-form").addEventListener("submit", function (e) {
     e.preventDefault();
     if (state.busy) return;
