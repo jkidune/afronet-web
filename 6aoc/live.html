@@ -116,6 +116,20 @@
 
         .note { grid-column: 1 / -1; padding: calc(var(--u) * 0.9) calc(var(--u) * 1.4); border-radius: 12px; background: rgba(226, 180, 58, 0.16); color: #fbe7ae; font-size: calc(var(--u) * 1.3); font-weight: 600; text-align: center; }
         .board.has-note { grid-template-rows: auto auto 1fr auto; grid-template-areas: "note note note qr" "k1 k2 k3 qr" "days days countries qr" "split split walk qr"; }
+        .board.has-exc { grid-template-areas: "k1 k2 k3 qr" "days days countries qr" "split exc walk qr"; }
+        .board.has-exc.has-note { grid-template-areas: "note note note qr" "k1 k2 k3 qr" "days days countries qr" "split exc walk qr"; }
+        .exc { grid-area: exc; }
+        .board.has-exc .split__legend { flex-direction: column; gap: 2px; margin-top: calc(var(--u) * 0.6); font-size: calc(var(--u) * 1.15); }
+        .board.has-exc .split__legend b { font-size: calc(var(--u) * 1.45); }
+        .panel.exc { padding: calc(var(--u) * 1) calc(var(--u) * 1.3); }
+        .exc h2 { margin-bottom: calc(var(--u) * 0.5); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .exc__list li > span:last-child { white-space: nowrap; }
+        .exc__list { margin: 0; padding: 0; list-style: none; display: grid; gap: calc(var(--u) * 0.25); }
+        .exc__list li { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: calc(var(--u) * 0.6); font-size: calc(var(--u) * 1.1); line-height: 1.25; }
+        .exc__list .name { position: relative; min-width: 0; padding-bottom: calc(var(--u) * 0.3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .exc__list .name i { position: absolute; left: 0; bottom: 0; height: 4px; border-radius: 2px; background: var(--gold); }
+        .exc__list b { font-family: var(--heading); font-size: calc(var(--u) * 1.3); font-variant-numeric: tabular-nums; }
+        .exc__list small { color: var(--muted); font-size: calc(var(--u) * 0.95); }
         .board.has-note .note { grid-area: note; }
 
         .empty { color: var(--muted); }
@@ -135,11 +149,14 @@
                 grid-template-areas: "note note" "k1 k1" "k2 k3" "days days" "countries countries" "split walk" "qr qr";
             }
             .board:not(.has-note) { grid-template-areas: "k1 k1" "k2 k3" "days days" "countries countries" "split walk" "qr qr"; }
+            .board.has-exc { grid-template-areas: "k1 k1" "k2 k3" "days days" "countries countries" "split walk" "exc exc" "qr qr"; }
+            .board.has-exc.has-note { grid-template-areas: "note note" "k1 k1" "k2 k3" "days days" "countries countries" "split walk" "exc exc" "qr qr"; }
             .qr { flex-direction: row; flex-wrap: wrap; text-align: left; }
             .qr__img { max-width: calc(var(--u) * 14); }
         }
         @media (max-width: 480px) {
             .board, .board.has-note, .board:not(.has-note) { grid-template-columns: 1fr; grid-template-areas: "note" "k1" "k2" "k3" "days" "countries" "split" "walk" "qr"; }
+            .board.has-exc, .board.has-exc.has-note { grid-template-areas: "note" "k1" "k2" "k3" "days" "countries" "split" "walk" "exc" "qr"; }
             .top__title { border: 0; padding-left: 0; }
             .clist { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-flow: row; }
         }
@@ -209,6 +226,11 @@
             <p class="kpi__num skel" id="n-walk">00</p>
         </section>
 
+        <section class="panel exc" id="exc-panel" aria-labelledby="eh" hidden>
+            <h2 id="eh" data-t="excursions">Field excursions · Fri 4 Dec</h2>
+            <ul class="exc__list" id="exc-list"></ul>
+        </section>
+
         <aside class="panel qr" aria-labelledby="qh">
             <div class="qr__img"><img src="https://cms.afronet.bio/wp-content/uploads/2026/11/6AOC_Checkin_QR.png" width="240" height="240" alt="QR code that opens afronet.bio/6aoc/checkin" data-t-alt="qrAlt"></div>
             <div>
@@ -219,8 +241,8 @@
     </main>
 
     <script src="/assets/js/6aoc-checkin-config.js?v=2" defer></script>
-    <script src="/assets/js/6aoc-checkin-api.js?v=2" defer></script>
-    <script src="/assets/js/6aoc-live.js?v=2" defer></script>
+    <script src="/assets/js/6aoc-checkin-api.js?v=3" defer></script>
+    <script src="/assets/js/6aoc-live.js?v=3" defer></script>
 </body>
 
 </html>

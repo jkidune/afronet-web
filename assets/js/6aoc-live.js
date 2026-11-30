@@ -34,7 +34,9 @@
       connecting: "Connecting…",
       waiting: "Live figures appear here when check-in opens on 1 December 2026 at 07:00 (CAT).",
       offline: "Can't reach the check-in service. Retrying…",
-      noData: "No check-ins yet"
+      noData: "No check-ins yet",
+      excursions: "Field excursions · Fri 4 Dec",
+      excOfCap: "of {n}"
     },
     fr: {
       docTitle: "6AOC en direct · 6e Conférence africaine sur l'agriculture biologique",
@@ -60,7 +62,9 @@
       connecting: "Connexion…",
       waiting: "Les chiffres en direct s'afficheront ici à l'ouverture de l'enregistrement, le 1er décembre 2026 à 07h00 (CAT).",
       offline: "Service d'enregistrement injoignable. Nouvel essai…",
-      noData: "Aucun enregistrement pour l'instant"
+      noData: "Aucun enregistrement pour l'instant",
+      excursions: "Visites de terrain · ven. 4 déc.",
+      excOfCap: "sur {n}"
     }
   };
 
@@ -139,6 +143,27 @@
       li.appendChild(name);
       li.appendChild(el("b", "", num(c.count)));
       list.appendChild(li);
+    });
+
+    // field excursions (counts only)
+    var ex = d.excursions, sites = (ex && ex.sites) || [];
+    $("exc-panel").hidden = !sites.length;
+    $("board").classList.toggle("has-exc", !!sites.length);
+    var el2 = $("exc-list");
+    el2.innerHTML = "";
+    var emax = Math.max.apply(null, sites.map(function (s) { return Math.max(+s.assigned || 0, +s.cap || 0); }).concat([1]));
+    sites.forEach(function (s) {
+      var li = el("li");
+      var name = el("span", "name", s.name || s.id);
+      var line = el("i");
+      line.style.width = Math.round((+s.assigned || 0) / emax * 100) + "%";
+      name.appendChild(line);
+      li.appendChild(name);
+      var v = el("span");
+      v.appendChild(el("b", "", num(+s.assigned || 0)));
+      if (+s.cap) v.appendChild(el("small", "", " " + t("excOfCap", { n: num(+s.cap) })));
+      li.appendChild(v);
+      el2.appendChild(li);
     });
 
     // split

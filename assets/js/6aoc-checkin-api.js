@@ -27,7 +27,7 @@
     mockReady = new Promise(function (resolve, reject) {
       if (window.AOC_MOCK) return resolve(window.AOC_MOCK);
       var s = document.createElement("script");
-      s.src = "/assets/js/6aoc-checkin-mock.js?v=2";
+      s.src = "/assets/js/6aoc-checkin-mock.js?v=4";
       s.onload = function () { window.AOC_MOCK ? resolve(window.AOC_MOCK) : reject(new Error("mock")); };
       s.onerror = function () { mockReady = null; reject(new Error("mock")); };
       document.head.appendChild(s);
@@ -139,7 +139,7 @@
   function withMock(href) {
     if (mockParam !== "1") return href;
     var extra = ["mock=1"];
-    ["now", "word", "fail"].forEach(function (k) { var v = params.get(k); if (v) extra.push(k + "=" + encodeURIComponent(v)); });
+    ["now", "word", "fail", "exc"].forEach(function (k) { var v = params.get(k); if (v) extra.push(k + "=" + encodeURIComponent(v)); });
     return href + (href.indexOf("?") > -1 ? "&" : "?") + extra.join("&");
   }
 
@@ -163,6 +163,37 @@
       .replace("{word}", typeof CHECKIN_MOCK_WORD === "string" ? CHECKIN_MOCK_WORD : "MANGO");
   }
 
+  /* ---------- field excursions: French site texts (keyed by site id; English comes from the API) ---------- */
+  var EXC_FR = {
+    KATC: {
+      distance: "20,6 km · ~30 min par Airport Road",
+      focus: "Formation agréée en agriculture biologique, horticulture irriguée de petits exploitants et agriculture biologique commerciale certifiée Ecocert (~100 ha).",
+      tracks: "Volets B et C"
+    },
+    UBUNTU: {
+      distance: "~18–21 km · ~25–30 min par Airport Road",
+      focus: "Permaculture communautaire, autonomisation des coopératives et systèmes participatifs de garantie (SPG Ubumi).",
+      tracks: "Volets A et C"
+    },
+    NEWHOPE: {
+      distance: "32 km · ~50 min par Great East Road (T4)",
+      focus: "Horticulture régénératrice, aquaculture–aviculture–agroforesterie intégrées et stages agricoles pour les jeunes.",
+      tracks: "Volet A"
+    }
+  };
+  var MEETING_FR = { "Excursion Desk, Mika Convention Centre main entrance": "Comptoir des visites de terrain, entrée principale du Mika Convention Centre" };
+  // Returns the site with distance/focus/tracks in the page language (names stay as sent)
+  function excSite(site, lang) {
+    if (!site) return null;
+    var out = {};
+    Object.keys(site).forEach(function (k) { out[k] = site[k]; });
+    var fr = L(lang) === "fr" && EXC_FR[site.id];
+    if (fr) Object.keys(fr).forEach(function (k) { out[k] = fr[k]; });
+    out.label = site.shortName || site.name || site.id;
+    return out;
+  }
+  function excMeeting(text, lang) { return (L(lang) === "fr" && MEETING_FR[text]) || text || ""; }
+
   window.AOC = {
     api: api,
     mock: mockOn,
@@ -182,6 +213,8 @@
     sset: sset,
     withMock: withMock,
     renderBanner: renderBanner,
-    loadMock: loadMock
+    loadMock: loadMock,
+    excSite: excSite,
+    excMeeting: excMeeting
   };
 })();

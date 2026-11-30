@@ -79,6 +79,12 @@
         .card__num { margin-top: 4px; color: var(--head); font: 800 clamp(28px, 2vw + 16px, 38px)/1.05 var(--heading); font-variant-numeric: tabular-nums; }
         .card__sub { margin-top: 2px; color: var(--muted); font-size: 14px; }
         .card--hero { border-color: var(--gold); background: linear-gradient(160deg, var(--gold-soft), #fff 70%); }
+        .exc-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 16px; }
+        .exc-cards .card__label .pill { margin-left: 8px; vertical-align: 1px; }
+        .site-filter { display: flex; align-items: center; gap: 8px; color: var(--head); font-weight: 700; }
+        .site-filter select { min-height: 46px; width: auto; min-width: 180px; padding-right: 36px; font-size: 16px; }
+        .fv-only { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; color: var(--head); font-weight: 600; cursor: pointer; }
+        .fv-only input { width: 20px; height: 20px; accent-color: var(--green); }
         .daybars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; align-items: end; height: 44px; margin-top: 8px; }
         .daybars span { position: relative; display: block; min-height: 3px; border-radius: 4px 4px 2px 2px; background: #9cc9a8; }
         .daybars span.is-today { background: var(--gold); }
@@ -221,8 +227,8 @@
     </main>
 
     <script src="/assets/js/6aoc-checkin-config.js?v=2" defer></script>
-    <script src="/assets/js/6aoc-checkin-api.js?v=2" defer></script>
-    <script src="/assets/js/6aoc-dashboard.js?v=2" defer></script>
+    <script src="/assets/js/6aoc-checkin-api.js?v=3" defer></script>
+    <script src="/assets/js/6aoc-dashboard.js?v=4" defer></script>
 </body>
 
 </html>

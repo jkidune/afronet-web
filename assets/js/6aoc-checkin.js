@@ -128,6 +128,60 @@
       help: "Need help? Ask any 6AOC team member",
       saFound: "Found {n} result(s).",
       saDone: "Check-in complete.",
+      excEyebrow: "Field excursion",
+      excTitle: "Choose your field excursion – {date}",
+      excLead: "All three run at the same time ({from}–{to}). Rank at least {min}. We'll place you on your 1st choice, or your 2nd if it's full.",
+      excChangeLead: "Pick the new ranking for {name}, then confirm.",
+      excNeed: "Tap the sites in order of preference. {n} more to rank.",
+      excCanAdd: "You can add a 3rd choice as a backup, or confirm now.",
+      excReady: "Ready. Confirm your choices.",
+      excMax: "You can rank up to {n} sites. Tap a ranked site to remove it.",
+      excConfirm: "Confirm my choices",
+      excSkip: "Skip for now",
+      excCancel: "Cancel",
+      excChange: "Change",
+      rank1: "1st", rank2: "2nd", rank3: "3rd",
+      excRanked: "{site}, {rank} choice",
+      excRemoved: "{site} removed",
+      excNotRanked: "Not ranked",
+      excGoing: "You're going to",
+      excMoved: "Your 1st choice, {site}, was full, so we placed you on your next choice.",
+      excBackup: "Backup: {sites}",
+      lExcDate: "Date",
+      lExcCheckIn: "Check in",
+      lExcDepart: "Departs",
+      lExcReturn: "Back by",
+      excCheckInAt: "{time} at the {place}",
+      excBring: "Wear closed shoes, a hat and sunscreen, and bring water.",
+      excYours: "Your field excursion:",
+      excYoursMeta: "{date}, {time}, Excursion Desk",
+      excClosed: "Excursion sign-up has closed. Please ask at the Excursion Desk.",
+      excSkipped: "No problem. We'll ask you again next time you check in.",
+      excInvalid: "Please rank at least 2 different sites.",
+      excPinGone: "Wrong team PIN. Tap “Check in someone else” and enter the PIN again.",
+      excSaved: "Field excursion saved.",
+      excBoarding: "Boarding {time}",
+      fvLink: "Field visits – sign up",
+      fvEyebrow: "Field visits · Friday 4 December",
+      fvTitle: "Sign up for a field visit",
+      fvLead: "You don't need to check in for this. All three visits run at the same time ({from}–{to}), so rank at least {min} sites. We'll place you on your 1st choice, or your 2nd if it's full.",
+      fvPhone: "Phone number",
+      fvSitesLabel: "Rank the sites",
+      fvSubmit: "Sign me up",
+      fvStill: "Still needed: {list}.",
+      fvMissName: "your full name",
+      fvMissPhone: "your phone number",
+      fvMissSites: "{n} more site(s)",
+      fvSites: "Please rank at least 2 sites.",
+      fvSignedUp: "You're signed up for",
+      fvAlready: "You're already signed up:",
+      fvRef: "Your reference",
+      fvScreenshot: "Take a screenshot so you have it on Friday.",
+      fvNotReg: "Not registered for the conference yet?",
+      fvNotRegDesk: "Not registered for the conference yet? Please register at the 6AOC registration desk.",
+      fvAgain: "Sign up someone else",
+      fvClosed: "Field visit sign-up has closed. Please ask at the Excursion Desk.",
+      fvSaved: "Field visit sign-up saved.",
       arTitle: "You are already registered",
       arLeadEmail: "This email is already registered. You do not need to register again. Is this you?",
       arLeadName: "Someone with this name is already registered. You do not need to register again. Is this you?",
@@ -252,6 +306,60 @@
       help: "Besoin d'aide ? Demandez à un membre de l'équipe 6AOC",
       saFound: "{n} résultat(s) trouvé(s).",
       saDone: "Enregistrement terminé.",
+      excEyebrow: "Visite de terrain",
+      excTitle: "Choisissez votre visite de terrain – {date}",
+      excLead: "Les trois visites ont lieu en même temps ({from}–{to}). Classez-en au moins {min}. Nous vous placerons sur votre 1er choix, ou sur le 2e s'il est complet.",
+      excChangeLead: "Choisissez le nouveau classement pour {name}, puis confirmez.",
+      excNeed: "Touchez les sites par ordre de préférence. Encore {n} à classer.",
+      excCanAdd: "Vous pouvez ajouter un 3e choix de réserve, ou confirmer maintenant.",
+      excReady: "C'est prêt. Confirmez vos choix.",
+      excMax: "Vous pouvez classer jusqu'à {n} sites. Touchez un site classé pour le retirer.",
+      excConfirm: "Confirmer mes choix",
+      excSkip: "Plus tard",
+      excCancel: "Annuler",
+      excChange: "Modifier",
+      rank1: "1er", rank2: "2e", rank3: "3e",
+      excRanked: "{site}, {rank} choix",
+      excRemoved: "{site} retiré",
+      excNotRanked: "Non classé",
+      excGoing: "Vous irez à",
+      excMoved: "Votre 1er choix, {site}, était complet : nous vous avons placé(e) sur le choix suivant.",
+      excBackup: "Choix de réserve : {sites}",
+      lExcDate: "Date",
+      lExcCheckIn: "Accueil",
+      lExcDepart: "Départ",
+      lExcReturn: "Retour vers",
+      excCheckInAt: "{time} au {place}",
+      excBring: "Portez des chaussures fermées, un chapeau et de la crème solaire, et apportez de l'eau.",
+      excYours: "Votre visite de terrain :",
+      excYoursMeta: "{date}, {time}, comptoir des visites",
+      excClosed: "Les inscriptions aux visites de terrain sont closes. Renseignez-vous au comptoir des visites.",
+      excSkipped: "Pas de souci. Nous vous le redemanderons lors de votre prochain enregistrement.",
+      excInvalid: "Veuillez classer au moins 2 sites différents.",
+      excPinGone: "PIN d'équipe incorrect. Touchez « Enregistrer une autre personne » et saisissez de nouveau le PIN.",
+      excSaved: "Visite de terrain enregistrée.",
+      excBoarding: "Embarquement {time}",
+      fvLink: "Visites de terrain – inscription",
+      fvEyebrow: "Visites de terrain · vendredi 4 décembre",
+      fvTitle: "Inscription à une visite de terrain",
+      fvLead: "Pas besoin de vous enregistrer pour cela. Les trois visites ont lieu en même temps ({from}–{to}) : classez au moins {min} sites. Nous vous placerons sur votre 1er choix, ou sur le 2e s'il est complet.",
+      fvPhone: "Numéro de téléphone",
+      fvSitesLabel: "Classez les sites",
+      fvSubmit: "M'inscrire",
+      fvStill: "Il manque : {list}.",
+      fvMissName: "votre nom complet",
+      fvMissPhone: "votre numéro de téléphone",
+      fvMissSites: "{n} site(s) de plus",
+      fvSites: "Veuillez classer au moins 2 sites.",
+      fvSignedUp: "Vous êtes inscrit(e) pour",
+      fvAlready: "Vous êtes déjà inscrit(e) :",
+      fvRef: "Votre référence",
+      fvScreenshot: "Faites une capture d'écran pour l'avoir vendredi.",
+      fvNotReg: "Pas encore inscrit(e) à la conférence ?",
+      fvNotRegDesk: "Pas encore inscrit(e) à la conférence ? Inscrivez-vous à l'accueil de la 6AOC.",
+      fvAgain: "Inscrire une autre personne",
+      fvClosed: "Les inscriptions aux visites de terrain sont closes. Renseignez-vous au comptoir des visites.",
+      fvSaved: "Inscription à la visite de terrain enregistrée.",
       arTitle: "Vous êtes déjà inscrit(e)",
       arLeadEmail: "Cet e-mail est déjà inscrit. Inutile de vous réinscrire. Est-ce bien vous ?",
       arLeadName: "Une personne portant ce nom est déjà inscrite. Inutile de vous réinscrire. Est-ce bien vous ?",
@@ -276,7 +384,7 @@
     ["South Sudan", "Soudan du Sud"], ["Sudan", "Soudan"], ["Tanzania", "Tanzanie"], ["Togo", "Togo"], ["Tunisia", "Tunisie"],
     ["Uganda", "Ouganda"], ["Zambia", "Zambie"], ["Zimbabwe", "Zimbabwe"]
   ];
-  var VIEWS = ["loading", "holding", "closed", "slow", "find", "confirm", "success", "notfound", "register"];
+  var VIEWS = ["loading", "holding", "closed", "slow", "find", "confirm", "success", "notfound", "register", "fieldvisit", "fvdone"];
   var GATED = ["find", "confirm", "notfound", "register"];
   var PIN_KEY = "aocTeamPin", WORD_KEY = "aocWord";
 
@@ -324,6 +432,7 @@
   function show(view, focus) {
     state.view = view;
     VIEWS.forEach(function (v) { $("v-" + v).hidden = v !== view; });
+    syncExc();
     updateGate();
     if (focus) {
       var target = $("v-" + view);
@@ -414,6 +523,11 @@
     if (state.success) renderSuccess();
     // refresh visible validation messages in the new language
     if (state.regTried) validateRegister(false);
+    if (state.fv) {
+      fvLinksSync();
+      if (state.view === "fieldvisit") renderFvForm();
+      if (state.view === "fvdone") renderFvDone();
+    }
     A.renderBanner(state.lang);
   }
   each(document.querySelectorAll(".lang button"), function (b) {
@@ -518,18 +632,23 @@
         return;
       }
       state.status = r;
+      fvLinksSync();
       if (!$("word").value) {
         var saved = A.sget(WORD_KEY + (r.day || ""));
         if (saved) $("word").value = saved;
       }
       renderDay();
+      // Someone on the field-visit form/result stays there; only their Back target follows the status
+      var inFv = state.view === "fieldvisit" || state.view === "fvdone";
       if (r.open) {
-        if (["loading", "holding", "closed", "slow"].indexOf(state.view) > -1) show("find");
+        if (inFv) { if (state.fv.from !== "find") state.fv.from = "find"; }
+        else if (["loading", "holding", "closed", "slow"].indexOf(state.view) > -1) show("find");
         else updateGate();
         schedule(5 * 60000);
       } else {
         renderClosed();
-        if (A.beforeOpening()) show("holding");
+        if (inFv) state.fv.from = A.beforeOpening() ? "holding" : "closed";
+        else if (A.beforeOpening()) show("holding");
         else if (state.view !== "success" && (state.view !== "register" || fromAction)) show("closed", !!fromAction);
         var nx = Date.parse(r.nextOpen);
         schedule(isNaN(nx) ? 30 * 60000 : Math.min(Math.max(nx - A.now() + 3000, 15000), 10 * 60000));
@@ -708,6 +827,7 @@
       if (r.ok) {
         rememberPin(p.pin);
         state.success = { name: r.name || m.name, day: r.day || (state.status && state.status.day), time: r.time, already: !!r.already };
+        state.exc = makeExc(r, m.ref, r.name || m.name);
         done();
         return;
       }
@@ -742,6 +862,7 @@
     }
     $("success-ref-wrap").hidden = !s.ref;
     $("success-ref").textContent = s.ref || "";
+    renderExc();
   }
   function done() {
     renderSuccess();
@@ -757,6 +878,7 @@
     state.matches = [];
     state.already = null;
     state.success = null;
+    state.exc = null;
     state.regTried = false;
     clearAlerts();
     $("q2").value = "";
@@ -767,6 +889,436 @@
     $("q").focus();
     if (state.status && !state.status.open) loadStatus(true);
   });
+
+  /* ---------- field excursion (Day 4) ----------
+   * state.exc: { ref, name, eligible, open, chosen, ranks[], picking, changing, confirmed, skipped }
+   * Sites and logistics come from status.excursions; per-person state from the checkin/register response.
+   */
+  function excInfo() { return state.status && state.status.excursions; }
+  function excSites() { var x = excInfo(); return (x && x.sites) || []; }
+  function excSiteById(id) {
+    var s = excSites().filter(function (x) { return x.id === id; })[0];
+    return A.excSite(s || { id: id, name: id }, state.lang);
+  }
+  function makeExc(r, ref, name) {
+    var e = r && r.excursion;
+    if (!e || !e.eligible) return null;
+    return {
+      ref: r.ref || ref, name: name, eligible: true, open: !!e.open, chosen: e.chosen || null,
+      ranks: [], picking: !e.chosen && !!e.open, changing: false, confirmed: false, skipped: false
+    };
+  }
+  function excVisible() { return !!(state.exc && state.exc.eligible && excSites().length); }
+  function syncExc() { $("v-exc").hidden = !(state.view === "success" && excVisible()); }
+  function excDate() {
+    var x = excInfo();
+    return A.dateLong(Date.parse(((x && x.date) || "2026-12-04") + "T12:00:00+02:00"), state.lang);
+  }
+  function rankLabel(i) { return t("rank" + (i + 1)); }
+
+  function excHead(box, title) {
+    var eb = el("p", "exc__eyebrow");
+    eb.appendChild(icon("i-pin"));
+    eb.appendChild(document.createTextNode(t("excEyebrow")));
+    box.appendChild(eb);
+    var h = el("h2", "", title);
+    h.id = "h-exc";
+    box.appendChild(h);
+  }
+  // Short states (summary, confirmation, closed, skipped): the gold "Field excursion" label is the heading
+  function excLabelHeading(box, id, key) {
+    var h = el("h2", "exc__eyebrow");
+    h.id = id || "h-exc";
+    h.appendChild(icon("i-pin"));
+    h.appendChild(document.createTextNode(t(key || "excEyebrow")));
+    box.appendChild(h);
+  }
+  function excButton(cls, label, iconId, onClick) {
+    var b = el("button", "btn" + (cls ? " " + cls : ""));
+    b.type = "button";
+    b.appendChild(el("span", "spin"));
+    if (iconId) b.appendChild(icon(iconId));
+    b.appendChild(el("span", "", label));
+    b.addEventListener("click", function () { if (!state.busy) onClick(b); });
+    return b;
+  }
+
+  function renderExc(focusId) {
+    var box = $("v-exc"), e = state.exc, x = excInfo();
+    syncExc();
+    if (!excVisible()) { box.innerHTML = ""; return; }
+    box.innerHTML = "";
+
+    if (e.skipped) {
+      excLabelHeading(box);
+      box.appendChild(el("p", "", t("excSkipped")));
+      return;
+    }
+
+    if (e.picking) {
+      excHead(box, t("excTitle", { date: excDate() }));
+      box.appendChild(el("p", "card__lead", e.changing ? t("excChangeLead", { name: e.name || "" }) : t("excLead", { from: A.timeFor(state.lang, x.departAt || "07:30"), to: A.timeFor(state.lang, x.returnAt || "13:00"), min: x.minChoices || 2 })));
+      box.appendChild(buildSitePicker(e.ranks, function (id) { if (toggleRankIn(e.ranks, id)) renderExc(id); }, t("excTitle", { date: excDate() })));
+      var min = x.minChoices || 2, n = e.ranks.length;
+      box.appendChild(rankHint("exc-hint", e.ranks));
+      var alert = el("div", "alert");
+      alert.id = "exc-alert";
+      alert.setAttribute("role", "alert");
+      box.appendChild(alert);
+      var ok = excButton("", t("excConfirm"), "i-check", submitExc);
+      ok.id = "exc-confirm";
+      ok.disabled = n < min;
+      ok.setAttribute("aria-describedby", "exc-hint");
+      box.appendChild(ok);
+      var later = excButton("btn--ghost", t(e.changing ? "excCancel" : "excSkip"), null, function () {
+        if (e.changing) { e.picking = false; e.changing = false; e.ranks = []; }
+        else { e.picking = false; e.skipped = true; }
+        renderExc();
+        box.focus();
+      });
+      later.id = "exc-skip";
+      box.appendChild(later);
+      if (focusId) {
+        var f = box.querySelector('[data-id="' + focusId + '"]');
+        if (f) f.focus();
+      }
+      return;
+    }
+
+    var chosen = e.chosen;
+    if (chosen && chosen.assigned) {
+      var site = excSiteById(chosen.assigned);
+      if (e.confirmed) {
+        excLabelHeading(box);
+        var going = el("p", "exc__going");
+        going.appendChild(document.createTextNode(t("excGoing") + " "));
+        going.appendChild(el("strong", "", site.name || site.label));
+        box.appendChild(going);
+        appendLogistics(box, chosen);
+      } else {
+        excLabelHeading(box);
+        var p = el("p");
+        p.appendChild(document.createTextNode(t("excYours") + " "));
+        p.appendChild(el("strong", "", site.name || site.label));
+        p.appendChild(document.createTextNode(" (" + t("excYoursMeta", { date: excDate(), time: A.timeFor(state.lang, x.checkInAt || "07:15") }) + ")"));
+        box.appendChild(p);
+      }
+      if (state.team) {
+        var ch = excButton("btn--ghost", t("excChange"), null, function () {
+          e.picking = true;
+          e.changing = true;
+          e.confirmed = false;
+          e.ranks = (chosen.choices || []).slice();
+          renderExc();
+          box.focus();
+        });
+        ch.id = "exc-change";
+        box.appendChild(ch);
+      }
+      return;
+    }
+
+    // nothing chosen and sign-up closed
+    excLabelHeading(box);
+    box.appendChild(el("p", "", t("excClosed")));
+  }
+
+  /* Shared by the success-screen card and the field-visit form */
+  // The three sites as rankable buttons; onToggle(id) is called on tap
+  function buildSitePicker(ranks, onToggle, groupLabel) {
+    var list = el("div", "exc__sites");
+    list.setAttribute("role", "group");
+    list.setAttribute("aria-label", groupLabel);
+    excSites().forEach(function (raw) {
+      var s = A.excSite(raw, state.lang), idx = ranks.indexOf(s.id);
+      var b = el("button", "exc-site");
+      b.type = "button";
+      b.setAttribute("data-id", s.id);
+      b.setAttribute("aria-pressed", idx > -1 ? "true" : "false");
+      var top = el("span", "exc-site__top");
+      var badge = el("span", "exc-badge", idx > -1 ? rankLabel(idx) : "");
+      badge.setAttribute("aria-hidden", "true");
+      top.appendChild(badge);
+      var body = el("span");
+      body.appendChild(el("span", "sr-only", (idx > -1 ? t("excRanked", { site: "", rank: rankLabel(idx) }).replace(/^,\s*/, "") : t("excNotRanked")) + ": "));
+      body.appendChild(el("span", "exc-site__name", s.name || s.label));
+      if (s.distance) {
+        var meta = el("span", "exc-site__meta");
+        meta.appendChild(icon("i-clock"));
+        meta.appendChild(document.createTextNode(s.distance));
+        body.appendChild(meta);
+      }
+      if (s.focus) body.appendChild(el("span", "exc-site__focus", s.focus));
+      var tags = el("span", "exc-site__tags");
+      if (s.tracks) tags.appendChild(el("span", "exc-site__tracks", s.tracks));
+      if (s.boarding) tags.appendChild(el("span", "exc-site__board", t("excBoarding", { time: A.timeFor(state.lang, s.boarding) })));
+      if (tags.firstChild) body.appendChild(tags);
+      top.appendChild(body);
+      b.appendChild(top);
+      b.addEventListener("click", function () { if (!state.busy) onToggle(s.id); });
+      list.appendChild(b);
+    });
+    return list;
+  }
+  // Adds or removes a site in the ranking (announced); false when nothing changed
+  function toggleRankIn(ranks, id) {
+    var x = excInfo(), max = (x && x.maxChoices) || 3;
+    var i = ranks.indexOf(id), label = excSiteById(id).label;
+    if (i > -1) {
+      ranks.splice(i, 1);
+      announce(t("excRemoved", { site: label }));
+    } else if (ranks.length < max) {
+      ranks.push(id);
+      announce(t("excRanked", { site: label, rank: rankLabel(ranks.length - 1) }));
+    } else {
+      announce(t("excMax", { n: max }));
+      return false;
+    }
+    return true;
+  }
+  function rankHint(id, ranks) {
+    var x = excInfo(), min = (x && x.minChoices) || 2, max = (x && x.maxChoices) || 3, n = ranks.length;
+    var hint = el("p", "exc__hint", n < min ? t("excNeed", { n: min - n }) : n < max ? t("excCanAdd") : t("excReady"));
+    hint.id = id;
+    hint.setAttribute("aria-live", "polite");
+    return hint;
+  }
+  // Moved-to-next-choice note, backup list, logistics and what to bring
+  function appendLogistics(box, chosen) {
+    var x = excInfo() || {};
+    var first = chosen.choices && chosen.choices[0];
+    if (first && first !== chosen.assigned) box.appendChild(el("p", "exc__note", t("excMoved", { site: excSiteById(first).label })));
+    var backups = (chosen.choices || []).filter(function (id) { return id !== chosen.assigned; }).map(function (id) { return excSiteById(id).label; });
+    if (backups.length) box.appendChild(el("p", "exc__note", t("excBackup", { sites: backups.join(", ") })));
+    var dl = el("dl", "exc__facts");
+    [
+      ["lExcDate", excDate()],
+      ["lExcCheckIn", t("excCheckInAt", { time: A.timeFor(state.lang, x.checkInAt || "07:15"), place: A.excMeeting(x.meetingPoint || "Excursion Desk, Mika Convention Centre main entrance", state.lang) })],
+      ["lExcDepart", A.timeFor(state.lang, x.departAt || "07:30")],
+      ["lExcReturn", A.timeFor(state.lang, x.returnAt || "13:00")]
+    ].forEach(function (row) {
+      var d = el("div");
+      d.appendChild(el("dt", "", t(row[0])));
+      d.appendChild(el("dd", "", row[1]));
+      dl.appendChild(d);
+    });
+    box.appendChild(dl);
+    var bring = el("p", "exc__bring");
+    bring.appendChild(icon("i-alert"));
+    bring.appendChild(el("span", "", t("excBring")));
+    box.appendChild(bring);
+  }
+
+  function submitExc(btn) {
+    var e = state.exc, x = excInfo();
+    if (!e || e.ranks.length < ((x && x.minChoices) || 2)) { setAlert("exc-alert", t("excInvalid")); return; }
+    var p = { ref: e.ref, choices: e.ranks.slice() };
+    if (state.team) { p.method = "team"; p.pin = pin(); }
+    if (e.changing) p.change = true;
+    busy(btn, true);
+    A.api("excursion", p).then(function (r) {
+      busy(btn, false);
+      if (r.ok) {
+        e.chosen = r.chosen || { choices: p.choices, assigned: p.choices[0] };
+        e.picking = false;
+        e.changing = false;
+        e.confirmed = true;
+        e.ranks = [];
+        renderExc();
+        $("v-exc").focus();
+        announce(t("excSaved") + " " + t("excGoing") + " " + excSiteById(e.chosen.assigned).label);
+        return;
+      }
+      var code = r.error;
+      if (code === "ALREADY_CHOSEN") {
+        e.chosen = r.chosen || e.chosen;
+        e.picking = false;
+        e.confirmed = false;
+        renderExc();
+        $("v-exc").focus();
+        return;
+      }
+      if (code === "EXCURSION_CLOSED") { e.open = false; e.picking = false; e.changing = false; renderExc(); $("v-exc").focus(); return; }
+      if (code === "NOT_ELIGIBLE") { state.exc = null; renderExc(); return; }
+      if (code === "INVALID_INPUT") { setAlert("exc-alert", t("excInvalid")); return; }
+      if (code === "BAD_PIN") {
+        A.sset(PIN_KEY, "");
+        state.pinSaved = false;
+        setAlert("exc-alert", t("excPinGone"));
+        return;
+      }
+      if (code === "TIMEOUT" || code === "NETWORK") { setAlert("exc-alert", t("errSlow"), function (b) { submitExc(b); }); return; }
+      setAlert("exc-alert", t("errServer"), code === "NOT_CHECKED_IN" ? null : function (b) { submitExc(b); });
+    });
+  }
+
+  /* ---------- field visits: direct sign-up (fieldVisit action), no check-in ----------
+   * Reachable from the search, holding and closed screens while status.excursions.open is true.
+   */
+  state.fv = { ranks: [], result: null, from: "find", closed: false };
+  var PHONE_BAD = /[^\d\s+()\-.]/;
+  function fvAvailable() { var x = excInfo(); return !!(x && x.open && excSites().length && !state.fv.closed); }
+  function fvLinksSync() { each(document.querySelectorAll("[data-fv-link]"), function (b) { b.hidden = !fvAvailable(); }); }
+  each(document.querySelectorAll("[data-fv-link]"), function (b) {
+    b.addEventListener("click", function () { if (!state.busy) openFieldVisit(); });
+  });
+  function openFieldVisit() {
+    state.fv.from = ["holding", "closed", "find"].indexOf(state.view) > -1 ? state.view : "find";
+    var q = state.view === "find" ? $("q").value.trim() : "";
+    if (q.indexOf("@") > -1 && !$("fv-email").value) $("fv-email").value = q.replace(/\s/g, "");
+    else if (state.mode === "name" && q && !$("fv-name").value) $("fv-name").value = q;
+    setAlert("fv-alert", "");
+    renderFvForm();
+    show("fieldvisit", true);
+  }
+  function fvMissing() {
+    var x = excInfo(), min = (x && x.minChoices) || 2, out = [];
+    if ($("fv-name").value.trim().length < 2) out.push(t("fvMissName"));
+    if ($("fv-phone").value.replace(/[^\d]/g, "").length < 7) out.push(t("fvMissPhone"));
+    if (state.fv.ranks.length < min) out.push(t("fvMissSites", { n: min - state.fv.ranks.length }));
+    return out;
+  }
+  function updateFvButton() {
+    var miss = fvMissing(), hint = $("fv-hint");
+    var x = excInfo(), max = (x && x.maxChoices) || 3;
+    hint.textContent = miss.length ? t("fvStill", { list: miss.join(", ") }) : state.fv.ranks.length < max ? t("excCanAdd") : t("excReady");
+    $("fv-btn").disabled = !!miss.length || state.fv.closed;
+  }
+  function renderFvForm(focusId) {
+    var x = excInfo() || {};
+    $("fv-lead").textContent = t("fvLead", { from: A.timeFor(state.lang, x.departAt || "07:30"), to: A.timeFor(state.lang, x.returnAt || "13:00"), min: x.minChoices || 2 });
+    var box = $("fv-sites");
+    box.innerHTML = "";
+    box.appendChild(buildSitePicker(state.fv.ranks, function (id) {
+      if (toggleRankIn(state.fv.ranks, id)) renderFvForm(id);
+    }, t("fvSitesLabel")));
+    updateFvButton();
+    if (focusId) {
+      var f = box.querySelector('[data-id="' + focusId + '"]');
+      if (f) f.focus();
+    }
+  }
+  ["fv-name", "fv-phone", "fv-email"].forEach(function (id) {
+    $(id).addEventListener("input", function () { fieldErr(id, ""); updateFvButton(); });
+  });
+  $("fv-back").addEventListener("click", function () {
+    setAlert("fv-alert", "");
+    show(state.fv.from, true);
+    if (state.fv.from === "find") $("q").focus();
+  });
+  function validateFv() {
+    var name = $("fv-name").value.trim().replace(/\s+/g, " "), phone = $("fv-phone").value.trim(), email = $("fv-email").value.trim().replace(/\s/g, "");
+    var first = null;
+    function check(id, bad, key) { fieldErr(id, bad ? t(key) : ""); if (bad && !first) first = id; }
+    check("fv-name", name.length < 2, "vName");
+    check("fv-phone", phone.replace(/[^\d]/g, "").length < 7 || PHONE_BAD.test(phone), "vPhone");
+    check("fv-email", !!email && !EMAIL_RE.test(email), "vEmail");
+    var x = excInfo(), min = (x && x.minChoices) || 2;
+    if (state.fv.ranks.length < min) { setAlert("fv-alert", t("fvSites")); if (!first) first = "fv-sites"; }
+    if (first) {
+      var f = first === "fv-sites" ? $("fv-sites").querySelector("button") : $(first);
+      if (f) f.focus();
+      return null;
+    }
+    return { fullName: name, phone: phone, email: email, choices: state.fv.ranks.slice() };
+  }
+  $("fv-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (state.busy || state.fv.closed) return;
+    setAlert("fv-alert", "");
+    var v = validateFv();
+    if (v) submitFv(v, $("fv-btn"));
+  });
+  function submitFv(v, btn) {
+    busy(btn, true);
+    A.api("fieldVisit", v).then(function (r) {
+      busy(btn, false);
+      updateFvButton();
+      if (r.ok || (r.error === "ALREADY_CHOSEN" && r.chosen)) {
+        state.fv.result = {
+          already: !r.ok, name: r.name || v.fullName, ref: r.ref || "", registered: !!r.registered,
+          chosen: r.chosen, phone: v.phone, email: v.email, fullName: v.fullName
+        };
+        renderFvDone();
+        show("fvdone", true);
+        announce(r.ok ? t("fvSaved") : t("fvAlready") + " " + excSiteById(r.chosen.assigned).label);
+        return;
+      }
+      if (r.error === "EXCURSION_CLOSED") {
+        state.fv.closed = true;
+        fvLinksSync();
+        updateFvButton();
+        setAlert("fv-alert", t("fvClosed"), null, true);
+        $("fv-alert").focus();
+        return;
+      }
+      if (r.error === "INVALID_INPUT") { setAlert("fv-alert", t("errInvalid")); $("fv-alert").focus(); return; }
+      if (r.error === "TIMEOUT" || r.error === "NETWORK") { setAlert("fv-alert", t("errSlow"), function (b) { submitFv(v, b); }); return; }
+      setAlert("fv-alert", t("errServer"), function (b) { submitFv(v, b); });
+    });
+  }
+  function renderFvDone() {
+    var res = state.fv.result, box = $("v-fvdone");
+    box.innerHTML = "";
+    if (!res || !res.chosen) return;
+    excLabelHeading(box, "h-fvdone", "fvEyebrow");
+    var site = excSiteById(res.chosen.assigned);
+    var going = el("p", "exc__going");
+    going.appendChild(document.createTextNode(t(res.already ? "fvAlready" : "fvSignedUp") + " "));
+    going.appendChild(el("strong", "", site.name || site.label));
+    box.appendChild(going);
+    if (res.name) box.appendChild(el("p", "exc__note", res.name));
+    if (res.ref) {
+      var refBox = el("div", "exc__ref");
+      refBox.appendChild(el("p", "done__time", t("fvRef")));
+      refBox.appendChild(el("p", "done__ref", res.ref));
+      refBox.appendChild(el("p", "hint", t("fvScreenshot")));
+      box.appendChild(refBox);
+    }
+    appendLogistics(box, res.chosen);
+    // A new sign-up says `registered`; an ALREADY_CHOSEN reply may not, so fall back to the FV reference
+    var notReg = res.already ? /^6AOC-FV/i.test(res.ref) : !res.registered;
+    if (notReg) {
+      if (state.status && state.status.open) {
+        var line = el("p", "exc__note");
+        line.appendChild(document.createTextNode(t("fvNotReg") + " "));
+        var reg = el("button", "link", t("registerNow"));
+        reg.type = "button";
+        reg.id = "fv-register";
+        reg.addEventListener("click", function () {
+          if (state.busy) return;
+          if (!$("r-name").value) $("r-name").value = res.fullName || res.name;
+          if (!$("r-phone").value) $("r-phone").value = res.phone || "";
+          if (!$("r-email").value && res.email) $("r-email").value = res.email;
+          if (!$("r-country").options.length) fillSelects();
+          state.regFrom = "fvdone";
+          show("register", true);
+        });
+        line.appendChild(reg);
+        box.appendChild(line);
+      } else {
+        box.appendChild(el("p", "exc__note", t("fvNotRegDesk")));
+      }
+    }
+    var again = excButton("btn--ghost", t("fvAgain"), "i-user", function () {
+      state.fv.result = null;
+      state.fv.ranks = [];
+      $("fv-form").reset();
+      ["fv-name", "fv-phone", "fv-email"].forEach(function (id) { fieldErr(id, ""); });
+      setAlert("fv-alert", "");
+      renderFvForm();
+      show("fieldvisit", true);
+      $("fv-name").focus();
+    });
+    again.id = "fv-again";
+    box.appendChild(again);
+    var back = el("button", "link");
+    back.type = "button";
+    back.appendChild(icon("i-back"));
+    back.appendChild(el("span", "", t("back")));
+    back.addEventListener("click", function () { show(state.fv.from, true); });
+    box.appendChild(back);
+  }
 
   /* ---------- not found ---------- */
   function notFound(query) {
@@ -784,7 +1336,7 @@
   $("find-register").addEventListener("click", function () {
     if (state.busy) return;
     var q = $("q").value.trim();
-    if (q.indexOf("@") > -1 && !$("r-email").value) $("r-email").value = q.replace(/s/g, "");
+    if (q.indexOf("@") > -1 && !$("r-email").value) $("r-email").value = q.replace(/\s/g, "");
     else if (state.mode === "name" && q && !$("r-name").value) $("r-name").value = q;
     if (!$("r-country").options.length) fillSelects();
     state.regFrom = "find";
@@ -861,6 +1413,7 @@
   });
   $("reg-back").addEventListener("click", function () {
     if (state.regFrom === "find") { show("find", true); $("q").focus(); return; }
+    if (state.regFrom === "fvdone") { show("fvdone", true); return; }
     show("notfound", true);
   });
   $("reg-form").addEventListener("submit", function (e) {
@@ -884,6 +1437,7 @@
       if (r.ok) {
         rememberPin(p.pin);
         state.success = { name: r.name || v.fullName, day: r.day || (state.status && state.status.day), time: r.time, ref: r.ref, already: false };
+        state.exc = makeExc(r, r.ref, r.name || v.fullName);
         done();
         return;
       }

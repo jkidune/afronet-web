@@ -30,7 +30,11 @@
       hSource: "Source", hTime: "Time", hMethod: "Method", hRegistered: "Registered", hAttended: "Attended", hToday: "Today",
       vSelf: "Self", vTeam: "Team", vOnSite: "On-site", vOnline: "Online", vInPerson: "In person",
       checkedAt: "checked in at {time}", notYet: "not checked in",
-      printMeta: "Printed {date} {time} CAT · {n} rows"
+      printMeta: "Printed {date} {time} CAT · {n} rows",
+      tExc: "Excursions", hChoice1: "1st choice", hChoice2: "2nd choice", hChoice3: "3rd choice", hAssigned: "Assigned", hChosenAt: "Chosen",
+      siteFilter: "Site", allSites: "All sites", excAssigned: "assigned", excOfCap: "of {cap}", excNoCap: "no limit", excFirst: "{n} chose it 1st",
+      excFull: "Full", excChosenCount: "{n} delegates have chosen",
+      hPhone: "Phone", hNote: "Note", fvOnly: "Field-visit only", fvOnlyPill: "Not registered", fvOnlyTitle: "Field-visit only"
     },
     fr: {
       docTitle: "Tableau de bord 6AOC (organisateurs)",
@@ -52,11 +56,15 @@
       hSource: "Source", hTime: "Heure", hMethod: "Méthode", hRegistered: "Inscrits", hAttended: "Présents", hToday: "Aujourd'hui",
       vSelf: "Autonome", vTeam: "Équipe", vOnSite: "Sur place", vOnline: "En ligne", vInPerson: "En présentiel",
       checkedAt: "enregistré à {time}", notYet: "non enregistré",
-      printMeta: "Imprimé le {date} à {time} CAT · {n} lignes"
+      printMeta: "Imprimé le {date} à {time} CAT · {n} lignes",
+      tExc: "Visites de terrain", hChoice1: "1er choix", hChoice2: "2e choix", hChoice3: "3e choix", hAssigned: "Affectation", hChosenAt: "Choisi le",
+      siteFilter: "Site", allSites: "Tous les sites", excAssigned: "affectés", excOfCap: "sur {cap}", excNoCap: "sans limite", excFirst: "{n} en 1er choix",
+      excFull: "Complet", excChosenCount: "{n} délégués ont choisi",
+      hPhone: "Téléphone", hNote: "Note", fvOnly: "Visites de terrain uniquement", fvOnlyPill: "Non inscrit(e)", fvOnlyTitle: "Visites de terrain uniquement"
     }
   };
 
-  var state = { lang: A.getLang(), data: null, lastOk: 0, tab: "attendees", q: {}, sort: {}, timer: null, busy: false };
+  var state = { lang: A.getLang(), data: null, lastOk: 0, tab: "attendees", q: {}, sort: {}, site: "", fvOnly: false, timer: null, busy: false };
 
   function $(id) { return document.getElementById(id); }
   function each(l, fn) { Array.prototype.forEach.call(l, fn); }
@@ -127,6 +135,18 @@
       ] },
       { id: "notArrived", label: "tNotArrived", rows: function (d) { return d.notArrived || []; }, cols: PERSON },
       { id: "walkIns", label: "tWalkIns", rows: function (d) { return d.walkIns || []; }, cols: PERSON.concat([col("phone", "hPhone", { csvOnly: true, csvLabel: "Phone" })]).concat(DAYS) },
+      { id: "excursions", label: "tExc", siteFilter: true, rows: function (d) { return (d.excursionList || []).slice().sort(function (a, b) { return str(b.time).localeCompare(str(a.time)); }); }, cols: [
+        col("time", "hChosenAt", { cls: "mono", render: function (r) { return document.createTextNode(str(r.time).slice(0, 16)); } }),
+        col("ref", "hRef", { cls: "mono" }), col("name", "hName", { cls: "primary" }), col("country", "hCountry"),
+        col("phone", "hPhone", { cls: "mono" }),
+        col("email", "hEmail", { csvOnly: true }),
+        col("note", "hNote", { render: function (r) { if (!str(r.note).trim()) return document.createTextNode(""); var p = pill(t("fvOnlyPill"), "other"); p.title = str(r.note); return p; } }),
+        col("choice1", "hChoice1", { render: siteCell("choice1"), csv: siteCsv("choice1") }),
+        col("choice2", "hChoice2", { render: siteCell("choice2"), csv: siteCsv("choice2") }),
+        col("choice3", "hChoice3", { render: siteCell("choice3"), csv: siteCsv("choice3") }),
+        col("assigned", "hAssigned", { render: function (r) { return r.assigned ? pill(siteName(r.assigned), "paid") : document.createTextNode("—"); }, csv: siteCsv("assigned") }),
+        col("method", "hMethod", { render: function (r) { return document.createTextNode(methodLabel(r.method)); } })
+      ] },
       { id: "countries", label: "tCountries", rows: countryRows, cols: [
         col("country", "hCountry", { cls: "primary" }),
         col("registered", "hRegistered", { cls: "num", num: true }),
@@ -135,6 +155,13 @@
       ] }
     ];
   }
+  function excSites() { return (state.data && state.data.excursions && state.data.excursions.sites) || []; }
+  function siteName(id) {
+    var s = excSites().filter(function (x) { return x.id === id; })[0];
+    return s ? (s.name || id) : str(id);
+  }
+  function siteCell(key) { return function (r) { return document.createTextNode(r[key] ? siteName(r[key]) : ""); }; }
+  function siteCsv(key) { return function (r) { return r[key] ? siteName(r[key]) : ""; }; }
   function countryRows(d) {
     var map = {}, k = d.todayDay ? "d" + d.todayDay : null;
     (d.attendees || []).forEach(function (p) {
@@ -152,6 +179,8 @@
   /* ---------- filtering, sorting ---------- */
   function visibleRows(tab) {
     var rows = tab.rows(state.data || {});
+    if (tab.siteFilter && state.site) rows = rows.filter(function (r) { return r.assigned === state.site; });
+    if (tab.siteFilter && state.fvOnly) rows = rows.filter(function (r) { return !!str(r.note).trim(); });
     var q = str(state.q[tab.id]).trim().toLowerCase();
     if (q) {
       var words = q.split(/\s+/);
@@ -251,7 +280,36 @@
     panel.setAttribute("role", "tabpanel");
     panel.setAttribute("aria-labelledby", "tab-" + tab.id);
 
+    if (tab.siteFilter) {
+      var ec = el("div", "exc-cards");
+      ec.id = "exc-cards";
+      ec.setAttribute("aria-label", t("tExc"));
+      panel.appendChild(ec);
+    }
     var tools = el("div", "tools");
+    if (tab.siteFilter) {
+      var lab = el("label", "site-filter");
+      lab.appendChild(el("span", "", t("siteFilter")));
+      var sel = el("select", "input");
+      sel.id = "site";
+      var all = el("option", "", t("allSites"));
+      all.value = "";
+      sel.appendChild(all);
+      excSites().forEach(function (x) { var o = el("option", "", x.name || x.id); o.value = x.id; sel.appendChild(o); });
+      sel.value = state.site;
+      sel.addEventListener("change", function () { state.site = sel.value; renderTable(); });
+      lab.appendChild(sel);
+      tools.appendChild(lab);
+      var fvl = el("label", "fv-only");
+      var cb = el("input");
+      cb.type = "checkbox";
+      cb.id = "fv-only";
+      cb.checked = state.fvOnly;
+      cb.addEventListener("change", function () { state.fvOnly = cb.checked; renderTable(); });
+      fvl.appendChild(cb);
+      fvl.appendChild(el("span", "", t("fvOnly")));
+      tools.appendChild(fvl);
+    }
     var sw = el("div", "search");
     sw.appendChild(icon("i-search"));
     var inp = el("input", "input");
@@ -293,6 +351,7 @@
   function renderTable() {
     var tab = tabById(state.tab), wrap = $("tbl");
     if (!wrap) return;
+    if (tab.siteFilter) renderExcCards();
     var rows = visibleRows(tab), total = tab.rows(state.data || {}).length;
     $("info").textContent = t("showing", { n: num(rows.length), total: num(total) });
     var cols = tab.cols.filter(function (c) { return !c.csvOnly; });
@@ -337,6 +396,23 @@
     else wrap.appendChild(table);
   }
 
+  function renderExcCards() {
+    var box = $("exc-cards"), x = state.data && state.data.excursions;
+    if (!box) return;
+    box.innerHTML = "";
+    if (!x) return;
+    var total = card(t("tExc"), num(x.chosen), t("excChosenCount", { n: num(x.chosen) }));
+    total.classList.add("card--hero");
+    box.appendChild(total);
+    (x.sites || []).forEach(function (site) {
+      var cap = +site.cap || 0, full = cap && site.assigned >= cap;
+      var c = card(site.name || site.id, num(site.assigned), (cap ? t("excOfCap", { cap: num(cap) }) : t("excNoCap")) + " · " + t("excFirst", { n: num(site.firstChoice) }));
+      if (full) c.querySelector(".card__label").appendChild(pill(t("excFull"), "unpaid"));
+      if (state.site === site.id) c.classList.add("card--hero");
+      box.appendChild(c);
+    });
+  }
+
   /* ---------- CSV + print ---------- */
   function csvCell(v) {
     v = str(v);
@@ -358,13 +434,14 @@
     var blob = new Blob(["﻿" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
     var a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = "6AOC_" + tab.id + "_" + stamp() + ".csv";
+    var sitePart = (tab.siteFilter && state.site ? "_" + state.site : "") + (tab.siteFilter && state.fvOnly ? "_fieldvisit" : "");
+    a.download = "6AOC_" + tab.id + sitePart + "_" + stamp() + ".csv";
     document.body.appendChild(a);
     a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 3000);
   }
   function preparePrint(tab) {
-    $("print-title").textContent = "6AOC · " + t(tab.label);
+    $("print-title").textContent = "6AOC · " + t(tab.label) + (tab.siteFilter && state.site ? " · " + siteName(state.site) : "") + (tab.siteFilter && state.fvOnly ? " · " + t("fvOnlyTitle") : "");
     var now = A.now();
     $("print-meta").textContent = t("printMeta", { date: A.dateLong(now, state.lang), time: A.timeFor(state.lang, A.timeCAT(now)), n: visibleRows(tab).length });
   }

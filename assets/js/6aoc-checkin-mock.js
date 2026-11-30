@@ -10,6 +10,7 @@
   var PIN = typeof CHECKIN_MOCK_PIN === "string" ? CHECKIN_MOCK_PIN : "2026";
   var WORD = typeof CHECKIN_MOCK_WORD === "string" ? CHECKIN_MOCK_WORD : "MANGO";
   var WORD_REQUIRED = P.get("word") === "1";
+  var EXC_CLOSED = P.get("exc") === "closed"; // &exc=closed: excursion sign-up deadline has passed
   var FAIL = Math.min(1, Math.max(0, parseFloat(P.get("fail")) || 0));
   var LATENCY = 650;
   var CAT = 2 * 3600 * 1000;
@@ -73,6 +74,7 @@
     if (i === 64) mk(ref, "Amina Okafor", "Nigeria", { email: "amina.okafor@example.org", org: "Nigeria Organic Agriculture Network", participation: "In person", payment: "Paid" });
     else if (i === 17) mk(ref, "Grace Banda", "Zambia", { email: "grace.banda@example.org", org: "OPPAZ" });
     else if (i === 88) mk(ref, "Grace Banda", "Malawi", { email: "gbanda@example.com", org: "Malawi Organic Growers Association" });
+    else if (i === 30) mk(ref, "Kofi Asante", "Ghana", { email: "kofi.asante@example.org", org: "Ghana Organic Agriculture Network", participation: "Online", payment: "Paid" });
     else mk(ref, pick(FIRST) + " " + pick(LAST), pick(countryBag));
   }
   mk("6AOC-GRP-009", "Joseph Mwale", "Zambia", { email: "joseph.mwale@example.org", org: "Chongwe Farmers Group", participation: "In person", payment: "Paid" });
@@ -110,6 +112,52 @@
   var checkinLog = []; // today's check-ins made in this tab: { time, ref, name, country, method }
   (state.log || []).forEach(function (x) { checkinLog.push(x); });
 
+  /* ---------- field excursions (Day 4) ---------- */
+  var EXC = {
+    deadline: "2026-12-03T17:00:00+02:00", date: "2026-12-04", checkInAt: "07:15", departAt: "07:30", returnAt: "13:00",
+    meetingPoint: "Excursion Desk, Mika Convention Centre main entrance", minChoices: 2, maxChoices: 3,
+    sites: [
+      { id: "KATC", name: "Kasisi Agricultural Training Centre (KATC)", shortName: "Kasisi (KATC)", distance: "20.6 km · ~30 min via Airport Road", corridor: "Kasisi", boarding: "12:15", focus: "Accredited organic education, smallholder irrigated horticulture and Ecocert-certified commercial organic farming (~100 ha).", tracks: "Track B & C" },
+      { id: "UBUNTU", name: "Ubuntu Learning Hub Trust (Ubumi PGS)", shortName: "Ubuntu Learning Hub", distance: "~18–21 km · ~25–30 min via Airport Road", corridor: "Kasisi", boarding: "12:15", focus: "Community permaculture, cooperative empowerment and Participatory Guarantee Systems (Ubumi PGS).", tracks: "Track A & C" },
+      { id: "NEWHOPE", name: "New Hope Farm Agricultural Training Centre", shortName: "New Hope Farm", distance: "32 km · ~50 min via Great East Road (T4)", corridor: "Chongwe", boarding: "11:55", focus: "Regenerative horticulture, integrated aquaculture–poultry–agroforestry and youth farm internships.", tracks: "Track A" }
+    ]
+  };
+  var CAPS = { KATC: 0, UBUNTU: 3, NEWHOPE: 0 }; // UBUNTU starts full, to test "moved to your 2nd choice"
+  function excOpen() { return !EXC_CLOSED && now() < Date.parse(EXC.deadline); }
+  function siteIds() { return EXC.sites.map(function (s) { return s.id; }); }
+  function stamp(ms) { var c = cat(ms); return c.y + "-" + pad(c.mo + 1) + "-" + pad(c.d) + " " + pad(c.h) + ":" + pad(c.mi) + ":00"; }
+  // Seeded choices: Joseph (6AOC-GRP-009) has chosen; UBUNTU is full; a few others spread out
+  var seededExc = { "6AOC-GRP-009": { choices: ["NEWHOPE", "KATC"], assigned: "NEWHOPE", chosenAt: "2026-12-01 08:13:02", method: "self" } };
+  (function () {
+    var pool = people.filter(function (p) { return p.participation === "In person" && p.d1 && ["6AOC-064", "6AOC-017", "6AOC-088", "6AOC-GRP-009"].indexOf(p.ref) < 0; });
+    var patterns = [["UBUNTU", "KATC"], ["UBUNTU", "NEWHOPE"], ["UBUNTU", "KATC", "NEWHOPE"], ["KATC", "NEWHOPE"], ["NEWHOPE", "KATC"], ["KATC", "UBUNTU"], ["NEWHOPE", "UBUNTU", "KATC"], ["KATC", "NEWHOPE", "UBUNTU"]];
+    pool.slice(0, 22).forEach(function (p, i) {
+      var ch = patterns[i % patterns.length];
+      seededExc[p.ref] = { choices: ch, assigned: null, chosenAt: "2026-12-01 " + pad(8 + Math.floor(i / 6)) + ":" + pad((i * 7) % 60) + ":00", method: i % 4 ? "self" : "team" };
+    });
+  })();
+  var excChosen = {};
+  function assignedCount(id, except) {
+    return Object.keys(excChosen).filter(function (r) { return r !== except && excChosen[r].assigned === id; }).length;
+  }
+  function place(choices, except) {
+    for (var i = 0; i < choices.length; i++) {
+      var cap = CAPS[choices[i]] || 0;
+      if (!cap || assignedCount(choices[i], except) < cap) return choices[i];
+    }
+    return choices[0]; // everything full: keep the 1st choice, the LOC sorts it out
+  }
+  Object.keys(seededExc).forEach(function (r) {
+    var c = seededExc[r];
+    excChosen[r] = { choices: c.choices, assigned: c.assigned || place(c.choices, r), chosenAt: c.chosenAt, method: c.method };
+  });
+  Object.keys(state.exc || {}).forEach(function (r) { excChosen[r] = state.exc[r]; });
+  function publicChosen(c) { return c ? { choices: c.choices, assigned: c.assigned, chosenAt: c.chosenAt } : null; }
+  function excFor(p) {
+    if (p.participation !== "In person") return { eligible: false, open: excOpen(), chosen: null };
+    return { eligible: true, open: excOpen(), chosen: publicChosen(excChosen[p.ref]) };
+  }
+
   /* ---------- helpers ---------- */
   function mask(email) {
     var at = email.indexOf("@");
@@ -132,8 +180,14 @@
     var t = now(), d = confDay(t), open = isOpen(t);
     return {
       ok: true, open: open, day: d, dayLabel: dayLabelEn(d), opensAt: "07:00", closesAt: "18:00",
-      nextOpen: open ? null : nextOpen(t), wordRequired: WORD_REQUIRED, nowCAT: new Date(t).toISOString()
+      nextOpen: open ? null : nextOpen(t), wordRequired: WORD_REQUIRED, nowCAT: new Date(t).toISOString(),
+      excursions: excStatus()
     };
+  }
+  function excStatus() {
+    var out = JSON.parse(JSON.stringify(EXC));
+    out.open = excOpen();
+    return out;
   }
 
   function lookup(b) {
@@ -175,9 +229,91 @@
     var p = all().filter(function (x) { return x.ref === b.ref; })[0];
     if (!p) return err("NOT_FOUND", "No registration with that reference.");
     var d = confDay(now()), k = dayKey(d);
-    if (p[k]) return { ok: true, already: true, name: p.name, day: d, time: p[k] };
+    if (p[k]) return { ok: true, already: true, ref: p.ref, name: p.name, day: d, time: p[k], excursion: excFor(p) };
     var r = record(p, b.method);
-    return { ok: true, already: false, name: p.name, day: r.d, time: r.time };
+    return { ok: true, already: false, ref: p.ref, name: p.name, day: r.d, time: r.time, excursion: excFor(p) };
+  }
+
+  function excursion(b) {
+    if (b.method === "team" && b.pin !== PIN) return err("BAD_PIN", "Wrong PIN.");
+    var p = all().filter(function (x) { return x.ref === b.ref; })[0];
+    if (!p) return err("NOT_FOUND", "No registration with that reference.");
+    if (p.participation !== "In person") return err("NOT_ELIGIBLE", "Field excursions are for in-person participants.");
+    var team = b.method === "team";
+    var change = team && b.change === true;
+    if (excChosen[p.ref] && !change) {
+      var e1 = err("ALREADY_CHOSEN", "You have already chosen your field excursion.");
+      e1.chosen = publicChosen(excChosen[p.ref]);
+      return e1;
+    }
+    if (!excOpen() && !change) return err("EXCURSION_CLOSED", "Excursion sign-up has closed.");
+    if (!team && !(p.d1 || p.d2 || p.d3 || p.d4)) return err("NOT_CHECKED_IN", "Please check in first.");
+    var ch = b.choices, ids = siteIds();
+    if (!Array.isArray(ch) || ch.length < EXC.minChoices || ch.length > EXC.maxChoices) return err("INVALID_INPUT", "Choose 2 or 3 sites.");
+    var seen = {};
+    for (var i = 0; i < ch.length; i++) {
+      if (ids.indexOf(ch[i]) < 0 || seen[ch[i]]) return err("INVALID_INPUT", "Unknown or repeated site.");
+      seen[ch[i]] = 1;
+    }
+    var c = { choices: ch.slice(), assigned: place(ch, p.ref), chosenAt: stamp(now()), method: team ? "team" : "self" };
+    excChosen[p.ref] = c;
+    state.exc = state.exc || {};
+    state.exc[p.ref] = c;
+    save();
+    return { ok: true, ref: p.ref, name: p.name, chosen: publicChosen(c) };
+  }
+
+  // Field visits: direct sign-up without checking in. Links to a registration by email or name;
+  // otherwise a 6AOC-FV### reference. Repeats are matched by phone (last 9 digits), email or name.
+  var fvPeople = (state.fvp || []).slice();
+  function phoneKey(p) { return String(p || "").replace(/[^\d]/g, "").slice(-9); }
+  function fieldVisit(b) {
+    if (!excOpen()) return err("EXCURSION_CLOSED", "Field visit sign-up has closed.");
+    var name = String(b.fullName || "").trim(), email = String(b.email || "").trim(), key = phoneKey(b.phone);
+    var ch = b.choices, ids = siteIds(), seen = {};
+    if (name.length < 2 || key.length < 7 || (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) return err("INVALID_INPUT", "Name, phone or email is not valid.");
+    if (!Array.isArray(ch) || ch.length < EXC.minChoices || ch.length > EXC.maxChoices) return err("INVALID_INPUT", "Choose 2 or 3 sites.");
+    for (var i = 0; i < ch.length; i++) {
+      if (ids.indexOf(ch[i]) < 0 || seen[ch[i]]) return err("INVALID_INPUT", "Unknown or repeated site.");
+      seen[ch[i]] = 1;
+    }
+    var nm = norm(name).replace(/\s+/g, " ");
+    function already(p) {
+      var e2 = err("ALREADY_CHOSEN", "You are already signed up for a field visit.");
+      e2.name = p.name; e2.ref = p.ref; e2.chosen = publicChosen(excChosen[p.ref]);
+      return e2;
+    }
+    function choose(p) {
+      var c = { choices: ch.slice(), assigned: place(ch, p.ref), chosenAt: stamp(now()), method: "self" };
+      excChosen[p.ref] = c;
+      state.exc = state.exc || {};
+      state.exc[p.ref] = c;
+      return c;
+    }
+    // 1. an existing 6AOC registrant (email or exact name)
+    var reg = all().filter(function (p) { return (email && p.email.toLowerCase() === email.toLowerCase()) || norm(p.name).replace(/\s+/g, " ") === nm; })[0];
+    if (reg) {
+      if (excChosen[reg.ref]) return already(reg);
+      if (reg.participation !== "In person") reg = null;
+    }
+    if (reg) {
+      var c1 = choose(reg);
+      save();
+      return { ok: true, ref: reg.ref, name: reg.name, registered: true, chosen: publicChosen(c1) };
+    }
+    // 2. someone who already signed up as a field-visit-only person
+    var prev = fvPeople.filter(function (p) {
+      return phoneKey(p.phone) === key || (email && p.email && p.email.toLowerCase() === email.toLowerCase()) || norm(p.name).replace(/\s+/g, " ") === nm;
+    })[0];
+    if (prev) return already(prev);
+    // 3. new field-visit-only person
+    var n = fvPeople.length + 1;
+    var fp = { ref: "6AOC-FV" + (n < 10 ? "00" : n < 100 ? "0" : "") + n, name: name, phone: String(b.phone).trim(), email: email, country: "" };
+    fvPeople.push(fp);
+    state.fvp = fvPeople;
+    var c2 = choose(fp);
+    save();
+    return { ok: true, ref: fp.ref, name: fp.name, registered: false, chosen: publicChosen(c2) };
   }
 
   function register(b) {
@@ -187,10 +323,10 @@
     if (!b.fullName || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !b.phone || !b.country || !b.participation || !b.category || b.consent !== true) {
       return err("INVALID_INPUT", "Some required details are missing.");
     }
-    var full = norm(b.fullName).replace(/s+/g, " ");
+    var full = norm(b.fullName).replace(/\s+/g, " ");
     var dup = all().filter(function (p) { return p.email.toLowerCase() === email.toLowerCase(); })[0];
     var by = "email";
-    if (!dup) { dup = all().filter(function (p) { return norm(p.name).replace(/s+/g, " ") === full; })[0]; by = "name"; }
+    if (!dup) { dup = all().filter(function (p) { return norm(p.name).replace(/\s+/g, " ") === full; })[0]; by = "name"; }
     if (dup) {
       return { ok: false, error: "ALREADY_REGISTERED", message: "You are already registered. You do not need to register again.", ref: dup.ref, name: dup.name, emailMasked: mask(dup.email), matchedBy: by };
     }
@@ -203,7 +339,7 @@
     people.push(w);
     state.walkins.push(w);
     var r = record(w, "self");
-    return { ok: true, ref: w.ref, name: w.name, day: r.d, time: r.time };
+    return { ok: true, ref: w.ref, name: w.name, day: r.d, time: r.time, excursion: excFor(w) };
   }
 
   function stats() {
@@ -224,7 +360,19 @@
       inPerson: list.filter(function (p) { return p.participation === "In person"; }).length,
       online: list.filter(function (p) { return p.participation === "Online"; }).length,
       topCountries: top.slice(0, 10),
-      walkInsToday: k ? list.filter(function (p) { return p.source === "On-site" && p[k]; }).length : 0
+      walkInsToday: k ? list.filter(function (p) { return p.source === "On-site" && p[k]; }).length : 0,
+      excursions: {
+        chosen: Object.keys(excChosen).length,
+        sites: EXC.sites.map(function (s) {
+          var refs = Object.keys(excChosen);
+          return {
+            id: s.id, name: s.shortName,
+            firstChoice: refs.filter(function (r) { return excChosen[r].choices[0] === s.id; }).length,
+            assigned: refs.filter(function (r) { return excChosen[r].assigned === s.id; }).length,
+            cap: CAPS[s.id] || 0
+          };
+        })
+      }
     };
   }
 
@@ -247,10 +395,21 @@
     s.checkinsToday = today;
     s.notArrived = k ? rows.filter(function (p) { return p.participation === "In person" && !p[k]; }) : rows.filter(function (p) { return p.participation === "In person"; });
     s.walkIns = rows.filter(function (p) { return p.source === "On-site"; });
+    var byRef = {};
+    list.forEach(function (p) { byRef[p.ref] = p; });
+    fvPeople.forEach(function (p) { byRef[p.ref] = { ref: p.ref, name: p.name, country: "", email: p.email, phone: p.phone, fieldVisitOnly: true }; });
+    s.excursionList = Object.keys(excChosen).filter(function (r) { return byRef[r]; }).map(function (r) {
+      var c = excChosen[r], p = byRef[r];
+      return {
+        time: c.chosenAt, ref: r, name: p.name, country: p.country, email: p.email || "", phone: p.phone || "",
+        choice1: c.choices[0] || "", choice2: c.choices[1] || "", choice3: c.choices[2] || "", assigned: c.assigned, method: c.method || "self",
+        note: p.fieldVisitOnly ? "not registered for 6AOC" : ""
+      };
+    }).sort(function (a, b) { return a.time < b.time ? 1 : -1; });
     return s;
   }
 
-  var HANDLERS = { status: status, lookup: lookup, checkin: checkin, register: register, stats: stats, dashboard: dashboard };
+  var HANDLERS = { status: status, lookup: lookup, checkin: checkin, register: register, excursion: excursion, fieldVisit: fieldVisit, stats: stats, dashboard: dashboard };
 
   window.AOC_MOCK = {
     now: now,
