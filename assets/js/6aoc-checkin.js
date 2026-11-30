@@ -370,20 +370,7 @@
 
   // value sent to the backend (English), label key
   var CATEGORIES = [["Individual participant", "cat_Individual"], ["Student", "cat_Student"], ["Farmer", "cat_Farmer"], ["Exhibitor", "cat_Exhibitor"], ["Speaker/Guest", "cat_Speaker"], ["Media", "cat_Media"], ["Other", "cat_Other"]];
-  var COUNTRIES = [
-    ["Algeria", "Algérie"], ["Angola", "Angola"], ["Benin", "Bénin"], ["Botswana", "Botswana"], ["Burkina Faso", "Burkina Faso"],
-    ["Burundi", "Burundi"], ["Cabo Verde", "Cap-Vert"], ["Cameroon", "Cameroun"], ["Central African Republic", "République centrafricaine"],
-    ["Chad", "Tchad"], ["Comoros", "Comores"], ["Congo", "Congo"], ["DR Congo", "RD Congo"], ["Côte d'Ivoire", "Côte d'Ivoire"],
-    ["Djibouti", "Djibouti"], ["Egypt", "Égypte"], ["Equatorial Guinea", "Guinée équatoriale"], ["Eritrea", "Érythrée"],
-    ["Eswatini", "Eswatini"], ["Ethiopia", "Éthiopie"], ["Gabon", "Gabon"], ["Gambia", "Gambie"], ["Ghana", "Ghana"],
-    ["Guinea", "Guinée"], ["Guinea-Bissau", "Guinée-Bissau"], ["Kenya", "Kenya"], ["Lesotho", "Lesotho"], ["Liberia", "Liberia"],
-    ["Libya", "Libye"], ["Madagascar", "Madagascar"], ["Malawi", "Malawi"], ["Mali", "Mali"], ["Mauritania", "Mauritanie"],
-    ["Mauritius", "Maurice"], ["Morocco", "Maroc"], ["Mozambique", "Mozambique"], ["Namibia", "Namibie"], ["Niger", "Niger"],
-    ["Nigeria", "Nigeria"], ["Rwanda", "Rwanda"], ["São Tomé and Príncipe", "Sao Tomé-et-Principe"], ["Senegal", "Sénégal"],
-    ["Seychelles", "Seychelles"], ["Sierra Leone", "Sierra Leone"], ["Somalia", "Somalie"], ["South Africa", "Afrique du Sud"],
-    ["South Sudan", "Soudan du Sud"], ["Sudan", "Soudan"], ["Tanzania", "Tanzanie"], ["Togo", "Togo"], ["Tunisia", "Tunisie"],
-    ["Uganda", "Ouganda"], ["Zambia", "Zambie"], ["Zimbabwe", "Zimbabwe"]
-  ];
+  var COUNTRIES = A.countries; // [English, French], shared with /6aoc/policy-lab
   var VIEWS = ["loading", "holding", "closed", "slow", "find", "confirm", "success", "notfound", "register", "fieldvisit", "fvdone"];
   var GATED = ["find", "confirm", "notfound", "register"];
   var PIN_KEY = "aocTeamPin", WORD_KEY = "aocWord";

@@ -27,7 +27,7 @@
     mockReady = new Promise(function (resolve, reject) {
       if (window.AOC_MOCK) return resolve(window.AOC_MOCK);
       var s = document.createElement("script");
-      s.src = "/assets/js/6aoc-checkin-mock.js?v=4";
+      s.src = "/assets/js/6aoc-checkin-mock.js?v=5";
       s.onload = function () { window.AOC_MOCK ? resolve(window.AOC_MOCK) : reject(new Error("mock")); };
       s.onerror = function () { mockReady = null; reject(new Error("mock")); };
       document.head.appendChild(s);
@@ -139,7 +139,7 @@
   function withMock(href) {
     if (mockParam !== "1") return href;
     var extra = ["mock=1"];
-    ["now", "word", "fail", "exc"].forEach(function (k) { var v = params.get(k); if (v) extra.push(k + "=" + encodeURIComponent(v)); });
+    ["now", "word", "fail", "exc", "pl"].forEach(function (k) { var v = params.get(k); if (v) extra.push(k + "=" + encodeURIComponent(v)); });
     return href + (href.indexOf("?") > -1 ? "&" : "?") + extra.join("&");
   }
 
@@ -194,7 +194,24 @@
   }
   function excMeeting(text, lang) { return (L(lang) === "fr" && MEETING_FR[text]) || text || ""; }
 
+  /* ---------- African countries [English (sent to the backend), French] ---------- */
+  var COUNTRIES = [
+    ["Algeria", "Algérie"], ["Angola", "Angola"], ["Benin", "Bénin"], ["Botswana", "Botswana"], ["Burkina Faso", "Burkina Faso"],
+    ["Burundi", "Burundi"], ["Cabo Verde", "Cap-Vert"], ["Cameroon", "Cameroun"], ["Central African Republic", "République centrafricaine"],
+    ["Chad", "Tchad"], ["Comoros", "Comores"], ["Congo", "Congo"], ["DR Congo", "RD Congo"], ["Côte d'Ivoire", "Côte d'Ivoire"],
+    ["Djibouti", "Djibouti"], ["Egypt", "Égypte"], ["Equatorial Guinea", "Guinée équatoriale"], ["Eritrea", "Érythrée"],
+    ["Eswatini", "Eswatini"], ["Ethiopia", "Éthiopie"], ["Gabon", "Gabon"], ["Gambia", "Gambie"], ["Ghana", "Ghana"],
+    ["Guinea", "Guinée"], ["Guinea-Bissau", "Guinée-Bissau"], ["Kenya", "Kenya"], ["Lesotho", "Lesotho"], ["Liberia", "Liberia"],
+    ["Libya", "Libye"], ["Madagascar", "Madagascar"], ["Malawi", "Malawi"], ["Mali", "Mali"], ["Mauritania", "Mauritanie"],
+    ["Mauritius", "Maurice"], ["Morocco", "Maroc"], ["Mozambique", "Mozambique"], ["Namibia", "Namibie"], ["Niger", "Niger"],
+    ["Nigeria", "Nigeria"], ["Rwanda", "Rwanda"], ["São Tomé and Príncipe", "Sao Tomé-et-Principe"], ["Senegal", "Sénégal"],
+    ["Seychelles", "Seychelles"], ["Sierra Leone", "Sierra Leone"], ["Somalia", "Somalie"], ["South Africa", "Afrique du Sud"],
+    ["South Sudan", "Soudan du Sud"], ["Sudan", "Soudan"], ["Tanzania", "Tanzanie"], ["Togo", "Togo"], ["Tunisia", "Tunisie"],
+    ["Uganda", "Ouganda"], ["Zambia", "Zambie"], ["Zimbabwe", "Zimbabwe"]
+  ];
+
   window.AOC = {
+    countries: COUNTRIES,
     api: api,
     mock: mockOn,
     configured: !!url || mockOn,

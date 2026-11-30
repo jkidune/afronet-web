@@ -11,6 +11,7 @@
   var WORD = typeof CHECKIN_MOCK_WORD === "string" ? CHECKIN_MOCK_WORD : "MANGO";
   var WORD_REQUIRED = P.get("word") === "1";
   var EXC_CLOSED = P.get("exc") === "closed"; // &exc=closed: excursion sign-up deadline has passed
+  var PL_CLOSED = P.get("pl") === "closed"; // &pl=closed: Policy Lab registration is closed
   var FAIL = Math.min(1, Math.max(0, parseFloat(P.get("fail")) || 0));
   var LATENCY = 650;
   var CAT = 2 * 3600 * 1000;
@@ -316,6 +317,30 @@
     return { ok: true, ref: fp.ref, name: fp.name, registered: false, chosen: publicChosen(c2) };
   }
 
+  // Policy Lab (Wed 2 Dec): duplicates by email (any case) or name; amina.okafor@example.org is already in.
+  var plList = (state.pl || [{ ref: "PL-001", name: "Amina Okafor", email: "amina.okafor@example.org", registrant: "6AOC-064" }]).slice();
+  function policyLab(b) {
+    if (PL_CLOSED) return err("POLICY_LAB_CLOSED", "Policy Lab registration is closed.");
+    var name = String(b.fullName || "").trim(), email = String(b.email || "").trim().toLowerCase();
+    var ok = name.length >= 2 && String(b.country || "").trim().length >= 2 && String(b.organisation || "").trim().length >= 2 &&
+      /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && /^[MFX]$/.test(b.gender || "") && /^[YNX]$/.test(b.over40 || "");
+    if (!ok) return err("INVALID_INPUT", "Please complete all fields correctly.");
+    var nm = norm(name).replace(/\s+/g, " ");
+    var dup = plList.filter(function (p) { return p.email === email || norm(p.name).replace(/\s+/g, " ") === nm; })[0];
+    if (dup) {
+      var e = err("ALREADY_REGISTERED", "You are already registered for the Policy Lab.");
+      e.ref = dup.ref; e.name = dup.name;
+      return e;
+    }
+    var reg = all().filter(function (p) { return p.email.toLowerCase() === email || norm(p.name).replace(/\s+/g, " ") === nm; })[0];
+    var n = plList.length + 1;
+    var entry = { ref: "PL-" + (n < 10 ? "00" : n < 100 ? "0" : "") + n, name: name, email: email, registrant: reg ? reg.ref : null };
+    plList.push(entry);
+    state.pl = plList;
+    save();
+    return { ok: true, ref: entry.ref, name: entry.name, registrant: entry.registrant };
+  }
+
   function register(b) {
     var g = checkGate(b);
     if (g) return g;
@@ -361,6 +386,7 @@
       online: list.filter(function (p) { return p.participation === "Online"; }).length,
       topCountries: top.slice(0, 10),
       walkInsToday: k ? list.filter(function (p) { return p.source === "On-site" && p[k]; }).length : 0,
+      policyLab: plList.length,
       excursions: {
         chosen: Object.keys(excChosen).length,
         sites: EXC.sites.map(function (s) {
@@ -409,7 +435,7 @@
     return s;
   }
 
-  var HANDLERS = { status: status, lookup: lookup, checkin: checkin, register: register, excursion: excursion, fieldVisit: fieldVisit, stats: stats, dashboard: dashboard };
+  var HANDLERS = { status: status, lookup: lookup, checkin: checkin, register: register, excursion: excursion, fieldVisit: fieldVisit, policyLab: policyLab, stats: stats, dashboard: dashboard };
 
   window.AOC_MOCK = {
     now: now,

@@ -22,7 +22,7 @@
       staleMsg: "Couldn't refresh. Showing data from {time} CAT.",
       updated: "Updated {time} CAT", loading: "Loading…",
       cToday: "Checked in today", cTotal: "Total delegates", cRegistered: "Registered", cCountries: "Countries",
-      cWalk: "Walk-ins today", cSplit: "In person · online", cByDay: "By day", dayN: "Day {n}", ofReg: "of {n} registered", dShort: "D{n}",
+      cWalk: "Walk-ins today", cPolicyLab: "Policy Lab registrations", cSplit: "In person · online", cByDay: "By day", dayN: "Day {n}", ofReg: "of {n} registered", dShort: "D{n}",
       tAttendees: "Attendees", tToday: "Today's check-ins", tNotArrived: "Not arrived yet", tWalkIns: "Walk-ins", tCountries: "Countries",
       search: "Search name, email, ref, organisation…", showing: "Showing {n} of {total}",
       csv: "Download Excel (CSV)", print: "Print / Save PDF", empty: "Nothing to show.",
@@ -48,7 +48,7 @@
       staleMsg: "Actualisation impossible. Données de {time} CAT.",
       updated: "Mis à jour à {time} CAT", loading: "Chargement…",
       cToday: "Enregistrés aujourd'hui", cTotal: "Total des délégués", cRegistered: "Inscrits", cCountries: "Pays",
-      cWalk: "Sur place aujourd'hui", cSplit: "Présentiel · en ligne", cByDay: "Par jour", dayN: "Jour {n}", ofReg: "sur {n} inscrits", dShort: "J{n}",
+      cWalk: "Sur place aujourd'hui", cPolicyLab: "Inscriptions au Policy Lab", cSplit: "Présentiel · en ligne", cByDay: "Par jour", dayN: "Jour {n}", ofReg: "sur {n} inscrits", dShort: "J{n}",
       tAttendees: "Participants", tToday: "Enregistrements du jour", tNotArrived: "Pas encore arrivés", tWalkIns: "Sur place", tCountries: "Pays",
       search: "Chercher nom, e-mail, réf., organisation…", showing: "{n} sur {total}",
       csv: "Télécharger Excel (CSV)", print: "Imprimer / PDF", empty: "Rien à afficher.",
@@ -220,6 +220,7 @@
     box.appendChild(card(t("cTotal"), num(d.totalUniqueAttendees), typeof d.registeredTotal === "number" ? t("ofReg", { n: num(d.registeredTotal) }) : ""));
     box.appendChild(card(t("cCountries"), num(d.countriesCount)));
     box.appendChild(card(t("cWalk"), num(d.walkInsToday)));
+    if (typeof d.policyLab === "number") box.appendChild(card(t("cPolicyLab"), num(d.policyLab)));
     box.appendChild(card(t("cSplit"), num(d.inPerson) + " · " + num(d.online)));
     var bd = card(t("cByDay"), "");
     bd.removeChild(bd.querySelector(".card__num"));
