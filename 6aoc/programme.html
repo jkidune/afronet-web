@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0f1f15" media="(prefers-color-scheme: dark)">
+    <title>6AOC Programme | AfrONet</title>
+    <meta name="description" content="The 6th African Organic Conference (6AOC) delegate programme, 1–4 December 2026, Lusaka, Zambia. View or download the PDF.">
+    <link rel="canonical" href="https://afronet.bio/6aoc/programme" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://afronet.bio/6aoc/programme" />
+    <meta property="og:title" content="6AOC Programme | AfrONet" />
+    <meta property="og:description" content="Official delegate programme · 1–4 December 2026 · Mika Convention Centre, Lusaka, Zambia" />
+    <meta property="og:image" content="https://afronet.bio/assets/programme/og-cover.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="1697" />
+    <meta property="og:image:alt" content="Cover of the 6AOC delegate programme" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://afronet.bio/assets/programme/og-cover.jpg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicons/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicons/favicon-32x32.png" />
+    <link rel="preload" as="image" href="/assets/programme/p01.webp" fetchpriority="high">
+    <style>
+        :root {
+            --green: #1f5130; --green-hover: #173f25; --gold: #d4a017; --soft: #e8f3ea;
+            --bg: #ffffff; --surface: #ffffff; --text: #1f2937; --head: #1f5130; --muted: #4b5563; --line: #dbe7dd;
+            --desk: #ece9e2; --on-green: #ffffff;
+            --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            color-scheme: light dark;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root { --green: #5fbf7f; --green-hover: #7fd39a; --soft: #1b3324; --bg: #0f1f15; --surface: #162a1d; --text: #e7efe9; --head: #ffffff; --muted: #b6c4ba; --line: #2b4434; --desk: #1d2a22; --on-green: #0f1f15; }
+        }
+        *, *::before, *::after { box-sizing: border-box; }
+        body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: var(--bg); color: var(--text); font: 16px/1.5 var(--font); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+        a { color: var(--green); }
+        img { display: block; max-width: 100%; height: auto; }
+        :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+        .wrap { width: 100%; max-width: 1040px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
+        .top { border-bottom: 1px solid var(--line); background: var(--surface); box-shadow: inset 0 -3px 0 var(--gold); }
+        .top__in { display: flex; align-items: center; gap: 10px; min-height: 64px; padding-bottom: 3px; }
+        .top__logo { display: flex; align-items: center; gap: 10px; color: var(--head); text-decoration: none; }
+        .top__logo img { width: 132px; aspect-ratio: 198 / 48; }
+        .top__tag { padding-left: 10px; border-left: 1px solid var(--line); font-weight: 700; }
+        main { flex: 1 0 auto; padding-top: clamp(20px, 4vw, 40px); padding-bottom: 40px; }
+        .layout { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: center; }
+        @media (min-width: 760px) { .layout { grid-template-columns: minmax(0, 420px) 1fr; gap: 48px; } }
+        .cover { justify-self: center; width: 100%; max-width: 420px; padding: clamp(12px, 3vw, 20px); border-radius: 12px; background: var(--desk); }
+        .cover a { display: block; border-radius: 3px; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22); }
+        .cover img { width: 100%; aspect-ratio: 900 / 1273; border-radius: 3px; background: #fff; }
+        h1 { margin: 0; color: var(--head); font-size: clamp(26px, 3vw + 16px, 38px); line-height: 1.15; }
+        .meta { margin: 8px 0 0; color: var(--muted); font-size: 17px; }
+        .days { margin: 18px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+        .days b { color: var(--head); }
+        .cta { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 24px; }
+        @media (min-width: 480px) { .cta { grid-template-columns: 1fr 1fr; } }
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 12px 20px; border: 2px solid var(--green); border-radius: 10px; background: var(--green); color: var(--on-green); font-size: 17px; font-weight: 700; text-align: center; text-decoration: none; }
+        .btn:hover { background: var(--green-hover); border-color: var(--green-hover); color: var(--on-green); }
+        .btn--ghost { background: transparent; color: var(--green); }
+        .btn--ghost:hover { background: var(--soft); color: var(--green); }
+        .btn svg { width: 20px; height: 20px; flex: 0 0 auto; }
+        .note { margin: 12px 0 0; color: var(--muted); font-size: 15px; }
+        footer { padding: 20px 0 max(24px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; text-align: center; }
+        footer p { margin: 4px 0 0; }
+    </style>
+</head>
+
+<body>
+    <header class="top">
+        <div class="wrap top__in">
+            <a class="top__logo" href="/6aoc" aria-label="6AOC · AfrONet">
+                <picture>
+                    <source srcset="/assets/images/logo-light.png" media="(prefers-color-scheme: dark)">
+                    <img src="/assets/images/logo-dark.png" alt="AfrONet" width="198" height="48">
+                </picture>
+                <span class="top__tag">6AOC</span>
+            </a>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <div class="layout">
+            <div class="cover">
+                <a href="https://cms.afronet.bio/wp-content/uploads/2026/12/6AOC_Delegate_Programme_Updated_Logos_Spring_Edge.pdf" target="_blank" rel="noopener" aria-label="View the 6AOC delegate programme (PDF, opens in a new tab)">
+                    <img src="/assets/programme/p01.webp" width="900" height="1273" alt="Cover of the 6AOC delegate programme" fetchpriority="high">
+                </a>
+            </div>
+            <div>
+                <h1>6AOC delegate programme</h1>
+                <p class="meta">1–4 December 2026 · Mika Convention Centre, Lusaka, Zambia</p>
+                <ul class="days">
+                    <li><b>Day 1</b> · Tue 1 Dec · Inauguration and Strategic Framing</li>
+                    <li><b>Day 2</b> · Wed 2 Dec · Evidence, Farmer Innovation, Markets and Policy</li>
+                    <li><b>Day 3</b> · Thu 3 Dec · Market Integration and Continental Resolutions</li>
+                    <li><b>Day 4</b> · Fri 4 Dec · Field Context and Continental Governance</li>
+                </ul>
+                <div class="cta">
+                    <a class="btn" href="https://cms.afronet.bio/wp-content/uploads/2026/12/6AOC_Delegate_Programme_Updated_Logos_Spring_Edge.pdf" target="_blank" rel="noopener">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g></svg>
+                        View programme
+                    </a>
+                    <a class="btn btn--ghost" href="https://cms.afronet.bio/wp-content/uploads/2026/12/6AOC_Delegate_Programme_Updated_Logos_Spring_Edge.pdf" download="6AOC_Delegate_Programme.pdf" target="_blank" rel="noopener">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></g></svg>
+                        Download PDF
+                    </a>
+                </div>
+                <p class="note">PDF · 0.9 MB · opens in a new tab.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="wrap">
+            <p>Need help? Ask any 6AOC team member · <a href="mailto:info@afronet.bio">info@afronet.bio</a></p>
+            <p>© 2026 African Organic Network (AfrONet)</p>
+        </div>
+    </footer>
+</body>
+
+</html>
