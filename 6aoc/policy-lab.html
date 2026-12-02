@@ -55,7 +55,7 @@
         .ico { width: 1.25em; height: 1.25em; flex: 0 0 auto; }
 
         .top { border-bottom: 1px solid var(--line); background: var(--surface); box-shadow: inset 0 -3px 0 var(--gold); }
-        .top__in { display: flex; align-items: center; gap: 10px; min-height: 64px; padding-bottom: 3px; }
+        .top__in { display: flex; align-items: center; gap: 10px; max-width: 760px; min-height: 64px; padding-bottom: 3px; }
         .top__logo { display: flex; align-items: center; gap: 10px; min-width: 0; color: var(--head); text-decoration: none; }
         .top__logo img { width: 132px; height: auto; aspect-ratio: 198 / 48; }
         .top__partners { display: flex; align-items: center; gap: 8px; margin-left: auto; }
@@ -65,11 +65,11 @@
         .lang button { min-width: 48px; min-height: 44px; padding: 0 10px; border: 0; border-radius: 999px; background: transparent; color: var(--head); font-weight: 700; font-size: 15px; cursor: pointer; }
         .lang button[aria-pressed="true"] { background: var(--green); color: var(--on-green); }
 
-        @media (max-width: 440px) {
+        @media (max-width: 680px) {
             .top__in { flex-wrap: wrap; justify-content: space-between; padding-top: 8px; padding-bottom: 8px; }
             .top__logo img { width: 112px; }
-            .top__partners { order: 1; width: 100%; justify-content: center; margin-left: 0; }
-            .top__partner { width: 100px; height: 48px; }
+            .top__partners { order: 1; width: 100%; justify-content: flex-start; margin-left: 0; overflow-x: auto; padding-bottom: 4px; }
+            .top__partner { flex: 0 0 100px; width: 100px; height: 48px; }
             .lang { margin-left: auto; }
         }
 
@@ -170,9 +170,11 @@
                     <img src="/assets/images/logo-dark.png" alt="AfrONet" width="198" height="48">
                 </picture>
             </a>
-            <div class="top__partners" role="group" aria-label="Partner organisations">
+            <div class="top__partners" role="group" aria-label="Partner organisations" tabindex="0">
                 <span class="top__partner"><img src="/assets/images/partners/sdc.png" alt="Swiss Agency for Development and Cooperation (SDC)" width="612" height="408"></span>
-                <span class="top__partner"><img src="/assets/images/partners/auc.png" alt="African Union Commission" width="599" height="333"></span>
+                <span class="top__partner"><img src="/assets/images/partners/ifoam-organics-europe.png" alt="IFOAM Organics Europe" width="400" height="160"></span>
+                <span class="top__partner"><img src="/assets/images/partners/biovision-africa-trust.png" alt="Biovision Africa Trust" width="400" height="286"></span>
+                <span class="top__partner"><img src="/assets/images/partners/pelum-zambia.jpg" alt="PELUM Zambia" width="464" height="431"></span>
             </div>
             <div class="lang" role="group" aria-label="Language / Langue">
                 <button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
