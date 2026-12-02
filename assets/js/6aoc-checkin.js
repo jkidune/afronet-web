@@ -131,7 +131,7 @@
       saDone: "Check-in complete.",
       excEyebrow: "Field excursion",
       excTitle: "Choose your field excursion – {date}",
-      excLead: "All three run at the same time ({from}–{to}). Rank at least {min}. We'll place you on your 1st choice, or your 2nd if it's full.",
+      excLead: "All visits run at the same time ({from}–{to}). Rank at least {min}. We'll place you on your 1st choice, or your 2nd if it's full.",
       excChangeLead: "Pick the new ranking for {name}, then confirm.",
       excNeed: "Tap the sites in order of preference. {n} more to rank.",
       excCanAdd: "You can add a 3rd choice as a backup, or confirm now.",
@@ -165,7 +165,7 @@
       fvLink: "Field visits – sign up",
       fvEyebrow: "Field visits · Friday 4 December",
       fvTitle: "Sign up for a field visit",
-      fvLead: "You don't need to check in for this. All three visits run at the same time ({from}–{to}), so rank at least {min} sites. We'll place you on your 1st choice, or your 2nd if it's full.",
+      fvLead: "You don't need to check in for this. All visits run at the same time ({from}–{to}), so rank at least {min} sites. We'll place you on your 1st choice, or your 2nd if it's full.",
       fvPhone: "Phone number",
       fvSitesLabel: "Rank the sites",
       fvSubmit: "Sign me up",
@@ -310,7 +310,7 @@
       saDone: "Enregistrement terminé.",
       excEyebrow: "Visite de terrain",
       excTitle: "Choisissez votre visite de terrain – {date}",
-      excLead: "Les trois visites ont lieu en même temps ({from}–{to}). Classez-en au moins {min}. Nous vous placerons sur votre 1er choix, ou sur le 2e s'il est complet.",
+      excLead: "Les visites ont lieu en même temps ({from}–{to}). Classez-en au moins {min}. Nous vous placerons sur votre 1er choix, ou sur le 2e s'il est complet.",
       excChangeLead: "Choisissez le nouveau classement pour {name}, puis confirmez.",
       excNeed: "Touchez les sites par ordre de préférence. Encore {n} à classer.",
       excCanAdd: "Vous pouvez ajouter un 3e choix de réserve, ou confirmer maintenant.",
@@ -344,7 +344,7 @@
       fvLink: "Visites de terrain – inscription",
       fvEyebrow: "Visites de terrain · vendredi 4 décembre",
       fvTitle: "Inscription à une visite de terrain",
-      fvLead: "Pas besoin de vous enregistrer pour cela. Les trois visites ont lieu en même temps ({from}–{to}) : classez au moins {min} sites. Nous vous placerons sur votre 1er choix, ou sur le 2e s'il est complet.",
+      fvLead: "Pas besoin de vous enregistrer pour cela. Les visites ont lieu en même temps ({from}–{to}) : classez au moins {min} sites. Nous vous placerons sur votre 1er choix, ou sur le 2e s'il est complet.",
       fvPhone: "Numéro de téléphone",
       fvSitesLabel: "Classez les sites",
       fvSubmit: "M'inscrire",
@@ -1018,7 +1018,7 @@
     var list = el("div", "exc__sites");
     list.setAttribute("role", "group");
     list.setAttribute("aria-label", groupLabel);
-    excSites().forEach(function (raw) {
+    excSites().filter(function (raw) { return raw.id !== "NEWHOPE"; }).forEach(function (raw) {
       var s = A.excSite(raw, state.lang), idx = ranks.indexOf(s.id);
       var b = el("button", "exc-site");
       b.type = "button";
