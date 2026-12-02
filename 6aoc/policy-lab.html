@@ -58,10 +58,20 @@
         .top__in { display: flex; align-items: center; gap: 10px; min-height: 64px; padding-bottom: 3px; }
         .top__logo { display: flex; align-items: center; gap: 10px; min-width: 0; color: var(--head); text-decoration: none; }
         .top__logo img { width: 132px; height: auto; aspect-ratio: 198 / 48; }
-        .top__tag { padding-left: 10px; border-left: 1px solid var(--line); font: 700 16px/1 var(--heading); white-space: nowrap; }
-        .lang { display: inline-flex; margin-left: auto; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg-2); }
+        .top__partners { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+        .top__partner { display: flex; align-items: center; justify-content: center; width: 92px; height: 52px; padding: 5px; border-radius: 8px; background: #fff; }
+        .top__partner img { width: 100%; height: 100%; object-fit: contain; }
+        .lang { display: inline-flex; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg-2); }
         .lang button { min-width: 48px; min-height: 44px; padding: 0 10px; border: 0; border-radius: 999px; background: transparent; color: var(--head); font-weight: 700; font-size: 15px; cursor: pointer; }
         .lang button[aria-pressed="true"] { background: var(--green); color: var(--on-green); }
+
+        @media (max-width: 440px) {
+            .top__in { flex-wrap: wrap; justify-content: space-between; padding-top: 8px; padding-bottom: 8px; }
+            .top__logo img { width: 112px; }
+            .top__partners { order: 1; width: 100%; justify-content: center; margin-left: 0; }
+            .top__partner { width: 100px; height: 48px; }
+            .lang { margin-left: auto; }
+        }
 
         .hero { padding-top: clamp(20px, 5vw, 32px); padding-bottom: 6px; }
         .hero h1 { font-size: clamp(24px, 4.5vw + 10px, 32px); }
@@ -154,13 +164,16 @@
 
     <header class="top">
         <div class="wrap top__in">
-            <a class="top__logo" href="/6aoc" aria-label="6AOC · AfrONet">
+            <a class="top__logo" href="/6aoc" aria-label="AfrONet">
                 <picture>
                     <source srcset="/assets/images/logo-light.png" media="(prefers-color-scheme: dark)">
                     <img src="/assets/images/logo-dark.png" alt="AfrONet" width="198" height="48">
                 </picture>
-                <span class="top__tag">6AOC</span>
             </a>
+            <div class="top__partners" role="group" aria-label="Partner organisations">
+                <span class="top__partner"><img src="/assets/images/partners/sdc.png" alt="Swiss Agency for Development and Cooperation (SDC)" width="612" height="408"></span>
+                <span class="top__partner"><img src="/assets/images/partners/auc.png" alt="African Union Commission" width="599" height="333"></span>
+            </div>
             <div class="lang" role="group" aria-label="Language / Langue">
                 <button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
                 <button type="button" data-lang="fr" aria-pressed="false" lang="fr">FR</button>
