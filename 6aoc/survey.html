@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0f1f15" media="(prefers-color-scheme: dark)">
+    <meta name="robots" content="noindex, nofollow">
+    <title>6AOC Participant Evaluation Survey | AfrONet</title>
+    <meta name="description" content="Share confidential feedback on the Sixth African Organic Conference and help shape the 2027–2031 roadmap and 7AOC.">
+    <link rel="canonical" href="https://afronet.bio/6aoc/survey">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicons/favicon-32x32.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@700&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@700&family=Inter:wght@400;500;600;700&display=swap"></noscript>
+    <style>
+        :root {
+            color-scheme: light dark;
+            --green: #1f5130; --green-hover: #173f25; --gold: #d4a017; --gold-text: #765500;
+            --soft: #e8f3ea; --bg: #f5f8f5; --surface: #fff; --text: #1f2937; --head: #1f5130;
+            --muted: #4b5563; --line: #dbe7dd; --input-line: #7d8c80; --on-green: #fff;
+            --font-head: "DM Sans", system-ui, sans-serif;
+            --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --green: #5fbf7f; --green-hover: #7fd39a; --gold: #e2b43a; --gold-text: #f0cf75;
+                --soft: #1b3324; --bg: #0f1f15; --surface: #162a1d; --text: #e7efe9; --head: #fff;
+                --muted: #b6c4ba; --line: #2b4434; --input-line: #6f8576; --on-green: #0f1f15;
+            }
+        }
+        *, *::before, *::after { box-sizing: border-box; }
+        html { background: var(--bg); -webkit-text-size-adjust: 100%; }
+        body { margin: 0; min-height: 100vh; min-height: 100dvh; background: var(--bg); color: var(--text); font: 16px/1.55 var(--font-body); -webkit-font-smoothing: antialiased; }
+        a { color: var(--green); text-underline-offset: 3px; }
+        button, input, textarea { font: inherit; }
+        :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+        .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+        .wrap { width: min(100% - 32px, 960px); margin-inline: auto; }
+        .top { position: sticky; top: 0; z-index: 20; padding-top: env(safe-area-inset-top); background: var(--surface); border-bottom: 1px solid var(--line); box-shadow: inset 0 -3px var(--gold), 0 6px 18px rgb(22 42 29 / 7%); }
+        .top__in { display: flex; align-items: center; min-height: 66px; gap: 12px; }
+        .brand { display: inline-flex; align-items: center; gap: 12px; color: var(--head); font-family: var(--font-head); font-weight: 700; text-decoration: none; }
+        .brand img { width: 132px; height: auto; }
+        .brand span { padding-left: 12px; border-left: 1px solid var(--line); }
+        .top__progress { width: min(250px, 42%); margin-left: auto; }
+        .top__progress-label { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 5px; color: var(--muted); font-size: .78rem; font-weight: 600; }
+        .top__progress-label output { color: var(--head); font-variant-numeric: tabular-nums; white-space: nowrap; }
+        .progress { display: block; width: 100%; height: 7px; overflow: hidden; border: 0; border-radius: 999px; background: var(--soft); appearance: none; }
+        .progress::-webkit-progress-bar { border-radius: 999px; background: var(--soft); }
+        .progress::-webkit-progress-value { border-radius: 999px; background: var(--green); transition: width .2s ease; }
+        .progress::-moz-progress-bar { border-radius: 999px; background: var(--green); }
+        main { padding-block: clamp(20px, 5vw, 42px) 48px; }
+        .hero { padding: clamp(20px, 5vw, 36px); border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: 0 10px 30px rgb(22 42 29 / 5%); }
+        .eyebrow { margin: 0 0 8px; color: var(--green); font-size: .85rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+        h1, h2, h3 { margin: 0; color: var(--head); font-family: var(--font-head); line-height: 1.25; }
+        h1 { font-size: clamp(1.65rem, 4vw, 2.45rem); letter-spacing: -.025em; }
+        .subtitle { display: block; margin-top: 6px; color: var(--muted); font-size: clamp(1rem, 2.1vw, 1.2rem); font-style: italic; }
+        .meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
+        .pill { display: inline-flex; align-items: center; min-height: 34px; padding: 5px 12px; border-radius: 999px; background: var(--soft); color: var(--head); font-size: .9rem; font-weight: 600; }
+        .intro { margin: 22px 0 0; padding: 16px 18px; border-left: 4px solid var(--gold); border-radius: 0 10px 10px 0; background: var(--bg); color: var(--muted); }
+        .intro p + p { margin-top: 6px; font-style: italic; }
+        .required-note { margin: 14px 0 0; color: var(--muted); font-size: .9rem; }
+        .required-note strong { color: #b42318; }
+        form { margin-top: 22px; }
+        .section { margin: 18px 0 0; padding: clamp(16px, 3.5vw, 26px); border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+        .section__head { margin: calc(-1 * clamp(16px, 3.5vw, 26px)) calc(-1 * clamp(16px, 3.5vw, 26px)) 20px; padding: 12px clamp(16px, 3.5vw, 26px); border-radius: 13px 13px 0 0; background: #193b63; color: #fff; }
+        .section:nth-of-type(even) .section__head { background: #1f513a; }
+        .section__head h2 { color: #fff; font-size: clamp(1rem, 2.5vw, 1.15rem); }
+        .section__head em { display: block; margin-top: 2px; color: rgb(255 255 255 / 88%); font-size: .91rem; font-weight: 400; }
+        .question { margin: 22px 0 0; }
+        .question:first-of-type { margin-top: 0; }
+        .question-title { margin: 0 0 4px; color: var(--head); font-size: 1rem; font-weight: 700; }
+        .question-title .num { margin-right: .18em; }
+        .translation { display: block; margin: 0 0 10px; color: var(--muted); font-size: .93rem; font-style: italic; }
+        .options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 8px; }
+        .options--compact { grid-template-columns: repeat(auto-fit, minmax(min(100%, 205px), 1fr)); }
+        .option { display: flex; align-items: flex-start; gap: 10px; min-height: 48px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); cursor: pointer; }
+        .option:has(input:checked) { border-color: var(--green); background: var(--soft); }
+        .option input, .rating-option input { width: 20px; height: 20px; margin: 1px 0 0; flex: 0 0 auto; accent-color: var(--green); }
+        .option span { min-width: 0; }
+        .option em { color: var(--muted); }
+        .inline-other { width: min(100%, 250px); min-height: 38px; margin: 6px 0 0; padding: 6px 9px; border: 1px solid var(--input-line); border-radius: 7px; background: var(--surface); color: var(--text); }
+        fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+        .ratings { display: grid; gap: 10px; }
+        .rating-row { padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }
+        .rating-row legend { width: 100%; margin-bottom: 8px; color: var(--text); font-weight: 600; }
+        .rating-row legend em { display: block; color: var(--muted); font-size: .9rem; font-weight: 400; }
+        .rating-options { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+        .rating-options--five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+        .rating-option { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; min-height: 54px; padding: 5px 2px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--text); font-size: .88rem; cursor: pointer; }
+        .rating-option:has(input:checked) { border-color: var(--green); background: var(--soft); color: var(--head); font-weight: 700; }
+        .rating-option input { width: 19px; height: 19px; margin: 0; }
+        .rating-hint { display: flex; justify-content: space-between; gap: 12px; margin-top: 6px; color: var(--muted); font-size: .82rem; }
+        .text-field { display: block; width: 100%; min-height: 110px; padding: 12px 14px; border: 1px solid var(--input-line); border-radius: 9px; background: var(--surface); color: var(--text); resize: vertical; }
+        .text-field--short { min-height: 78px; }
+        .contact-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+        .contact-grid label { display: grid; gap: 5px; color: var(--head); font-weight: 600; }
+        .contact-grid input { width: 100%; min-height: 48px; padding: 10px 12px; border: 1px solid var(--input-line); border-radius: 8px; background: var(--surface); color: var(--text); }
+        .submit-area { margin-top: 20px; padding: clamp(16px, 4vw, 24px); border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+        .privacy { margin: 0; color: var(--muted); font-size: .92rem; }
+        .submit { display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 56px; margin-top: 16px; padding: 12px 20px; border: 0; border-radius: 9px; background: var(--green); color: var(--on-green); font-size: 1.05rem; font-weight: 700; cursor: pointer; touch-action: manipulation; }
+        .submit:hover { background: var(--green-hover); }
+        .help { margin: 14px 0 0; color: var(--muted); text-align: center; font-size: .9rem; }
+        footer { padding: 20px 16px max(24px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); color: var(--muted); text-align: center; font-size: .9rem; }
+        footer p { margin: 3px 0; }
+        .honeypot { position: absolute; left: -5000px; width: 1px; height: 1px; overflow: hidden; }
+        @media (max-width: 560px) {
+            .wrap { width: min(100% - 20px, 960px); }
+            .top__in { min-height: 58px; gap: 8px; }
+            .brand { gap: 8px; }
+            .brand img { width: 88px; }
+            .brand span { padding-left: 8px; }
+            .top__progress { width: min(156px, 48%); }
+            .top__progress-label { margin-bottom: 4px; font-size: .72rem; }
+            .progress { height: 6px; }
+            .hero { padding: 17px 14px; border-radius: 12px; }
+            .section { padding: 15px 12px; border-radius: 11px; }
+            .section__head { margin: -15px -12px 17px; padding: 11px 12px; }
+            .question { scroll-margin-top: 82px; }
+            .option { min-height: 52px; padding: 11px 12px; }
+            .inline-other { min-height: 48px; }
+            .rating-row { padding: 10px 8px; }
+            .rating-options, .rating-options--five { gap: 4px; }
+            .rating-option { min-height: 48px; font-size: .82rem; }
+            .rating-option input { width: 18px; height: 18px; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .text-field { min-height: 128px; }
+            .submit { min-height: 58px; }
+        }
+        @media (max-width: 360px) {
+            .rating-options, .rating-options--five { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        }
+        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; } }
+    </style>
+</head>
+<body>
+    <header class="top">
+        <div class="wrap top__in">
+            <a class="brand" href="/6aoc" aria-label="6AOC and AfrONet home">
+                <picture>
+                    <source srcset="/assets/images/logo-light.png" media="(prefers-color-scheme: dark)">
+                    <img src="/assets/images/logo-dark.png" alt="AfrONet" width="198" height="48">
+                </picture>
+                <span>6AOC</span>
+            </a>
+            <div class="top__progress">
+                <div class="top__progress-label"><span>Progress</span><output id="progress-count" aria-live="polite">0 / 26</output></div>
+                <progress class="progress" id="survey-progress" max="26" value="0" aria-label="Required questions answered"></progress>
+            </div>
+        </div>
+    </header>
+    <main class="wrap">
+        <header class="hero">
+            <p class="eyebrow">Participant evaluation</p>
+            <h1>Sixth African Organic Conference (6AOC)<span class="subtitle">Sixième Conférence africaine sur l’agriculture biologique (6AOC) — questionnaire d’évaluation</span></h1>
+            <div class="meta">
+                <span class="pill">1–4 Dec / 1er–4 déc. 2026</span>
+                <span class="pill">Mika Convention Centre, Lusaka, Zambia / Zambie</span>
+                <span class="pill">3–4 min · Confidential / Confidentiel</span>
+            </div>
+            <div class="intro">
+                <p>All responses are confidential and will inform the official 6AOC Report, the 2027–2031 Implementation Roadmap, and 7AOC (2029) planning.</p>
+                <p lang="fr">Toutes les réponses sont confidentielles et contribueront au rapport officiel de la 6AOC, à la Feuille de route 2027–2031 et à la préparation de la 7AOC (2029).</p>
+            </div>
+            <p class="required-note"><strong>*</strong> Required questions. Inclusion questions and contact details are optional.</p>
+        </header>
+
+        <form action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="fa6361a5-c5bf-4ddb-883e-69a5ca226f8f">
+            <input type="hidden" name="subject" value="6AOC Participant Evaluation Survey">
+            <input type="hidden" name="from_name" value="6AOC Survey">
+            <input type="hidden" name="redirect" value="https://afronet.bio/6aoc/thankyou">
+            <div class="honeypot" aria-hidden="true"><label>Leave this field empty<input type="text" name="botcheck" tabindex="-1" autocomplete="off"></label></div>
+
+            <section class="section" aria-labelledby="section-a">
+                <div class="section__head"><h2 id="section-a">Section A: Participant profile<em lang="fr">Section A : Profil du participant</em></h2></div>
+                <fieldset class="question">
+                    <legend class="question-title"><span class="num">1.</span> How did you participate in 6AOC? (Tick one) <strong>*</strong></legend>
+                    <span class="translation" lang="fr">Comment avez-vous participé à la 6AOC ? (Cochez une case)</span>
+                    <div class="options options--compact">
+                        <label class="option"><input type="radio" name="participation_mode" value="In person (Lusaka)" required><span>In person (Lusaka) <em lang="fr">/ En présentiel (Lusaka)</em></span></label>
+                        <label class="option"><input type="radio" name="participation_mode" value="Virtually (online)"><span>Virtually (online) <em lang="fr">/ En ligne (virtuel)</em></span></label>
+                        <label class="option"><input type="radio" name="participation_mode" value="Hybrid"><span>Hybrid <em lang="fr">/ Hybride</em></span></label>
+                    </div>
+                </fieldset>
+                <fieldset class="question">
+                    <legend class="question-title"><span class="num">2.</span> Which African region or international area do you represent? (Tick one) <strong>*</strong></legend>
+                    <span class="translation" lang="fr">Quelle région africaine ou zone internationale représentez-vous ? (Cochez une case)</span>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="region" value="Eastern Africa" required><span>Eastern Africa <em lang="fr">/ Afrique de l’Est</em></span></label>
+                        <label class="option"><input type="radio" name="region" value="Western Africa"><span>Western Africa <em lang="fr">/ Afrique de l’Ouest</em></span></label>
+                        <label class="option"><input type="radio" name="region" value="Southern Africa"><span>Southern Africa <em lang="fr">/ Afrique australe</em></span></label>
+                        <label class="option"><input type="radio" name="region" value="Central Africa"><span>Central Africa <em lang="fr">/ Afrique centrale</em></span></label>
+                        <label class="option"><input type="radio" name="region" value="Northern Africa"><span>Northern Africa <em lang="fr">/ Afrique du Nord</em></span></label>
+                        <label class="option"><input type="radio" name="region" value="Europe"><span>Europe</span></label>
+                        <label class="option"><input type="radio" name="region" value="North America"><span>North America <em lang="fr">/ Amérique du Nord</em></span></label>
+                        <label class="option"><input type="radio" name="region" value="Asia"><span>Asia <em lang="fr">/ Asie</em></span></label>
+                        <label class="option"><input type="radio" name="region" value="Other"><span>Other / Autre</span></label>
+                    </div>
+                    <label class="sr-only" for="region-other">If other, specify / Si autre, précisez</label>
+                    <input class="inline-other" id="region-other" type="text" name="region_other" placeholder="If other, specify / Si autre, précisez">
+                </fieldset>
+                <fieldset class="question">
+                    <legend class="question-title"><span class="num">3.</span> Which primary stakeholder group do you represent? (Tick one) <strong>*</strong></legend>
+                    <span class="translation" lang="fr">Quel groupe principal de parties prenantes représentez-vous ? (Cochez une case)</span>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="stakeholder_group" value="Smallholder farmer / Cooperative" required><span>Smallholder farmer / Cooperative <em lang="fr">/ Petit producteur / Coopérative</em></span></label>
+                        <label class="option"><input type="radio" name="stakeholder_group" value="NOAM / ROAM"><span>NOAM / ROAM</span></label>
+                        <label class="option"><input type="radio" name="stakeholder_group" value="Researcher / Academia"><span>Researcher / Academia <em lang="fr">/ Chercheur / Université</em></span></label>
+                        <label class="option"><input type="radio" name="stakeholder_group" value="Government / Policymaker"><span>Government / Policymaker <em lang="fr">/ Gouvernement / Décideur politique</em></span></label>
+                        <label class="option"><input type="radio" name="stakeholder_group" value="African Union / REC"><span>African Union / REC <em lang="fr">/ Union africaine / CER</em></span></label>
+                        <label class="option"><input type="radio" name="stakeholder_group" value="Private sector / Exporter / Certifier"><span>Private sector / Exporter / Certifier <em lang="fr">/ Secteur privé / Exportateur / Certificateur</em></span></label>
+                        <label class="option"><input type="radio" name="stakeholder_group" value="Civil society / NGO"><span>Civil society / NGO <em lang="fr">/ Société civile / ONG</em></span></label>
+                        <label class="option"><input type="radio" name="stakeholder_group" value="Development partner / Donor / Finance"><span>Development partner / Donor / Finance <em lang="fr">/ Partenaire au développement / Bailleur</em></span></label>
+                        <label class="option"><input type="radio" name="stakeholder_group" value="Media / Student"><span>Media / Student <em lang="fr">/ Médias / Étudiant</em></span></label>
+                    </div>
+                </fieldset>
+                <fieldset class="question">
+                    <legend class="question-title"><span class="num">4.</span> Inclusion &amp; representation <span class="translation">(Optional)</span></legend>
+                    <span class="translation" lang="fr">Inclusion et représentativité (Facultatif)</span>
+                    <p class="question-title">Gender / Genre</p>
+                    <div class="options options--compact">
+                        <label class="option"><input type="radio" name="gender" value="Female"><span>Female <em lang="fr">/ Femme</em></span></label>
+                        <label class="option"><input type="radio" name="gender" value="Male"><span>Male <em lang="fr">/ Homme</em></span></label>
+                        <label class="option"><input type="radio" name="gender" value="Prefer not to say"><span>Prefer not to say <em lang="fr">/ Ne préfère pas répondre</em></span></label>
+                    </div>
+                    <p class="question-title" style="margin-top:14px">Age group / Tranche d’âge</p>
+                    <div class="options options--compact">
+                        <label class="option"><input type="radio" name="age_group" value="Under 35"><span>Under 35 (Youth) <em lang="fr">/ Moins de 35 ans (Jeune)</em></span></label>
+                        <label class="option"><input type="radio" name="age_group" value="35-54"><span>35–54</span></label>
+                        <label class="option"><input type="radio" name="age_group" value="55+"><span>55+ <em lang="fr">/ 55 ans et plus</em></span></label>
+                        <label class="option"><input type="radio" name="age_group" value="Prefer not to say"><span>Prefer not to say <em lang="fr">/ Ne préfère pas répondre</em></span></label>
+                    </div>
+                    <p class="question-title" style="margin-top:14px">Person with a disability / Personne en situation de handicap</p>
+                    <div class="options options--compact">
+                        <label class="option"><input type="radio" name="disability" value="Yes"><span>Yes <em lang="fr">/ Oui</em></span></label>
+                        <label class="option"><input type="radio" name="disability" value="No"><span>No <em lang="fr">/ Non</em></span></label>
+                        <label class="option"><input type="radio" name="disability" value="Prefer not to say"><span>Prefer not to say <em lang="fr">/ Ne préfère pas répondre</em></span></label>
+                    </div>
+                </fieldset>
+            </section>
+
+            <section class="section" aria-labelledby="section-b">
+                <div class="section__head"><h2 id="section-b">Section B: Conference content &amp; technical quality<em lang="fr">Section B : Contenu et qualité technique</em></h2></div>
+                <div class="question">
+                    <h3 class="question-title"><span class="num">5.</span> Rate each conference component from 1 (Poor) to 5 (Excellent), or tick N/A: <strong>*</strong></h3>
+                    <p class="translation" lang="fr">Évaluez chaque composante de 1 (Faible) à 5 (Excellent), ou cochez S/O :</p>
+                    <div class="ratings">
+                        <fieldset class="rating-row"><legend>Pre-Conference Dialogues <em lang="fr">Dialogues pré-conférence</em></legend><div class="rating-options">
+                            <label class="rating-option"><input type="radio" name="rating_preconference_dialogues" value="1" required>1</label><label class="rating-option"><input type="radio" name="rating_preconference_dialogues" value="2">2</label><label class="rating-option"><input type="radio" name="rating_preconference_dialogues" value="3">3</label><label class="rating-option"><input type="radio" name="rating_preconference_dialogues" value="4">4</label><label class="rating-option"><input type="radio" name="rating_preconference_dialogues" value="5">5</label><label class="rating-option"><input type="radio" name="rating_preconference_dialogues" value="N/A">N/A<br>S/O</label>
+                        </div></fieldset>
+                        <fieldset class="rating-row"><legend>Official Opening Ceremony &amp; Keynote Addresses <em lang="fr">Cérémonie officielle d’ouverture et discours liminaires</em></legend><div class="rating-options">
+                            <label class="rating-option"><input type="radio" name="rating_opening_keynotes" value="1" required>1</label><label class="rating-option"><input type="radio" name="rating_opening_keynotes" value="2">2</label><label class="rating-option"><input type="radio" name="rating_opening_keynotes" value="3">3</label><label class="rating-option"><input type="radio" name="rating_opening_keynotes" value="4">4</label><label class="rating-option"><input type="radio" name="rating_opening_keynotes" value="5">5</label><label class="rating-option"><input type="radio" name="rating_opening_keynotes" value="N/A">N/A<br>S/O</label>
+                        </div></fieldset>
+                        <fieldset class="rating-row"><legend>Plenary Sessions <em lang="fr">Séances plénières</em></legend><div class="rating-options">
+                            <label class="rating-option"><input type="radio" name="rating_plenary_sessions" value="1" required>1</label><label class="rating-option"><input type="radio" name="rating_plenary_sessions" value="2">2</label><label class="rating-option"><input type="radio" name="rating_plenary_sessions" value="3">3</label><label class="rating-option"><input type="radio" name="rating_plenary_sessions" value="4">4</label><label class="rating-option"><input type="radio" name="rating_plenary_sessions" value="5">5</label><label class="rating-option"><input type="radio" name="rating_plenary_sessions" value="N/A">N/A<br>S/O</label>
+                        </div></fieldset>
+                        <fieldset class="rating-row"><legend>Technical Tracks (Farmers, Trade, Policy, Research &amp; Knowledge) <em lang="fr">Ateliers thématiques (Agriculteurs, Commerce, Politiques, Recherche et Connaissances)</em></legend><div class="rating-options">
+                            <label class="rating-option"><input type="radio" name="rating_technical_tracks" value="1" required>1</label><label class="rating-option"><input type="radio" name="rating_technical_tracks" value="2">2</label><label class="rating-option"><input type="radio" name="rating_technical_tracks" value="3">3</label><label class="rating-option"><input type="radio" name="rating_technical_tracks" value="4">4</label><label class="rating-option"><input type="radio" name="rating_technical_tracks" value="5">5</label><label class="rating-option"><input type="radio" name="rating_technical_tracks" value="N/A">N/A<br>S/O</label>
+                        </div></fieldset>
+                        <fieldset class="rating-row"><legend>Agroecology–Nutrition Policy Lab <em lang="fr">Laboratoire politique Agroécologie–Nutrition</em></legend><div class="rating-options">
+                            <label class="rating-option"><input type="radio" name="rating_policy_lab" value="1" required>1</label><label class="rating-option"><input type="radio" name="rating_policy_lab" value="2">2</label><label class="rating-option"><input type="radio" name="rating_policy_lab" value="3">3</label><label class="rating-option"><input type="radio" name="rating_policy_lab" value="4">4</label><label class="rating-option"><input type="radio" name="rating_policy_lab" value="5">5</label><label class="rating-option"><input type="radio" name="rating_policy_lab" value="N/A">N/A<br>S/O</label>
+                        </div></fieldset>
+                        <fieldset class="rating-row"><legend>Exhibition Floor &amp; Partner Side Events <em lang="fr">Espace d’exposition et événements parallèles des partenaires</em></legend><div class="rating-options">
+                            <label class="rating-option"><input type="radio" name="rating_exhibition_events" value="1" required>1</label><label class="rating-option"><input type="radio" name="rating_exhibition_events" value="2">2</label><label class="rating-option"><input type="radio" name="rating_exhibition_events" value="3">3</label><label class="rating-option"><input type="radio" name="rating_exhibition_events" value="4">4</label><label class="rating-option"><input type="radio" name="rating_exhibition_events" value="5">5</label><label class="rating-option"><input type="radio" name="rating_exhibition_events" value="N/A">N/A<br>S/O</label>
+                        </div></fieldset>
+                        <fieldset class="rating-row"><legend>Overall alignment with the 6AOC theme <em lang="fr">Alignement global avec le thème de la 6AOC</em></legend><div class="rating-options">
+                            <label class="rating-option"><input type="radio" name="rating_theme_alignment" value="1" required>1</label><label class="rating-option"><input type="radio" name="rating_theme_alignment" value="2">2</label><label class="rating-option"><input type="radio" name="rating_theme_alignment" value="3">3</label><label class="rating-option"><input type="radio" name="rating_theme_alignment" value="4">4</label><label class="rating-option"><input type="radio" name="rating_theme_alignment" value="5">5</label><label class="rating-option"><input type="radio" name="rating_theme_alignment" value="N/A">N/A<br>S/O</label>
+                        </div></fieldset>
+                    </div>
+                    <div class="rating-hint"><span>1 = Poor / Faible</span><span>5 = Excellent</span><span>N/A = Not applicable / S/O</span></div>
+                </div>
+                <fieldset class="question">
+                    <legend class="question-title"><span class="num">6.</span> Which technical areas delivered the highest value for your work? (Tick up to two)</legend>
+                    <span class="translation" lang="fr">Quels domaines techniques ont apporté le plus de valeur à votre travail ? (Cochez jusqu’à deux choix)</span>
+                    <div class="options">
+                        <label class="option"><input type="checkbox" name="technical_areas[]" value="Farmers, Cooperatives & Ecological Production"><span>Farmers, Cooperatives &amp; Ecological Production <em lang="fr">/ Agriculteurs, coopératives et production écologique</em></span></label>
+                        <label class="option"><input type="checkbox" name="technical_areas[]" value="PGS, Certification & Assurance"><span>PGS, Certification &amp; Assurance <em lang="fr">/ SPG, certification et garantie</em></span></label>
+                        <label class="option"><input type="checkbox" name="technical_areas[]" value="Enterprise, Value Addition & AfCFTA Markets"><span>Enterprise, Value Addition &amp; AfCFTA Markets <em lang="fr">/ Entreprises, valeur ajoutée et marchés ZLECAf</em></span></label>
+                        <label class="option"><input type="checkbox" name="technical_areas[]" value="Public Policy, CAADP Domestication & Nutrition"><span>Public Policy, CAADP Domestication &amp; Nutrition <em lang="fr">/ Politiques publiques, domestication du PDDAA et nutrition</em></span></label>
+                        <label class="option"><input type="checkbox" name="technical_areas[]" value="Research, Evidence & Continental Data / Digital Infrastructure"><span>Research, Evidence &amp; Continental Data / Digital Infrastructure <em lang="fr">/ Recherche, données probantes et infrastructures numériques</em></span></label>
+                        <label class="option"><input type="checkbox" name="technical_areas[]" value="Financing, Investment & Resource Mobilisation"><span>Financing, Investment &amp; Resource Mobilisation <em lang="fr">/ Financement, investissement et mobilisation de ressources</em></span></label>
+                    </div>
+                    <p class="hint" id="area-hint">Choose no more than two options.</p>
+                </fieldset>
+            </section>
+
+            <section class="section" aria-labelledby="section-c">
+                <div class="section__head"><h2 id="section-c">Section C: The 2026 Lusaka Declaration &amp; action<em lang="fr">Section C : Déclaration de Lusaka 2026 et actions</em></h2></div>
+                <div class="question">
+                    <h3 class="question-title"><span class="num">7.</span> Indicate your agreement (1 = Strongly Disagree to 5 = Strongly Agree): <strong>*</strong></h3>
+                    <p class="translation" lang="fr">Indiquez votre degré d’accord (1 = Pas du tout d’accord à 5 = Tout à fait d’accord) :</p>
+                    <div class="ratings">
+                        <fieldset class="rating-row"><legend>The drafting and consultation process across Days 1–3 was inclusive and transparent. <em lang="fr">Le processus de rédaction et de consultation durant les jours 1 à 3 a été inclusif et transparent.</em></legend><div class="rating-options rating-options--five">
+                            <label class="rating-option"><input type="radio" name="agreement_consultation" value="1" required>1</label><label class="rating-option"><input type="radio" name="agreement_consultation" value="2">2</label><label class="rating-option"><input type="radio" name="agreement_consultation" value="3">3</label><label class="rating-option"><input type="radio" name="agreement_consultation" value="4">4</label><label class="rating-option"><input type="radio" name="agreement_consultation" value="5">5</label>
+                        </div></fieldset>
+                        <fieldset class="rating-row"><legend>The adopted Lusaka Declaration reflects the priorities of my constituency and region. <em lang="fr">La Déclaration de Lusaka adoptée reflète les priorités de ma catégorie d’acteurs et de ma région.</em></legend><div class="rating-options rating-options--five">
+                            <label class="rating-option"><input type="radio" name="agreement_declaration" value="1" required>1</label><label class="rating-option"><input type="radio" name="agreement_declaration" value="2">2</label><label class="rating-option"><input type="radio" name="agreement_declaration" value="3">3</label><label class="rating-option"><input type="radio" name="agreement_declaration" value="4">4</label><label class="rating-option"><input type="radio" name="agreement_declaration" value="5">5</label>
+                        </div></fieldset>
+                        <fieldset class="rating-row"><legend>The 2027–2031 Roadmap and 2029 mid-term review provide a credible accountability framework. <em lang="fr">La Feuille de route 2027–2031 et l’évaluation à mi-parcours de 2029 offrent un cadre de redevabilité crédible.</em></legend><div class="rating-options rating-options--five">
+                            <label class="rating-option"><input type="radio" name="agreement_roadmap" value="1" required>1</label><label class="rating-option"><input type="radio" name="agreement_roadmap" value="2">2</label><label class="rating-option"><input type="radio" name="agreement_roadmap" value="3">3</label><label class="rating-option"><input type="radio" name="agreement_roadmap" value="4">4</label><label class="rating-option"><input type="radio" name="agreement_roadmap" value="5">5</label>
+                        </div></fieldset>
+                    </div>
+                    <div class="rating-hint"><span>1 = Strongly disagree</span><span>5 = Strongly agree</span></div>
+                </div>
+                <fieldset class="question">
+                    <legend class="question-title"><span class="num">8.</span> What is the single most urgent priority for AfrONet and its partners in Year 1 (2027)? (Tick one) <strong>*</strong></legend>
+                    <span class="translation" lang="fr">Quelle est la priorité la plus urgente pour AfrONet et ses partenaires en Année 1 (2027) ? (Cochez une case)</span>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="priority_2027" value="Verified 2027 continental baselines & organic data repository" required><span>Verified 2027 continental baselines &amp; organic data repository <em lang="fr">/ Données de référence vérifiées 2027 et référentiel continental</em></span></label>
+                        <label class="option"><input type="radio" name="priority_2027" value="Scaling up PGS & regional standards harmonisation / mutual recognition"><span>Scaling up PGS &amp; regional standards harmonisation / mutual recognition <em lang="fr">/ Développement des SPG et harmonisation / reconnaissance mutuelle des normes</em></span></label>
+                        <label class="option"><input type="radio" name="priority_2027" value="Integrating organic agriculture & agroecology into Kampala CAADP plans"><span>Integrating organic agriculture &amp; agroecology into Kampala CAADP plans <em lang="fr">/ Intégration dans les plans nationaux d’investissement du PDDAA de Kampala</em></span></label>
+                        <label class="option"><input type="radio" name="priority_2027" value="Accessible, season-aligned financing for cooperatives, women & youth"><span>Accessible, season-aligned financing for cooperatives, women &amp; youth <em lang="fr">/ Financement accessible et aligné sur les saisons pour coopératives, femmes et jeunes</em></span></label>
+                        <label class="option"><input type="radio" name="priority_2027" value="Strengthening NOAM / ROAM governance & institutional capacity"><span>Strengthening NOAM / ROAM governance &amp; institutional capacity <em lang="fr">/ Renforcement de la gouvernance et des capacités des NOAM et ROAM</em></span></label>
+                    </div>
+                </fieldset>
+            </section>
+
+            <section class="section" aria-labelledby="section-d">
+                <div class="section__head"><h2 id="section-d">Section D: Organisation, time management &amp; inclusiveness<em lang="fr">Section D : Organisation, gestion du temps et inclusivité</em></h2></div>
+                <div class="question">
+                    <h3 class="question-title"><span class="num">9.</span> Rate the operational, time-management, and accessibility aspects (1 = Poor to 5 = Excellent, or N/A): <strong>*</strong></h3>
+                    <p class="translation" lang="fr">Évaluez les aspects opérationnels, de gestion du temps et d’accessibilité (1 = Faible à 5 = Excellent, ou S/O) :</p>
+                    <div class="ratings">
+                        <fieldset class="rating-row"><legend>Pre-conference registration, communication &amp; visa/travel guidance <em lang="fr">Inscription pré-conférence, communication et accompagnement visas/voyage</em></legend><div class="rating-options">
+                            <label class="rating-option"><input type="radio" name="ops_registration" value="1" required>1</label><label class="rating-option"><input type="radio" name="ops_registration" value="2">2</label><label class="rating-option"><input type="radio" name="ops_registration" value="3">3</label><label class="rating-option"><input type="radio" name="ops_registration" value="4">4</label><label class="rating-option"><input type="radio" name="ops_registration" value="5">5</label><label class="rating-option"><input type="radio" name="ops_registration" value="N/A">N/A<br>S/O</label>
+                        </div></fieldset>
+                        <fieldset class="rating-row"><legend>Venue facilities, catering &amp; on-site hospitality (Mika Convention Centre) <em lang="fr">Infrastructures du site, restauration et accueil sur place (Mika Convention Centre)</em></legend><div class="rating-options">
+                            <label class="rating-option"><input type="radio" name="ops_venue" value="1" required>1</label><label class="rating-option"><input type="radio" name="ops_venue" value="2">2</label><label class="rating-option"><input type="radio" name="ops_venue" value="3">3</label><label class="rating-option"><input type="radio" name="ops_venue" value="4">4</label><label class="rating-option"><input type="radio" name="ops_venue" value="5">5</label><label class="rating-option"><input type="radio" name="ops_venue" value="N/A">N/A<br>S/O</label>
+                        </div></fieldset>
+                        <fieldset class="rating-row"><legend>Adherence to scheduled start and end times (punctuality &amp; timekeeping) <em lang="fr">Respect des horaires de début et de fin (ponctualité et gestion du temps)</em></legend><div class="rating-options">
+                            <label class="rating-option"><input type="radio" name="ops_punctuality" value="1" required>1</label><label class="rating-option"><input type="radio" name="ops_punctuality" value="2">2</label><label class="rating-option"><input type="radio" name="ops_punctuality" value="3">3</label><label class="rating-option"><input type="radio" name="ops_punctuality" value="4">4</label><label class="rating-option"><input type="radio" name="ops_punctuality" value="5">5</label><label class="rating-option"><input type="radio" name="ops_punctuality" value="N/A">N/A<br>S/O</label>
+                        </div></fieldset>
+                        <fieldset class="rating-row"><legend>Length of conference days (manageability without causing fatigue) <em lang="fr">Durée des journées de conférence (caractère soutenable sans fatigue excessive)</em></legend><div class="rating-options">
+                            <label class="rating-option"><input type="radio" name="ops_day_length" value="1" required>1</label><label class="rating-option"><input type="radio" name="ops_day_length" value="2">2</label><label class="rating-option"><input type="radio" name="ops_day_length" value="3">3</label><label class="rating-option"><input type="radio" name="ops_day_length" value="4">4</label><label class="rating-option"><input type="radio" name="ops_day_length" value="5">5</label><label class="rating-option"><input type="radio" name="ops_day_length" value="N/A">N/A<br>S/O</label>
+                        </div></fieldset>
+                        <fieldset class="rating-row"><legend>Adequacy of tea, lunch &amp; transition breaks between sessions <em lang="fr">Pertinence et durée des pauses café, déjeuner et transitions entre sessions</em></legend><div class="rating-options">
+                            <label class="rating-option"><input type="radio" name="ops_breaks" value="1" required>1</label><label class="rating-option"><input type="radio" name="ops_breaks" value="2">2</label><label class="rating-option"><input type="radio" name="ops_breaks" value="3">3</label><label class="rating-option"><input type="radio" name="ops_breaks" value="4">4</label><label class="rating-option"><input type="radio" name="ops_breaks" value="5">5</label><label class="rating-option"><input type="radio" name="ops_breaks" value="N/A">N/A<br>S/O</label>
+                        </div></fieldset>
+                        <fieldset class="rating-row"><legend>Balance between formal presentations &amp; interactive Q&amp;A / discussion <em lang="fr">Équilibre entre présentations formelles et échanges interactifs / questions-réponses</em></legend><div class="rating-options">
+                            <label class="rating-option"><input type="radio" name="ops_interaction" value="1" required>1</label><label class="rating-option"><input type="radio" name="ops_interaction" value="2">2</label><label class="rating-option"><input type="radio" name="ops_interaction" value="3">3</label><label class="rating-option"><input type="radio" name="ops_interaction" value="4">4</label><label class="rating-option"><input type="radio" name="ops_interaction" value="5">5</label><label class="rating-option"><input type="radio" name="ops_interaction" value="N/A">N/A<br>S/O</label>
+                        </div></fieldset>
+                        <fieldset class="rating-row"><legend>English–French simultaneous interpretation &amp; bilingual access <em lang="fr">Interprétation simultanée anglais–français et accès bilingue</em></legend><div class="rating-options">
+                            <label class="rating-option"><input type="radio" name="ops_interpretation" value="1" required>1</label><label class="rating-option"><input type="radio" name="ops_interpretation" value="2">2</label><label class="rating-option"><input type="radio" name="ops_interpretation" value="3">3</label><label class="rating-option"><input type="radio" name="ops_interpretation" value="4">4</label><label class="rating-option"><input type="radio" name="ops_interpretation" value="5">5</label><label class="rating-option"><input type="radio" name="ops_interpretation" value="N/A">N/A<br>S/O</label>
+                        </div></fieldset>
+                        <fieldset class="rating-row"><legend>Virtual / online streaming quality &amp; digital interaction <em lang="fr">Qualité de la diffusion en ligne et interaction numérique</em></legend><div class="rating-options">
+                            <label class="rating-option"><input type="radio" name="ops_streaming" value="1" required>1</label><label class="rating-option"><input type="radio" name="ops_streaming" value="2">2</label><label class="rating-option"><input type="radio" name="ops_streaming" value="3">3</label><label class="rating-option"><input type="radio" name="ops_streaming" value="4">4</label><label class="rating-option"><input type="radio" name="ops_streaming" value="5">5</label><label class="rating-option"><input type="radio" name="ops_streaming" value="N/A">N/A<br>S/O</label>
+                        </div></fieldset>
+                        <fieldset class="rating-row"><legend>Inclusive participation of farmers, women, youth &amp; persons with disabilities <em lang="fr">Participation inclusive des agriculteurs, femmes, jeunes et personnes handicapées</em></legend><div class="rating-options">
+                            <label class="rating-option"><input type="radio" name="ops_inclusion" value="1" required>1</label><label class="rating-option"><input type="radio" name="ops_inclusion" value="2">2</label><label class="rating-option"><input type="radio" name="ops_inclusion" value="3">3</label><label class="rating-option"><input type="radio" name="ops_inclusion" value="4">4</label><label class="rating-option"><input type="radio" name="ops_inclusion" value="5">5</label><label class="rating-option"><input type="radio" name="ops_inclusion" value="N/A">N/A<br>S/O</label>
+                        </div></fieldset>
+                    </div>
+                    <div class="rating-hint"><span>1 = Poor / Faible</span><span>5 = Excellent</span><span>N/A = Not applicable / S/O</span></div>
+                </div>
+                <fieldset class="question">
+                    <legend class="question-title"><span class="num">10.</span> How did you experience the overall daily pace and duration of 6AOC (particularly Day 1)? (Tick one) <strong>*</strong></legend>
+                    <span class="translation" lang="fr">Comment avez-vous vécu le rythme quotidien et la durée de la 6AOC (en particulier le Jour 1) ? (Cochez une case)</span>
+                    <div class="options">
+                        <label class="option"><input type="radio" name="daily_pace" value="Too long / exhausting" required><span>Too long / exhausting — shorten daily hours and reduce sessions <em lang="fr">/ Trop long / épuisant — raccourcir les horaires et réduire les sessions</em></span></label>
+                        <label class="option"><input type="radio" name="daily_pace" value="Slightly packed"><span>Slightly packed — manageable, but tighter timekeeping &amp; longer breaks needed <em lang="fr">/ Un peu chargé — gérable, mais gestion du temps plus stricte et pauses plus longues requises</em></span></label>
+                        <label class="option"><input type="radio" name="daily_pace" value="Well-paced"><span>Well-paced — daily duration and number of sessions felt balanced <em lang="fr">/ Bien rythmé — durée quotidienne et nombre de sessions équilibrés</em></span></label>
+                        <label class="option"><input type="radio" name="daily_pace" value="Too short"><span>Too short — more time needed for sessions and discussions <em lang="fr">/ Trop court — davantage de temps nécessaire pour les échanges</em></span></label>
+                    </div>
+                </fieldset>
+                <fieldset class="question">
+                    <legend class="question-title"><span class="num">10b.</span> If “Too long” or “Slightly packed”, what affected your energy/engagement most? (Tick all that apply)</legend>
+                    <span class="translation" lang="fr">Si « Trop long » ou « Un peu chargé », qu’est-ce qui a le plus affecté votre énergie ? (Cochez tout ce qui s’applique)</span>
+                    <div class="options">
+                        <label class="option"><input type="checkbox" name="energy_factors[]" value="Opening ceremony / keynotes running over time"><span>Opening ceremony / keynotes running over time <em lang="fr">/ Dépassement d’horaire de l’ouverture / discours liminaires</em></span></label>
+                        <label class="option"><input type="checkbox" name="energy_factors[]" value="Too many speakers per panel / weak moderation"><span>Too many speakers per panel / weak moderation <em lang="fr">/ Trop d’intervenants par panel / modération insuffisante</em></span></label>
+                        <label class="option"><input type="checkbox" name="energy_factors[]" value="Short or skipped breaks between sessions"><span>Short or skipped breaks between sessions <em lang="fr">/ Pauses trop courtes ou supprimées entre les sessions</em></span></label>
+                        <label class="option"><input type="checkbox" name="energy_factors[]" value="Late closing hours leaving little rest / networking time"><span>Late closing hours leaving little rest/networking time <em lang="fr">/ Fermetures tardives laissant peu de temps pour le repos</em></span></label>
+                        <label class="option"><input type="checkbox" name="energy_factors[]" value="Other"><span>Other / Autre</span></label>
+                    </div>
+                    <label class="sr-only" for="energy-other">Other factor / Autre facteur</label>
+                    <input class="inline-other" id="energy-other" type="text" name="energy_factor_other" placeholder="Other factor / Autre facteur">
+                </fieldset>
+            </section>
+
+            <section class="section" aria-labelledby="section-e">
+                <div class="section__head"><h2 id="section-e">Section E: Key takeaways &amp; looking ahead to 7AOC (2029)<em lang="fr">Section E : Enseignements et perspectives pour la 7AOC (2029)</em></h2></div>
+                <div class="question">
+                    <label class="question-title" for="takeaway"><span class="num">11.</span> What was your single most valuable takeaway, connection, or insight from 6AOC?</label>
+                    <span class="translation" lang="fr">Quel a été votre principal enseignement, contact ou acquis lors de la 6AOC ?</span>
+                    <textarea class="text-field" id="takeaway" name="valuable_takeaway" rows="4"></textarea>
+                </div>
+                <div class="question">
+                    <label class="question-title" for="improvement"><span class="num">12.</span> One concrete improvement the CPC and LOC should prioritise for 7AOC (2029):</label>
+                    <span class="translation" lang="fr">Une amélioration concrète que le CPC et le CLO devraient prioriser pour la 7AOC (2029) :</span>
+                    <textarea class="text-field" id="improvement" name="improvement_7aoc" rows="4"></textarea>
+                </div>
+                <fieldset class="question">
+                    <legend class="question-title"><span class="num">13.</span> What should be the maximum daily formal session window for 7AOC (2029)? (Tick one) <strong>*</strong></legend>
+                    <span class="translation" lang="fr">Quelle devrait être la plage horaire quotidienne maximale des sessions formelles pour la 7AOC (2029) ?</span>
+                    <div class="options options--compact">
+                        <label class="option"><input type="radio" name="session_window" value="08:30–16:30" required><span>08:30–16:30 <em lang="fr">/ 08h30–16h30</em></span></label>
+                        <label class="option"><input type="radio" name="session_window" value="09:00–17:00"><span>09:00–17:00 <em lang="fr">/ 09h00–17h00</em></span></label>
+                        <label class="option"><input type="radio" name="session_window" value="09:00–17:30"><span>09:00–17:30 <em lang="fr">/ 09h00–17h30</em></span></label>
+                        <label class="option"><input type="radio" name="session_window" value="No preference"><span>No preference <em lang="fr">/ Aucune préférence</em></span></label>
+                    </div>
+                </fieldset>
+                <fieldset class="question">
+                    <legend class="question-title"><span class="num">14.</span> Overall, how satisfied are you with your 6AOC experience? (Tick one) <strong>*</strong></legend>
+                    <span class="translation" lang="fr">Globalement, quel est votre niveau de satisfaction concernant la 6AOC ? (Cochez une case)</span>
+                    <div class="options options--compact">
+                        <label class="option"><input type="radio" name="overall_satisfaction" value="1 - Very dissatisfied" required><span>1 (Very Dissatisfied) <em lang="fr">/ Très insatisfait</em></span></label>
+                        <label class="option"><input type="radio" name="overall_satisfaction" value="2 - Dissatisfied"><span>2 (Dissatisfied) <em lang="fr">/ Insatisfait</em></span></label>
+                        <label class="option"><input type="radio" name="overall_satisfaction" value="3 - Neutral"><span>3 (Neutral) <em lang="fr">/ Neutre</em></span></label>
+                        <label class="option"><input type="radio" name="overall_satisfaction" value="4 - Satisfied"><span>4 (Satisfied) <em lang="fr">/ Satisfait</em></span></label>
+                        <label class="option"><input type="radio" name="overall_satisfaction" value="5 - Very satisfied"><span>5 (Very Satisfied) <em lang="fr">/ Très satisfait</em></span></label>
+                    </div>
+                </fieldset>
+                <fieldset class="question">
+                    <legend class="question-title"><span class="num">15.</span> Stay engaged (Optional): Receive the 2026 Lusaka Declaration, Proceedings &amp; AfrONet Working Group invitations?</legend>
+                    <span class="translation" lang="fr">Rester engagé (Facultatif) : Recevoir la Déclaration de Lusaka 2026, les actes et les invitations aux Groupes de travail ?</span>
+                    <div class="options options--compact">
+                        <label class="option"><input type="radio" name="stay_engaged" value="Yes"><span>Yes <em lang="fr">/ Oui</em></span></label>
+                        <label class="option"><input type="radio" name="stay_engaged" value="No"><span>No <em lang="fr">/ Non</em></span></label>
+                    </div>
+                    <div class="contact-grid">
+                        <label for="contact-name">Name / Nom <input id="contact-name" type="text" name="name" autocomplete="name"></label>
+                        <label for="contact-email">Email / Courriel <input id="contact-email" type="email" name="email" autocomplete="email"></label>
+                    </div>
+                    <p class="question-title" style="margin-top:14px">Working Group(s) / Groupe(s)</p>
+                    <div class="options options--compact">
+                        <label class="option"><input type="checkbox" name="working_groups[]" value="Farmers"><span>Farmers <em lang="fr">/ Agriculteurs</em></span></label>
+                        <label class="option"><input type="checkbox" name="working_groups[]" value="Trade"><span>Trade <em lang="fr">/ Commerce</em></span></label>
+                        <label class="option"><input type="checkbox" name="working_groups[]" value="Policy"><span>Policy <em lang="fr">/ Politiques</em></span></label>
+                        <label class="option"><input type="checkbox" name="working_groups[]" value="Research & Knowledge"><span>Research &amp; Knowledge <em lang="fr">/ Recherche</em></span></label>
+                    </div>
+                </fieldset>
+            </section>
+
+            <div class="submit-area">
+                <p class="privacy">Your responses will be used for conference evaluation and planning. Providing your name and email is optional and is only needed if you want to receive future updates.</p>
+                <button class="submit" type="submit">Submit survey / Envoyer le questionnaire</button>
+                <p class="help">Questions? Contact <a href="mailto:info@afronet.bio">info@afronet.bio</a>.</p>
+            </div>
+        </form>
+    </main>
+    <footer>
+        <p>© 2026 African Organic Network (AfrONet)</p>
+        <p><a href="/6aoc">6AOC conference home</a></p>
+    </footer>
+    <script>
+        const surveyForm = document.querySelector('form');
+        const requiredGroups = [...new Set(Array.from(surveyForm.querySelectorAll('[required]'), (field) => field.name))];
+        const progressBar = document.getElementById('survey-progress');
+        const progressCount = document.getElementById('progress-count');
+        progressBar.max = requiredGroups.length;
+        function updateProgress() {
+            const completed = requiredGroups.filter((name) =>
+                Array.from(surveyForm.elements).some((field) => field.name === name && field.checked)
+            ).length;
+            progressBar.value = completed;
+            progressCount.value = `${completed} / ${requiredGroups.length}`;
+            progressCount.textContent = progressCount.value;
+        }
+        surveyForm.addEventListener('change', updateProgress);
+
+        const areaChecks = document.querySelectorAll('input[name="technical_areas[]"]');
+        areaChecks.forEach((checkbox) => {
+            checkbox.addEventListener('change', () => {
+                const checked = document.querySelectorAll('input[name="technical_areas[]"]:checked');
+                if (checked.length > 2) {
+                    checkbox.checked = false;
+                    document.getElementById('area-hint').textContent = 'Please select no more than two options. / Veuillez choisir deux options au maximum.';
+                    checkbox.focus();
+                } else {
+                    document.getElementById('area-hint').textContent = 'Choose no more than two options.';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
