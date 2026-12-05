@@ -273,7 +273,7 @@
     var name = String(b.fullName || "").trim(), email = String(b.email || "").trim(), key = phoneKey(b.phone);
     var ch = b.choices, ids = siteIds(), seen = {};
     if (name.length < 2 || key.length < 7 || (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) return err("INVALID_INPUT", "Name, phone or email is not valid.");
-    if (!Array.isArray(ch) || ch.length < EXC.minChoices || ch.length > EXC.maxChoices) return err("INVALID_INPUT", "Choose 2 or 3 sites.");
+    if (!Array.isArray(ch) || ch.length < 1 || ch.length > EXC.maxChoices) return err("INVALID_INPUT", "Choose between 1 and " + EXC.maxChoices + " sites.");
     for (var i = 0; i < ch.length; i++) {
       if (ids.indexOf(ch[i]) < 0 || seen[ch[i]]) return err("INVALID_INPUT", "Unknown or repeated site.");
       seen[ch[i]] = 1;

@@ -165,15 +165,17 @@
       fvLink: "Field visits – sign up",
       fvEyebrow: "Field visits · Friday 4 December",
       fvTitle: "Sign up for a field visit",
-      fvLead: "You don't need to check in for this. All visits run at the same time ({from}–{to}), so rank at least {min} sites. We'll place you on your 1st choice, or your 2nd if it's full.",
+      fvLead: "You don't need to check in for this. All visits run at the same time ({from}–{to}), so rank at least one site. We'll place you on your 1st choice, or your 2nd choice if you've ranked one and it's full.",
       fvPhone: "Phone number",
       fvSitesLabel: "Rank the sites",
       fvSubmit: "Sign me up",
+      fvCanAdd: "You can rank another site if you'd like, or sign up now.",
+      fvReady: "Ready to sign up.",
       fvStill: "Still needed: {list}.",
       fvMissName: "your full name",
       fvMissPhone: "your phone number",
-      fvMissSites: "{n} more site(s)",
-      fvSites: "Please rank at least 2 sites.",
+      fvMissSites: "one ranked site",
+      fvSites: "Please rank at least one site.",
       fvSignedUp: "You're signed up for",
       fvAlready: "You're already signed up:",
       fvRef: "Your reference",
@@ -344,15 +346,17 @@
       fvLink: "Visites de terrain – inscription",
       fvEyebrow: "Visites de terrain · vendredi 4 décembre",
       fvTitle: "Inscription à une visite de terrain",
-      fvLead: "Pas besoin de vous enregistrer pour cela. Les visites ont lieu en même temps ({from}–{to}) : classez au moins {min} sites. Nous vous placerons sur votre 1er choix, ou sur le 2e s'il est complet.",
+      fvLead: "Pas besoin de vous enregistrer pour cela. Les visites ont lieu en même temps ({from}–{to}) : classez au moins un site. Nous vous placerons sur votre 1er choix, ou sur votre 2e choix si vous l'avez classé et que le premier est complet.",
       fvPhone: "Numéro de téléphone",
       fvSitesLabel: "Classez les sites",
       fvSubmit: "M'inscrire",
+      fvCanAdd: "Vous pouvez classer un autre site si vous le souhaitez, ou vous inscrire maintenant.",
+      fvReady: "Prêt(e) à vous inscrire.",
       fvStill: "Il manque : {list}.",
       fvMissName: "votre nom complet",
       fvMissPhone: "votre numéro de téléphone",
-      fvMissSites: "{n} site(s) de plus",
-      fvSites: "Veuillez classer au moins 2 sites.",
+      fvMissSites: "un site classé",
+      fvSites: "Veuillez classer au moins un site.",
       fvSignedUp: "Vous êtes inscrit(e) pour",
       fvAlready: "Vous êtes déjà inscrit(e) :",
       fvRef: "Votre référence",
@@ -1144,6 +1148,7 @@
   /* ---------- field visits: direct sign-up (fieldVisit action), no check-in ----------
    * Reachable from the search, holding and closed screens while status.excursions.open is true.
    */
+  var FV_MIN_CHOICES = 1;
   state.fv = { ranks: [], result: null, from: "find", closed: false };
   var PHONE_BAD = /[^\d\s+()\-.]/;
   function fvAvailable() { var x = excInfo(); return !!(x && x.open && excSites().length && !state.fv.closed); }
@@ -1161,21 +1166,21 @@
     show("fieldvisit", true);
   }
   function fvMissing() {
-    var x = excInfo(), min = (x && x.minChoices) || 2, out = [];
+    var out = [];
     if ($("fv-name").value.trim().length < 2) out.push(t("fvMissName"));
     if ($("fv-phone").value.replace(/[^\d]/g, "").length < 7) out.push(t("fvMissPhone"));
-    if (state.fv.ranks.length < min) out.push(t("fvMissSites", { n: min - state.fv.ranks.length }));
+    if (state.fv.ranks.length < FV_MIN_CHOICES) out.push(t("fvMissSites"));
     return out;
   }
   function updateFvButton() {
     var miss = fvMissing(), hint = $("fv-hint");
-    var x = excInfo(), max = (x && x.maxChoices) || 3;
-    hint.textContent = miss.length ? t("fvStill", { list: miss.join(", ") }) : state.fv.ranks.length < max ? t("excCanAdd") : t("excReady");
+    var x = excInfo(), max = Math.min((x && x.maxChoices) || 3, excSites().length);
+    hint.textContent = miss.length ? t("fvStill", { list: miss.join(", ") }) : state.fv.ranks.length < max ? t("fvCanAdd") : t("fvReady");
     $("fv-btn").disabled = !!miss.length || state.fv.closed;
   }
   function renderFvForm(focusId) {
     var x = excInfo() || {};
-    $("fv-lead").textContent = t("fvLead", { from: A.timeFor(state.lang, x.departAt || "07:30"), to: A.timeFor(state.lang, x.returnAt || "13:00"), min: x.minChoices || 2 });
+    $("fv-lead").textContent = t("fvLead", { from: A.timeFor(state.lang, x.departAt || "07:30"), to: A.timeFor(state.lang, x.returnAt || "13:00") });
     var box = $("fv-sites");
     box.innerHTML = "";
     box.appendChild(buildSitePicker(state.fv.ranks, function (id) {
@@ -1202,8 +1207,7 @@
     check("fv-name", name.length < 2, "vName");
     check("fv-phone", phone.replace(/[^\d]/g, "").length < 7 || PHONE_BAD.test(phone), "vPhone");
     check("fv-email", !!email && !EMAIL_RE.test(email), "vEmail");
-    var x = excInfo(), min = (x && x.minChoices) || 2;
-    if (state.fv.ranks.length < min) { setAlert("fv-alert", t("fvSites")); if (!first) first = "fv-sites"; }
+    if (state.fv.ranks.length < FV_MIN_CHOICES) { setAlert("fv-alert", t("fvSites")); if (!first) first = "fv-sites"; }
     if (first) {
       var f = first === "fv-sites" ? $("fv-sites").querySelector("button") : $(first);
       if (f) f.focus();

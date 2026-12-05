@@ -27,7 +27,7 @@
     mockReady = new Promise(function (resolve, reject) {
       if (window.AOC_MOCK) return resolve(window.AOC_MOCK);
       var s = document.createElement("script");
-      s.src = "/assets/js/6aoc-checkin-mock.js?v=5";
+      s.src = "/assets/js/6aoc-checkin-mock.js?v=6";
       s.onload = function () { window.AOC_MOCK ? resolve(window.AOC_MOCK) : reject(new Error("mock")); };
       s.onerror = function () { mockReady = null; reject(new Error("mock")); };
       document.head.appendChild(s);
